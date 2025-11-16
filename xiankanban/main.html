@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title></title>
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<script>
+			var curWidth = window.screen.width;
+			var targetWidth = 1920;
+			var scale = curWidth / targetWidth;
+			var meta = document.createElement("meta");
+			meta.name = "viewport";
+			meta.content = 'width=device-width,initial-scale=' + scale + ',minimum-scale=' + scale + ',maximum-scale=' + scale +'';
+			document.head.appendChild(meta);
+		</script>
+		<style>
+			html,
+			body {
+				margin: 0;
+				width: 1920px;
+				height: 1080px;
+				overflow: hidden;
+			}
+
+			body {
+				background: #09192D;
+			}
+
+			iframe {
+				border: none;
+				height: 100%;
+			}
+
+			.sweet-alert h2 {
+				overflow: visible;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/wifi.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var socket;
+			var isreboot = false;
+			var lockReconnect = false;
+			var onlineTime;
+			var onlineTimeNum;
+			$(function() {
+				setupBackgroundCleaning();
+				//获取验证
+				CheckAuth();
+				//班牌设备总时长
+				onlineTime = localStorage.getItem("onlineTime");
+				onlineTimeNum = localStorage.getItem("onlineTimeNum") != null ? localStorage.getItem("onlineTimeNum") :
+				0;
+				if (onlineTime == null) {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=EcbInfo",
+						cache: false,
+						data: {
+							"action": "GetEcbInfoBySeriaNo",
+							"seriaNo": getUUID()
+						},
+						
+						success: function(msg) {
+							if (msg.code) {
+								onlineTime = msg.data.OnlineTime != null ? msg.data.OnlineTime : 0;
+								localStorage.setItem("onlineTime", onlineTime);
+								if (msg.data.IsTest) {
+									localStorage.setItem("isLog", "true");
+									isLog = true
+								} else {
+									localStorage.setItem("isLog", "false");
+									isLog = false
+								}
+							} else {
+								alert(msg.msg);
+							}
+						}
+					});
+				}
+				WebSorkct();
+				GetWebSorkct();
+			})
+
+			function WebSorkct() {
+				try {
+					localStorage.setItem("hasNet", "false");
+					var webSorkctIp = localStorage.getItem("webSorkctIp");
+					if (webSorkctIp && webSorkctIp.length > 0) {
+						if (typeof(WebSocket) == "undefined") {
+							return;
+						}
+						//实现化WebSocket对象，指定要连接的服务器地址与端口
+						socket = new WebSocket("ws://" + webSorkctIp);
+						socket.onopen = function() {
+							if (localStorage.getItem("hasNet") == "false") {
+								localStorage.setItem("hasNet", "true");
+								$('.noNet').hide();
+								console.log("webSorket连接成功");
+								redirect("index.html", true);
+							}
+							socket.send("{'Action':'open','Info':{'ClientType':'ecb','UserId':'" + getUUID() + "'}}");
+							heartCheck.reset().start();
+						};
+						//获得消息事件
+						socket.onmessage = function(msg) {
+							//重置心跳
+							heartCheck.reset().start();
+						};
+						//发生了错误事件
+						socket.onerror = function() {
+							reconnect();
+						};
+						socket.onclose = function() {
+							console.log("断网重连2");
+							localStorage.setItem("hasNet", "false");
+							$('.noNet').show();
+							reconnect();
+						};
+					} else {
+						GetWebSorkct();
+					}
+
+				} catch (e) {
+					reconnect();
+				}
+			}
+
+			function reconnect() {
+				if (lockReconnect) return;
+				lockReconnect = true;
+				setTimeout(function() { //没连接上会一直重连，设置延迟避免请求过多
+					WebSorkct();
+					lockReconnect = false;
+				}, 30000);
+			}
+			//心跳检测
+			var heartCheck = {
+				timeout: 30000,
+				timeoutObj: null,
+				serverTimeoutObj: null,
+				reset: function() {
+					clearTimeout(this.timeoutObj);
+					clearTimeout(this.serverTimeoutObj);
+					return this;
+				},
+				start: function() {
+					var self = this;
+					this.timeoutObj = setTimeout(function() {
+						//累加总时长
+						onlineTimeNum++;
+						onlineTime = Number(onlineTime) + 0.01;
+						localStorage.setItem("onlineTimeNum", onlineTimeNum);
+						localStorage.setItem("onlineTime", onlineTime);
+						if (onlineTimeNum >= 10) {
+							onlineTimeNum = 0;
+							localStorage.setItem("onlineTimeNum", onlineTimeNum);
+							socket.send("{'Action':'onlineTime','Info':'" + onlineTime + "'}");
+						}
+						//这里发送一个心跳，后端收到后，返回一个心跳消息，
+						//onmessage拿到返回的心跳就说明连接正常
+						socket.send("{'Action':'autoSetMode','Info':'" + getUUID() + "'}");
+						self.serverTimeoutObj = setTimeout(function() {
+							//如果超过一定时间还没重置，说明后端主动断开了
+							//如果onclose会执行reconnect，我们执行ws.close()就行了.如果直接执行reconnect 会触发onclose导致重连两次
+							socket.close();
+						}, self.timeout)
+					}, this.timeout)
+				}
+			}
+
+			function GetWebSorkct() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=GetWebSorkct&type=EcbInfo',
+					dataType: "html",
+					data: {
+						"columnId": columnId
+					},
+					cache: false,
+					
+					success: function(result) {
+					if (result && result.length > 0&& result.length < 100) {
+							if (result != localStorage.getItem("webSorkctIp")) {
+								localStorage.setItem("webSorkctIp", result);
+								WebSorkct();
+							}
+						} else {
+							setTimeout(GetWebSorkct, 30000); //30秒后重试
+						}
+					},
+					error: function() {
+						setTimeout(GetWebSorkct, 30000); //30秒后重试
+					}
+				});
+			}
+		</script>
+	</head>
+
+	<body>
+		<iframe id='main' src="index.html" allowfullscreen frameborder="0" width="100%" border="0"></iframe>
+		<div class="noNet"
+			style="position: absolute;z-index: 999;left: 0;top: 0;padding: 6px 30px;background-color: rgba(0,0,0,.3);font-size: 30px;display: none;">
+			脱机运行中
+		</div>
+	</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>学校异常信息</title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.default {
+				overflow: hidden;
+			}
+
+			.frame {
+				text-align: center;
+				position: relative;
+			}
+
+			.title {
+				width: 100%;
+				text-align: center;
+			}
+
+			.title_bg {
+				height: 74px;
+				font-size: 32px;
+				line-height: 74px;
+				color: #FFA200;
+				background-image: url('images/title.png');
+				background-repeat: no-repeat;
+				background-size: 100% 100%;
+				padding: 0 100px;
+				display: inline-block;
+			}
+		#container	{width: 1680px; height: 650px; margin: 0 auto;    margin-top: 100px;overflow-x: auto; overflow-y: auto;}
+		#container ul li{ float: left; width: 45%; text-align: left;  line-height: 90px;  border-bottom: 1px dashed rgba(38,132,167,1);}
+		#container ul li:nth-child(2n){ margin-left:10%;} 
+		#container ul li span{ margin-left: 80px;   }
+		.loading{    position: absolute; left: 50%;top: 50%;}
+		</style>
+	</head>
+	<body class="default">
+		<div class="frame">
+			<div class="title">
+				<div class="title_bg">
+					异常通知
+				</div>
+			</div>
+			<div class="loading"><img src="images/loading.gif" /></div>
+			<div id="container">
+				<ul></ul>
+			</div>
+		</div>
+		<div class="btn-back">返回上一页</div>
+	</body>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script type="text/javascript" charset="utf-8">
+		var dblclick = false;
+		var result;
+		var drilldowndata;
+
+ 
+		$(function(){
+			RedirectTimer(30000);
+			getEverySchoolWarn();
+		})
+		 
+
+		function getEverySchoolWarn() {
+			$(".loading").show();
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=Attendance",
+				dataType: 'json',
+				data: {
+					"action": "getEverySchoolWarn",
+					"ColumnId": columnId,
+					"webUrl":webUrl
+				},
+				success: function(msg) {
+					if (msg && msg != null) {
+						//考勤异常
+						if (msg.Attendance.length > 0) {
+							for (var index = 0; index < msg.Attendance.length; index++) {
+								$("#container ul").append("<li><span style='padding-right:100px;'>" + msg.Attendance[index] + "</span></li>");
+							}
+						}
+						//请假异常
+						if (msg.Leave.length > 0) {
+							for (var index = 0; index < msg.Leave.length; index++) {
+								$("#container ul").append("<li><span style='padding-right:100px;'>" + msg.Leave[index] + "</span></li>");
+							}
+						}
+						//开关机异常
+						if (msg.Device.length > 0) {
+							for (var index = 0; index < msg.Device.length; index++) {
+								$("#container ul").append("<li><span style='padding-right:100px;'>" + msg.Device[index] + "</span></li>");
+							}
+						}
+						//上传课表异常
+						if (msg.TimeTable.length > 0) {
+							for (var index = 0; index < msg.TimeTable.length; index++) {
+								$("#container ul").append("<li><span style='padding-right:100px;'>" + msg.TimeTable[index] + "</span></li>");
+							}
+						}
+					}
+				},
+				complete: function() {
+					$(".loading").hide();
+				}
+			});
+		}
+	</script>
+</html>

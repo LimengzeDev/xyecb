@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		 
+	</head>
+
+	<body class="default container-fluid">
+
+		<div class="head bc">
+			<div class="head-top">
+				<div class="head-school tc fl"></div>
+				<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<img class="img-sound" src="images/index/pic_sound.png">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="cb"></div>
+		<div class="middle">
+			<div class="shebeijiankong fl">
+				<div class="title">
+					<a href="classBrande.html"> 设备监控>> </a>
+				</div>
+				<div id="shebeijiankong" style="height: 380px;">
+					<div style="margin: 40px auto; width: 420px;">
+						<div>总设备 <span class="sum_count">0</span>台</div>
+						<div class="zsb" style="height: 26px;background-color: #ffffff;border-radius: 12px">
+							<div class="fl x" style="background-color: #3d82f6;height: 26px;"></div>
+							<div class="fl y" style="background-color: #FF7272;height: 26px;"></div>
+							<div class="fl z" style="background-color: #40C5D6;height: 26px;"></div>
+						</div>
+					</div>
+					<div style="margin: 20px auto; width: 420px;font-size: 20px;">
+						<div style="color: #666666;">班牌 <span class="banpai_count">0</span>台</div>
+						<div class="banpai"
+							style=" height: 26px;background-color: #ffffff;border-radius: 12px;text-align: center;">
+							<div class="fl x" style="background-color: #3d82f6;height: 26px;  color: #FFFFFF;"></div>
+							<div class="fl y" style="background-color: #DCDCDC;height: 26px;color: #FFFFFF;"></div>
+						</div>
+					</div>
+					<div style="margin: 20px auto; width: 420px;font-size: 20px;">
+						<div style="color: #666666;">功能室牌 <span class="gongnengshi_count">0</span>台</div>
+						<div class="gongnengshi"
+							style=" height: 26px;background-color: #ffffff;border-radius: 12px;text-align: center;">
+							<div class="fl x" style="background-color: #FF7272;height: 26px; color: #FFFFFF;"></div>
+							<div class="fl y" style="background-color: #DCDCDC;height: 26px;color: #FFFFFF;"></div>
+						</div>
+					</div>
+					<div style="margin: 20px auto; width: 420px;font-size: 20px;">
+						<div style="color: #666666;">其他 <span class="loupai_count">0</span>台</div>
+						<div class="loupai"
+							style=" height: 26px;background-color: #ffffff;border-radius: 12px;text-align: center;">
+							<div class="fl x" style="background-color: #40C5D6;height: 26px; color: #FFFFFF;"></div>
+							<div class="fl y" style="background-color: #DCDCDC;height: 26px;color: #FFFFFF;"></div>
+						</div>
+					</div>
+				</div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+			</div>
+			<div class="jiaoshidaoke fl">
+				<div class="title ">
+					<a href="teacherAttendance.html"> 教师到课>> </a>
+				</div>
+				<div class="teaAttendper fl">
+					<span class="class_now fl" style="font-size: 22px;"></span>
+					<div id="jiaoshikaoqin" style="height: 250PX;width: 310px;"></div>
+					<div class="count_now"
+						style="display: block;width: 100%;padding: 20px;height: 100px;margin-left: 10px;">
+						<div style="clear: both;line-height: 30px;font-size: 20px;">
+							<span class="fl"
+								style="width: 20px;display: block;height: 20px;background: #00A0E9;margin: 5px;"></span>
+							<span class="nomal_now fl" style="padding-right: 15px;"></span>
+							<span class="fl"
+								style="width: 20px;display: block;height: 20px;background: #F5BE2B;margin: 5px;"></span>
+							<span class="late_now fl"></span>
+						</div>
+						<div style="clear: both;line-height: 30px;font-size: 20px;">
+							<span class="fl"
+								style="width: 20px;display: block;height: 20px;background: #FF7272;margin: 5px;"></span>
+							<span class="lack_now fl"></span>
+						</div>
+					</div>
+				</div>
+				<div class="teaAttend fl">
+					<span class="classNumSum fl" style="font-size: 22px;"></span>
+					<div class="sum" id="jsdaoke">
+					</div>
+					<div style="display: block;width: 100%;padding: 20px 10px;height: 100px;margin-left: 10px;">
+						<div style="clear: both;line-height: 30px;font-size: 20px;">
+							<span class="fl" style="width: 20px;display: block;height: 20px;background: #ffffff;margin: 5px;
+								"></span>
+							<span class="actual fl" style="padding-right: 15px;"></span>
+
+							<span class="fl" style="width: 20px;display: block;height: 20px;background: #00A0E9;margin: 5px;
+								"></span>
+							<span class="nomal fl"></span>
+						</div>
+						<div style="clear: both;line-height: 30px;font-size: 20px;">
+							<span class="fl"
+								style="width: 20px;display: block;height: 20px;background: #F5BE2B;margin: 5px;"></span>
+							<span class="late fl" style="padding-right: 15px;"></span>
+							<span class="fl" style="width: 20px;display: block;height: 20px;background: #FF7272;margin: 5px;
+								"></span>
+							<span class="lack fl"></span>
+						</div>
+					</div>
+				</div>
+
+
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+			</div>
+			<div class="jinrikaoqin fl">
+				<div class="title ">
+					<a href="studentAttendance.html"> 学生到校>> </a>
+				</div>
+				<div id="jinrikaoqin" style=""></div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+			</div>
+			<div class="functionshiyonglv fl">
+				<div class="title ">
+					<a href="functionalRoom.html"> 功能室使用率>> </a>
+				</div>
+				<div class="sum">
+					<div class="percent-circle percent-circle-left">
+						<div class="left-content"></div>
+					</div>
+					<div class="percent-circle percent-circle-right">
+						<div class="right-content"></div>
+					</div>
+					<div class="text-circle">
+						<div class="div_leijiSum"><span class="leijiSum">0</span>%</div>
+						<div>使用率</div>
+					</div>
+				</div>
+				<div style="font-size: 21px;text-align: center;">
+					使用次数 <span class="leijiCount"></span>
+				</div>
+			</div>
+			<div class="banjipingbi fl">
+				<div class="title">
+					<a href="classRating.html"> 班级评比>></a>
+				</div>
+				<div style="font-size: 14px; margin-top: 10px;margin-left: 20px;">分数</div>
+				<div id="banjipb" style="height: 340px;margin-left: 5px; "></div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+			</div>
+			<div class="functionRoom fl">
+				<div class="title ">
+					<a href="class-active.html"> 班级上传内容统计>> </a>
+					<a style="float:right;font-size:20px;margin-right:20px;">内容条数：<span
+							id="leijiCount">0</span>活跃指数：<span id="leijiSum">0</span> </a>
+				</div>
+				<div style="font-size: 16px; margin-top: 10px;margin-left: 20px;">内容数(条)</div>
+				<div class="fl">
+					<div id="FunctionRoom"></div>
+				</div>
+				<div style="clear: both;" class="loading"><img src="images/index/loading1.gif" /></div>
+			</div>
+
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							<script src="../js/swiper.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							<script src="js/index.js"></script>
+							 <script src="../js/xueyunApi.js"></script>
+							<script src="../js/layer/layer.js"></script>
+							 <script src="../js/highcharts.js"></script>
+							 <script src="../js/mui.min.js"></script>
+		<script src="js/echarts.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var timeout;
+
+
+
+			$(function(){
+				mui.init({
+					gestureConfig: {
+						longtap: true,
+						hold: true,
+						release: true,
+						drag: true,
+					}
+				});
+				document.querySelector('body').addEventListener('hold', function(event) {
+					if (event.target == this) {
+						clearTimeout(timeout);
+						timeout = setTimeout(function() {
+							redirect("system.html");
+						}, 5000);
+					}
+				}, false);
+				document.querySelector('body').addEventListener('release', function(event) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}, false);
+				document.querySelector('body').addEventListener('drag', function(event) {
+					if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+						if (timeout) {
+							clearTimeout(timeout);
+						}
+					}
+				}, false);
+			})
+			 
+		</script>
+
+	</body>
+
+</html>

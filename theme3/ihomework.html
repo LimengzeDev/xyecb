@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="../js/mobiscroll.custom-3.0.0-beta6.min.css" rel="stylesheet" />
+		 
+		<style>
+			.middle-right-title {
+       	line-height: 90px;
+
+       	font-size: 36px;
+       	font-weight: bold;
+       }
+	   .homework {
+	   	height: 800px;
+	   	position: relative;
+	   	text-align: center;
+	   }
+	   .errors-list {
+	       overflow-y: scroll;
+		   width: 920px;
+		   height: 570px;
+	   }
+	   .errors-list::-webkit-scrollbar {
+	    display: none!important;
+	   }
+	   .homework-subject{
+		   display:flex;
+	   }
+	   .homeworkinfo{
+		   width: 1680px;
+		   display: inline-block;
+		   text-align: left;
+		   margin-top: 24px;
+	   }
+	   .homeworkinfo p {
+	   	padding: 10px 0px;
+		font-size: 26px;
+	   }
+	   /* 下拉选择 */
+	   .mbsc-control {
+	       height: 50px !important;
+	       background: transparent !important;
+	   	border-radius: 0 !important;
+	   	border: none !important;
+	   	border-bottom: 1px solid #ffffff !important;
+	   	margin: 21px 18px !important;
+	    background: url(images/arrow.png) no-repeat 80% 25px !important;
+	       /* background-position: right 25px !important; */
+	   	line-height: 50px !important;
+	   	padding-bottom: 2px !important;
+	       font-size: 26px !important;
+	   	width: 218px !important;
+		text-align: center;
+	   }
+	   .answers {
+	    font-size: 28px;
+	    padding-bottom: 16px;
+	    padding-top: 8px;
+	    padding-left: 10px;
+	    background-color: rgba(255, 255, 255, 0.1);
+	    font-weight: 500;
+	   }
+	   .time-content{
+	    font-size: 24px;
+	    color: #87E1C3;
+	    padding-left: 10px;
+	    padding-top: 10px;
+	    text-align: right;
+	    padding-bottom: 10px;
+	   }
+	   /* 统计表格 */
+	   .stat {
+	   	margin: 10px;
+		width: 594px;
+		border:1px solid rgba(255,255,255,1);
+		border-radius:10px;
+	   }
+	   
+	   .row {
+	   	display: flex;
+	   	color: #FFFFFF;
+		font-size: 26px;
+	   }
+	   
+	   .center {
+	   	text-align: center;
+	   }
+	   
+	   .row>div {
+	   	flex: 1;
+	   	white-space: nowrap;
+	   	line-height: 70px;
+	   }  
+	   .row:first-child {
+	    color: #17533F;
+		background-color: #FFFFFF;
+		font-size: 28px;
+		border-top-left-radius: 10px;
+		border-top-right-radius: 10px;
+	   }
+	   .row:first-child>div {
+	   	font-size: 28px;
+	   }
+	   .row>div:first-child {
+		    color: #FFFFFF;
+		   }
+	   .errors {
+	       margin-bottom: 35px;
+	   }
+	   .content img{
+		   width: 920px;
+	   }
+	   .layui-flow-more {
+	       text-align: center;
+	   }
+	   .opacity{
+		   opacity: 0.3;
+	   }
+	   span.time {
+	       float: left;
+	   }
+    </style>
+	<script src="../js/mui.min.js"></script>
+						 <script src="../js/mui.zoom.js"></script>
+						 <script src="../js/mui.previewimage.js"></script>
+						<script src="../js/jquery-1.11.3.min.js"></script>
+						
+						<script src="../js/config.js"></script>
+						<script src="js/Common.js"></script>
+						 <script src="../js/mobiscroll.custom-3.0.0-beta6.min.js"></script>
+						 <script src="../js/layui/layui.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var subject =[];
+			var stuInfo ={
+						CName: '',
+						Photo: '',
+						ClassName: '',
+						EduStageCode: '',
+						lifelongLearningAccount: '',
+						IDCardNo: '',
+						UserId: ''
+					};
+			var hsubject;
+			var nextfun;
+ 
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				layui.use(['flow'], function () {
+				    var flow = layui.flow;
+				    flow.load({
+				        elem: '.errors-list', //流加载容器
+				        end: ' ',
+				        scrollElem: '.errors-list',
+				        done: function (page, next) { //执行下一页的回调
+				            nextfun = next;
+				            gethomeworkList(page, next);
+				        }
+				    });
+				});
+				GetStudentInfo();
+			})
+
+			function getHomeWork() {
+				$('.subject').mobiscroll().select({
+					theme: 'android-holo-light',
+					display: 'center',
+					mode: 'scroller',
+					headerText: '选择科目',
+					lang: "zh",
+					minWidth: 200,
+					data: subject,
+
+					onSet: function(event, inst) {
+						hsubject = inst.getVal();
+						$('.errors-list .errors').remove();
+						gethomeworkList(1,nextfun);
+					}
+				});
+			};
+			function gethomeworkList(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/IHomework.ashx?action=getWrongQuestions",
+					data: {
+						"lifelongLearningAccount": stuInfo.lifelongLearningAccount, //3620067600176,
+						"stageCode": stuInfo.EduStageCode, //stuInfo.EduStageCode,
+						"courseId": hsubject, //2,
+						"pageSize": 3,
+						"pageIndex": page
+					},
+					dataType: "json",
+					cache: false,
+					success: function(msg) {
+						if (msg.ok && msg.result.ApiResultType == 1 &&
+							msg.result.Value.WrongQuestionList &&
+							msg.result.Value.WrongQuestionList.length > 0) {
+							$(msg.result.Value.WrongQuestionList).each(function() {
+                            var $note = $('.template .errors').clone();
+                            $note.find('.content img').attr("src",this.QuestionImage);
+							if(this.Answer.length>1)
+							{
+								for (var i in this.Answer) {
+								$note.find('.answer').html(this.Answer[i]);
+								}
+							}
+							else
+							{
+								$note.find('.answer').html(this.Answer);
+							}
+                            
+                            $note.find('.knowledge-point').html("知识点："+this.KnowledgePoints);
+							if(this.KnowledgePoints !="")
+							{
+								 // $note.find('.knowledge-point').css("margin-right","20px");
+								 $note.find('.knowledge-point').html("知识点："+this.KnowledgePoints);
+							}
+							else
+							{
+								 $note.find('.knowledge-point').html("知识点：暂无");
+							}
+                            $note.find('.time').html(this.WrongDate.substring(0,10));
+                            $note.insertBefore(".errors-list .layui-flow-more");
+                        
+							})
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.result.Value.TotalCount/3);
+							if (page < msg.result.Value.TotalCount/3) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+						mui.previewImage();
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+				setTimeout(function(){$('.homeworkinfo').show();}, 500);
+			}
+			function getBind() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/IHomework.ashx?action=getCourseList",
+					data: {stageCode: stuInfo.EduStageCode},
+					dataType: "json",
+					cache: false,
+					async: false,
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//类别
+							for (var i in msg.data) {
+								subject.push({
+									value: msg.data[i].Code,
+									text: msg.data[i].Name.replace('小学', '').replace('初中', '').replace('高中', ''),
+								});
+							}
+							hsubject = msg.data[0].Code;
+						}
+					},
+					error: function() {
+						swal("失败！", "获取信息失败！", "error");
+					}
+				});
+			}
+			function GetStudentInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": userId
+					},
+					dataType: "json",
+					cache: false,
+					async: false,
+					success: function(result) {
+						if(result.data) {
+							stuInfo.EduStageCode = result.obj.EduStageCode;
+							if(result.data.IdCardNo !="")
+							{
+								getLifelongLearningAccount(result.data.IdCardNo);
+							}
+							else
+							{
+								getLifelongLearningAccount(result.data.IdCardNo);
+								// swal("失败！", "未完善身份证信息身份证信息后再使用！", "error");
+							}
+						}
+						getBind();
+						getHomeWork();
+					}
+				});
+			}
+			function getLifelongLearningAccount(idCardNo) {
+				$.ajax({
+					type: 'get',
+					url: url + "/API/IHomework.ashx",
+					data: {
+						"action": "getLifelongLearningAccount",
+						"idCardNo": idCardNo //"360124200809013020"//
+					},
+					dataType: 'json',
+					success: function(result) {
+						// 成功获取到了
+						if (result.code) {
+							// 加载数据
+							stuInfo.lifelongLearningAccount = result.data;
+							getCourseDocumentList(result.data);
+						} else {
+							swal("失败！", "未检测到您的小孩注册或使用过智慧作业！", "error");
+						}
+					},
+					error: function() {
+						swal("失败！", "获取信息失败！", "error");
+					},
+				});
+			}
+			function getCourseDocumentList(lifelongLearningAccount) {
+				$.ajax({
+					type: 'get',
+					url: url + "/API/IHomework.ashx",
+					data: {
+						"action": "getCourseDocumentList",
+						"lifelongLearningAccount": stuInfo.lifelongLearningAccount //"3620067600176"//
+					},
+					dataType: 'json',
+					success: function(data) {
+						// 成功获取到了
+						if (data.ok && data.result.ApiResultType == 1 &&
+							data.result.Value && data.result.Value.length > 0) {
+							$(data.result.Value).each(function() {
+								var div = $("<div class='row center'>");
+								div.append("<div>" + this.CourseCode + "</div>")
+								div.append("<div class='opacity'>" + (this.QuestionCount>0?this.QuestionCount:'') + "</div>")
+								div.append("<div class='opacity'>" + (this.QuestionCount>0?this.QuestionWrongCount:'') + "</div>")
+								div.append("<div class='opacity'>" + (this.QuestionCount>0?this.Correct+'%':'') + "</div>")
+								div.append("<div class='opacity'>" + (this.QuestionCount>0?this.Nearly+'%':'') + "</div>")
+								$(".stat").append(div);
+								})
+							$('.no-result').hide();
+						} else {
+							$('.no-result').show();
+						}
+					},
+					error: function() {
+						plus.nativeUI.toast("网络连接错误！", {
+							verticalAlign: 'center'
+						});
+					},
+				});
+			}
+			setTimeout(loadscript, 100);
+		</script>
+	</head>
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="homework ">
+					<div class="middle-right-title tc bbcr3">
+						智慧作业
+					</div>
+					<div class="homeworkinfo" style="display: none;">
+						<div class="homework-list fl">
+							<div class="homework-subject">
+								<p>科目：</p>
+								<select class="subject"></select>
+							</div>
+							<div class="errors-list"></div>
+						</div>
+
+						<div class="homework-stat fr">
+							<div class="stat">
+								<div class="row center">
+									<div style="color: #17533F;">科目</div>
+									<div>题量</div>
+									<div>错题数</div>
+									<div>正确率</div>
+									<div>上一次</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="btn-back"></div>
+			<div class=" hidden template">
+			    <div class="errors">
+					<div class="time-content">
+					    <span class="knowledge-point"></span>
+					    <span class="time"></span>
+					</div>
+			        <div class="content">
+			            <img src="" data-preview-src="" data-preview-group="1" >
+			        </div>
+			        <div class="answers-info">
+						<div class="answers">
+							<span>解析：</span>
+							<span class="answer">C</span>
+						</div>
+			        </div>
+			    </div>
+			</div>
+		</div>
+	</body>
+
+</html>

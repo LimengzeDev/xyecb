@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	<link href="css/exam.css" rel="stylesheet" />
+	 
+</head>
+<html>
+
+<body class="plus">
+	<div class="content">
+		<div class="head bc">
+			<div class="head-top">
+				<div class="head-class fl">
+					<span class="fl"></span>
+				</div>
+				<div id="RoomTitle"><span>第三考场</span></div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation">&nbsp;</li>
+						<li class="weather-temperature tr">&nbsp;</li>
+					</ul>
+					<img class="img-weather fl" src="images/weather/101.png" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="middle">
+			<div id="TestTitle"> <span>文明考风、诚信考试</span>
+				<div>第三考场第三考场第三考场</div>
+			</div>
+			<div class="middle-left">
+				<div class="middle-left-top">
+					<div class="exam_info fl">
+						<table>
+							<tr>
+								<td width="160">考试科目：</td>
+								<td id="SubjectName"></td>
+							</tr>
+							<tr>
+								<td>考试时间：</td>
+								<td id="TestTime"></td>
+							</tr>
+							<tr>
+								<td>监考老师：</td>
+								<td id="TestTeachers"></td>
+							</tr>
+							<tr>
+								<td>巡考老师：</td>
+								<td id="XunKaoTeachers"></td>
+							</tr>
+						</table>
+					</div>
+					<div class="attence_info fl">
+						<ul>
+							<li>
+								<div class='num all'>0</div>
+								<div class='desc'>应到</div>
+							</li>
+							<li>
+								<div class='num actual'>0</div>
+								<div class='desc'>实到</div>
+							</li>
+							<li>
+								<div class='num late'>0</div>
+								<div class='desc red'>迟到</div>
+							</li>
+							<li>
+								<div class='num lack'>0</div>
+								<div class='desc red'>未到</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="stu_info">
+					<ul>
+					</ul>
+
+				</div>
+				<div class="exam_plan fl">
+					<p>考试安排</p>
+					<table>
+						<tr>
+							<th>课程</th>
+							<th>日期</th>
+							<th>时间</th>
+						</tr>
+
+					</table>
+				</div>
+
+			</div>
+			<div id="TestInstruction">考老师巡考老师巡考老师老师巡考老师巡考老师巡考老师</div>
+		</div>
+		<a class="btn-eaxm" href="javascript:swiperCard('index.html');"></a>
+		<div class="btn-attence"></div>
+	</div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+					
+					<script src="../js/layer/layer.js"></script>
+					<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script type="text/javascript" charset="utf-8">
+		
+
+		$(function(){
+			lazyimg("images/backimg.jpg");
+			$(".foot").hide();
+			$(".quitExam").hide();
+			GetAttence();
+			GetEcbConfig();
+			$(".attence_info ul li").click(function() {
+				var msg = $(this).find(".num").attr("tips");
+				if(msg) {
+					var width = "auto";
+					if(msg.length > 30) {
+						width = "500px";
+					}
+					layer.open({
+						content: [msg, this],
+						type: 4,
+						shadeClose: true,
+						time: 20000,
+						closeBtn: 0,
+						area: width
+					});
+				}
+			})
+		})
+		//获取配置信息
+		function GetEcbConfig() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=EcbInfo",
+				data: {
+					"action": "GetEcbConfig",
+					"columnid": columnId
+				},
+				success: function(msg) {
+					if(msg.code && msg.data.TestTitle) {
+						$('#TestTitle span').html(msg.data.TestTitle);
+					}
+				}
+			});
+		}
+
+		function GetAttence() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=Exam",
+				data: {
+					"action": "getPckTest",
+					"id": classid
+				},
+				success: function(msg) {
+					if(msg.code) {
+						$("#TestTeachers").html("");
+						$("#XunKaoTeachers").html("");
+						if(msg.data.TestTime != null) {
+							$("#TestTime").html(msg.data.TestTime);
+						}
+						if(msg.data.SubjectName != null) {
+							$("#SubjectName").html(msg.data.SubjectName);
+						}
+						if(msg.data.RoomTitle != null) {
+							$("#RoomTitle").html(msg.data.RoomTitle);
+						}
+						$('#TestTitle div').html(msg.data.TestTitle);
+						$('#TestInstruction').html("注意事项：" + msg.obj);
+						if(msg.data.RoomTitle != null) {
+							$.each(msg.data.TestTeachers, function() {
+								$("#TestTeachers").append(this + " ");
+							});
+							$.each(msg.data.TestXunKao, function() {
+								$("#XunKaoTeachers").append(this + " ");
+							});
+						}
+						//考场签到
+						if(msg.data.TestRerocds != null) {
+							$(".attence_info ul .all").html(msg.data.TestRerocds["应到"]);
+							$(".attence_info ul .actual").html(msg.data.TestRerocds["实到"]);
+							$(".attence_info ul .late").html(msg.data.TestRerocds["迟到"]).attr("tips", msg.obj2 ? msg.obj2.join('、') : "");
+							$(".attence_info ul .lack").html(msg.data.TestRerocds["未到"]).attr("tips", msg.obj3 ? msg.obj3.join('、') : "");
+						} else {
+							$(".attence_info ul .num").html("-").attr("tips", "");
+						}
+						//考场学生
+						$(".stu_info ul").html("");
+						if(msg.data.TestStudent != null) {
+							$.each(msg.data.TestStudent, function() {
+								var seatNum = this.SeatNumber > 0 ? this.SeatNumber + '号' : "";
+								$(".stu_info ul").append('<li><div class="stuname">' + this.StudentName + '</div><div class="seatnum">' + seatNum +
+									'</div></li>');
+							});
+						}
+						//考试安排
+						$(".exam_plan table tr").has('td').remove();
+						if(msg.data.TestStudent != null) {
+							$.each(msg.data.TestSubjectTime, function() {
+								$(".exam_plan table").append('<tr><td>' + this.Subject + '</td><td>' + this.Date + '</td><td>' + this.Time +
+									'</td></<tr>');
+							});
+						}
+					}
+				}
+			});
+			setTimeout(GetAttence, 60000);
+		}
+		 
+	</script>
+</body>
+
+</html>

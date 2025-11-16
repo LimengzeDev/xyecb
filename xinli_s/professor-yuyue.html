@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<style>
+			.middle{color: #000;}
+			.photo {
+				background: url('images/admin.png') no-repeat center center/cover;
+				margin: auto;
+				width: 267px;
+				height: 357px;
+			}
+
+			.name {
+				font-weight: 700;
+				font-size: 30px;
+				margin-top: 100px;
+				margin-bottom: 34px;
+				text-align: center;
+			}
+
+			.desc {
+				line-height: 30px;
+				letter-spacing: 1.2px;
+				overflow-y: auto;
+				margin-bottom: 50px;
+			}
+			.title{padding-left: 80PX;text-align: left;}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="title">专家介绍<div class="btn-title-1" onclick="YuYue()">预约</div><div class="btn-title-back">返回</div>
+				</div>
+				<div style="margin-top: 60px;padding: 0 100px;" >
+					<div class="fl">
+						<div class="photo"></div>
+						<div class="name"> </div>
+					</div>
+					<div class="fr" style="width: 500px;height: 1200px;overflow: auto;">
+						<div class="desc"> </div>
+						<div class="info"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script>
+			var id = $.getUrlParam("id");
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=XinLi",
+				data: {
+					"action": "getXinLiProfessorList",
+					"columnId": columnId,
+					"yuyue":1
+				},
+				success: function(msg) {
+					if (msg.code && msg.data.length > 0) {
+						$(msg.data).each(function(i, n) {
+							if(this.UserId==id){
+								$(".name").html(this.CName);
+								$(".desc").html(this.UserTitle);
+								if (this.Photo) {
+									$('.photo').css("background-image", "url(" + (webUrl + this.Photo) + ")");
+								}
+								$(".info").html(this.UserSummary); 
+							}
+						})
+					}
+				}
+			});
+			function YuYue() {
+				redirect("yuyue.html?id="+id);
+			}
+		</script>
+	</body>
+</html>

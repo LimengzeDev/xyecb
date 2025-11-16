@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>问卷调查</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<style>
+			.survey-title {
+				font-size: 24px;
+				text-align: center;
+				margin: 20px 0;
+				color: #333;
+				font-weight: bold;
+			}
+			.question-container {
+				margin-bottom: 40px;
+				background: #fff;
+				border-radius: 8px;
+				padding: 20px;
+				box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+			}
+			.question-title {
+				font-size: 18px;
+				color: #333;
+				margin-bottom: 15px;
+				padding-bottom: 10px;
+				border-bottom: 1px solid #eee;
+			}
+			.chart-container {
+				height: 400px;
+				margin: 0 auto;
+			}
+			.no-data {
+				text-align: center;
+				padding: 30px;
+				color: #999;
+				font-size: 16px;
+			}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="middle-title pr">
+					
+				</div>
+				
+				<!-- 问卷内容区域 -->
+				<div id="survey-container">
+					<div class="layui-container">
+						<div id="survey-title" class="survey-title"></div>
+						<div id="question-list"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="loading"><img src="images/index/loading1.gif" /></div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function(){
+				GetWjdc();
+				RedirectTimer(60000);
+			})
+			
+			// 获取问卷数据
+			function GetWjdc(){
+				$.getJSON(url + "/api/ecb/api.ashx?type=WJDC&" ,{columnId:columnId,action:"getWJDCData"},function(res){
+					$(".loading").hide();
+					if(res.code){
+						// 显示问卷标题
+						$("#survey-title").html(res.data.SurveyTitle);
+						$(".middle-title").html(res.data.SurveyTitle);
+						
+						// 如果有问题数据
+						if(res.data.Questions && res.data.Questions.length > 0) {
+							renderQuestions(res.data.Questions);
+						} else {
+							$("#question-list").html('<div class="no-data">暂无问卷数据</div>');
+						}
+					} else {
+						$("#survey-container").html('<div class="no-data">' + (res.msg || '获取问卷数据失败') + '</div>');
+					}
+				}).fail(function() {
+					$(".loading").hide();
+					$("#survey-container").html('<div class="no-data">网络错误，请稍后再试</div>');
+				});
+			}
+			
+			// 渲染问题列表
+			function renderQuestions(questions) {
+				var questionHtml = '';
+				
+				// 遍历每个问题
+				$.each(questions, function(index, question) {
+					// 问题序号从1开始
+					var questionNum = index + 1;
+					
+					// 创建问题容器
+					questionHtml += '<div class="question-container">';
+					questionHtml += '<div class="question-title">' + questionNum + '. ' + question.QuestionTitle + '</div>';
+					
+					// 如果有选项数据
+					if(question.Options && question.Options.length > 0) {
+						questionHtml += '<div id="chart-' + question.QuestionId + '" class="chart-container"></div>';
+					} else {
+						questionHtml += '<div class="no-data">该问题暂无选项数据</div>';
+					}
+					
+					questionHtml += '</div>';
+				});
+				
+				// 添加到页面
+				$("#question-list").html(questionHtml);
+				
+				// 渲染图表
+				$.each(questions, function(index, question) {
+					if(question.Options && question.Options.length > 0) {
+						renderChart(question);
+					}
+				});
+			}
+			
+			// 渲染饼图
+			function renderChart(question) {
+				// 准备图表数据
+				var chartData = [];
+				var colors = ['#7cb5ec', '#434348', '#90ed7d', '#f7a35c', '#8085e9', 
+					'#f15c80', '#e4d354', '#2b908f', '#f45b5b', '#91e8e1'];
+				
+				$.each(question.Options, function(index, option) {
+					// 控制选项标题长度，超过15个字符则截断
+					var optionTitle = option.OptionTitle;
+					if(optionTitle.length > 15) {
+						optionTitle = optionTitle.substring(0, 15) + '...';
+					}
+					
+					chartData.push({
+						name: optionTitle,
+						y: option.Count,
+						color: colors[index % colors.length] // 循环使用颜色
+					});
+				});
+				
+				// 创建饼图
+				Highcharts.chart('chart-' + question.QuestionId, {
+					chart: {
+						type: 'pie'
+					},
+					title: {
+						text: null
+					},
+					tooltip: {
+						pointFormat: '{series.name}: <b>{point.y}人</b>'
+					},
+					accessibility: {
+						point: {
+							valueSuffix: '人'
+						}
+					},
+					plotOptions: {
+						pie: {
+							allowPointSelect: true,
+							cursor: 'pointer',
+							dataLabels: {
+								enabled: true,
+								format: '<b>{point.name}</b><br>{point.y}人<br>{point.percentage:.1f}%',
+								distance: 15,
+								style: {
+									fontWeight: 'normal',
+									color: '#333'
+								}
+							},
+							showInLegend: true
+						}
+					},
+					legend: {
+						enabled: true,
+						layout: 'horizontal',
+						align: 'center',
+						verticalAlign: 'bottom',
+						itemStyle: {
+							fontWeight: 'normal'
+						}
+					},
+					series: [{
+						name: '选择人数',
+						colorByPoint: true,
+						data: chartData
+					}],
+					credits: {
+						enabled: false
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

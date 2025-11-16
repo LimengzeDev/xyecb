@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html style="height: 100%;">
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+
+		<style>
+			.btn-back {
+				background: url('images/btn-back.png') no-repeat;
+				position: absolute;
+				right: 30px;
+				bottom: 97px;
+				width: 106px;
+				height: 113px;
+				z-index: 999;
+			}
+
+			.iframe {
+				position: absolute;
+				height: 100%;
+				z-index: 1;
+				width: 100%;
+				text-align: center;
+				background-color: #f6f6f6;
+			}
+
+			.iframe1 {
+				margin: auto;
+			}
+
+			#main {
+				pointer-events: visible;
+			}
+		</style>
+	</head>
+	<body style="height: 100%;margin: 0;position: relative;">
+		<div class="iframe">
+			<iframe id='main' sandbox="allow-same-origin allow-scripts allow-forms" allowfullscreen frameborder="0" align="middle"
+			 width="1920" height="100%" border="0" src=""></iframe>
+		</div>
+		<div class="btn-back" url="stuinfo.html"></div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script>
+			if (localStorage.getItem("IdCardNo") && localStorage.getItem("IdCardNo").length > 0) {
+				document.getElementById("main").contentWindow.location.href ="https://www.vimo985.com/userContent/#/login?key=17F9536C283B18FB986A1EAF0BC79ACD&user="+localStorage.getItem("IdCardNo");
+			}
+		</script>
+	</body>
+
+</html>

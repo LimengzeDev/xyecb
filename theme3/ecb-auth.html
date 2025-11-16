@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>设备绑定</title>
+
+		<style>
+			html {
+				height: 100%;
+			}
+
+			body {
+				width: 100%;
+				height: 100%;
+				background-image: url(images/bg-ecb-auth1.png);
+				background-size: 100% 100%;
+				background-repeat: no-repeat;
+				margin: 0;
+				padding: 0;
+			}
+
+			.content {
+				text-align: center;
+				color: #222222;
+			}
+
+			.content .seriano {
+				position: fixed;
+				top: 0;
+				right: 20px;
+				font-size: 30px;
+				color: #222;
+			}
+
+			.content .title {
+				font-size: 4.583vw;
+				font-weight: bold;
+				margin-bottom: 7.4vh;
+				padding-top: 6.0185vh;
+			}
+
+			#qrcode img {
+				display: block;
+				padding: 10px;
+				background-color: #fff;
+				border: 1px solid #7D7D7D;
+				margin: auto;
+			}
+
+			.qrcodeshade {
+				height: 400px;
+				background: url(images/qrcodeshade.jpg) center center no-repeat;
+				margin: auto;
+				border: none;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 2.1vw;
+			}
+
+			.content .explain {
+				font-size: 1.77vw;
+				margin-top: 20px;
+			}
+
+			/*扫码成功*/
+
+			.scan-success {
+				display: none;
+				text-align: center;
+				margin: auto;
+			}
+
+			.scan-success img {
+				width: 20vw;
+				height: 25vh;
+				margin-left: 88px;
+			}
+
+			.success {
+				color: #6ff737;
+				font-weight: bold;
+				padding: 20px 0 15px 0;
+				font-size: 26px;
+			}
+
+			.return {
+				color: #222222;
+				font-size: 24px;
+			}
+
+			.return span {
+				cursor: pointer;
+			}
+
+			/*适配竖版 720 × 1280 1080 × 1920*/
+
+			@media (max-width: 1200px) {
+				body {
+					background-image: url(images/bg-ecb-auth2.png);
+				}
+
+				.content .title {
+					font-size: 10.185vw;
+					margin-bottom: 4.167vh;
+					padding-top: 16.667vh;
+				}
+
+				.qrcodeshade {
+					width: 37.037vw;
+					height: 21.615vh;
+					font-size: 4.5vw;
+				}
+
+				.content .explain {
+					font-size: 3.67vw;
+				}
+
+				/*扫码成功*/
+				.scan-success img {
+					width: 60vw;
+					height: 28vh;
+				}
+
+				.success {
+					padding: 20px 0 15px 0;
+					font-size: 40px;
+				}
+
+				.return {
+					font-size: 36px;
+				}
+			}
+
+			.time {
+				position: fixed;
+				left: 20px;
+				top: 0;
+				font-size: 30px;
+				color: #222;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="time"></div>
+			<div class="seriano">设备编号：</div>
+			<div class="title">设备初始化</div>
+			<div class="qrcodeshade">二维码已过期<br>请点击刷新</div>
+			<div id="qrcode"></div>
+			<div class="scan-success">
+				<img src="../images/appbind_scansuc.png" alt="Alternate Text" />
+				<div class="success">扫码成功，请在手机上初始化信息</div>
+				<div class="return"><span>返回重新扫码</span></div>
+			</div>
+			<div class="explain">请技术员扫码初始化</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/wifi.js"></script>
+		<script src="../js/qrcode.min.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var qrcode; //二维码对象
+			var sid; //二维码唯一标识
+			var expires; //二维码有幸有效时间(时间戳)
+			var seconds = 1200000; //过期时间秒
+			var isExpire = false; //是否过期
+			var scanTimeout;
+			var scanInterval;
+			var qrUrl = "http://qr.xydzbp.com/";
+			var clickCount = 0;
+			var clickTimeout;
+			$(function() {
+				localStorage.setItem("isLog", "true");
+				InitPage();
+				CheckNet();
+				setInterval(function() {
+					var dt = new Date();
+					$(".time").html(dt.getFullYear() + "年" + (dt.getMonth() + 1) + "月" + dt.getDate() + "日 " + (
+							dt.getHours().toString().length == 1 ? "0" + dt.getHours() : dt.getHours()) +
+						":" + (dt.getMinutes().toString().length == 1 ? "0" + dt.getMinutes() : dt
+							.getMinutes()));
+				}, 5000);
+				//点击任意位置10次退出系统
+				$('.seriano').on("touchstart", function() {
+					clickCount++;
+					if (clickCount > 9) {
+						clickCount = 0;
+						layer.prompt({
+							title: '请输入管理密码',
+							formType: 1,
+							shadeClose: false
+						}, function(val, index) {
+							if (checkUserAuth(val)) {
+								if (!plus) return;
+								plus.runtime.quit();
+								layer.close(index);
+							}
+						});
+					}
+					if (clickTimeout) {
+						clearTimeout(clickTimeout);
+					}
+					clickTimeout = setTimeout(function() {
+						clickCount = 0;
+					}, 3000);
+				})
+				//点击刷新二维码
+				$('.qrcodeshade').click(function() {
+					isExpire = false;
+					$('.qrcodeshade').hide();
+					refresh();
+				});
+				//返回重新扫码
+				$(".return span").click(function() {
+					refresh();
+				})
+			})
+
+			function InitPage() {
+				if (getUUID()) {
+					$('.seriano').html('设备编号：' + getUUID());
+					getConfig();
+				} else {
+					setTimeout(InitPage, 500);
+				}
+			}
+			// 生成二维码
+			function CreateQRcode() {
+				var uuid = getUUID();
+				if (!uuid || uuid == "undefined") {
+					$('.qrcodeshade').show();
+					return
+				} else {
+					$('.qrcodeshade').hide();
+				}
+
+				sid = $.getGuid();
+				expires = (new Date()).getTime(); //获取当前时间戳
+				expires += seconds; //过期时间
+
+				//第一次进来的时候设置好二维码所需要的配置
+				if (qrcode == undefined) {
+					var width = window.screen.width;
+					var height = window.screen.height;
+					if (width < height) {
+						qrcode = new QRCode(document.getElementById("qrcode"), {
+							width: 190,
+							height: 190,
+							colorDark: '#000000',
+							colorLight: '#ffffff',
+							correctLevel: QRCode.CorrectLevel.H
+						});
+					} else {
+						qrcode = new QRCode(document.getElementById("qrcode"), {
+							width: 190,
+							height: 190,
+							colorDark: '#000000',
+							colorLight: '#ffffff',
+							correctLevel: QRCode.CorrectLevel.H
+						});
+					}
+				}
+
+				//没有过期
+				if (!isExpire) {
+					isExpire = true;
+					var json = {
+						'type': 'auth',
+						'sid': sid,
+						'SeriaNo': getUUID(),
+						'expires': expires
+					}
+					//生成二维码
+					qrcode.makeCode(JSON.stringify(json));
+
+					//300秒二维码过期
+					scanTimeout = setTimeout(CreateQRcode, seconds);
+
+					//检测扫码情况，3秒一次
+					scanInterval = self.setInterval(ScanCheck, 3000);
+				} else {
+					//过期
+					$(".scan-success").hide();
+					$('#qrcode').hide();
+					$('.qrcodeshade').show();
+					clearInterval(scanInterval);
+					clearTimeout(scanTimeout);
+				}
+			}
+
+			//检测扫码情况
+			function ScanCheck() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "get",
+					url: qrUrl + "/api/ecb/qrcodescan.ashx?action=GetScan",
+					data: datas,
+					dataType: "json",
+					async: true,
+					success: function(msg) {
+						if (msg.code == 201) {
+							//扫码成功 
+							$(".scan-success").show();
+							$("#qrcode").hide();
+							$('.explain').hide();
+						} else if (msg.code == 202) {
+							console.log("授权成功" + JSON.stringify(msg));
+							//确认成功
+							clearInterval(scanInterval);
+							clearTimeout(scanTimeout);
+							//扫码登录
+							if (msg.memo != '') {
+								var reg = /(http?:\/\/)/gi;
+								var url = msg.memo.replace(reg, '');
+								localStorage.setItem("url", 'http://' + url);
+								//通过url找webUrl columnId classId brandsType
+								getConfig()
+							} else {
+								layer.msg('未获取到信息，请重新扫码');
+								refresh();
+							}
+						}
+					},
+					error: function(msg) {}
+				});
+			}
+
+			function getConfig() {
+				url = localStorage.getItem("url");
+				if (!url) {
+					refresh();
+					return
+				}
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "getClassBrandInfo",
+						"SeriaNo": getUUID(),
+						"url": url
+					},
+					dataType: "json",
+					async: true,
+					success: function(msg) {
+						console.log("设备信息初始化" + JSON.stringify(msg));
+						if (msg.code) {
+							if (!isNaN(msg.data.BrandsType)) {
+								localStorage.setItem('brandsType', msg.data.BrandsType);
+							}
+							if (msg.data.ClassId.length > 0) {
+								localStorage.setItem('classId', msg.data.ClassId);
+								localStorage.setItem('placeId', msg.data.PlaceId);
+							}
+							if (!isNaN(msg.data.ColumnId) && msg.obj != null && msg.obj.length > 0 && !isNaN(msg
+									.obj1)) {
+								localStorage.setItem('columnPath', msg.data.ColumnPath);
+								localStorage.setItem('columnId', msg.data.ColumnId);
+								localStorage.setItem('groupId', 'BP_' + msg.obj1);
+								localStorage.setItem('webUrl', 'http://' + msg.obj);
+								var webUrl = localStorage.getItem('webUrl');
+								//判断是否是url
+								var reg = /[a-zA-z]+:\/\/[^\s]*/;
+								if (reg.test(webUrl)) {
+									location.href = '../index.html';
+								} else {
+									layer.msg('webUrl不是一个正确的url');
+									refresh();
+								}
+							} else {
+								layer.msg('ColumnId不是数字或webUrl为空');
+								refresh();
+							}
+						} else {
+							layer.msg(msg.msg);
+							refresh();
+						}
+					},
+					error: function(msg) {
+						layer.msg('信息获取错误');
+						refresh();
+					}
+				});
+			}
+
+			//清除垃圾数据
+			function ClearScan() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "post",
+					url: qrUrl + "/api/ecb/qrcodescan.ashx?action=ClearScan",
+					data: datas,
+					dataType: "json",
+					async: false,
+					success: function(msg) {},
+					error: function(msg) {}
+				});
+			}
+
+			function refresh() {
+				//清除垃圾数据
+				ClearScan();
+				//重新扫码
+				$(".scan-success").hide();
+				$("#qrcode").show();
+				$('.explain').show();
+				clearInterval(scanInterval);
+				clearTimeout(scanTimeout);
+				CreateQRcode();
+			}
+		</script>
+	</body>
+
+</html>

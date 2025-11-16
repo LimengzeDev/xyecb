@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>新闻详情</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.swiper-container {
+				color: #222222;
+				height: 840px;
+				/*overflow-y: auto;*/
+				letter-spacing: 2px;
+			}
+			
+			.newdetails-title {
+				display: inline-block;
+				width: 95%;
+				font-size: 36px;
+				font-weight: bold;
+				line-height: 175%;
+				margin: 0 2.5%;
+				margin-top: 25px;
+			}
+			
+			.div-newsdetails {
+				height: 690px;
+				overflow-y: auto;
+			}
+			
+			.newdetails-top {
+				width: 95%;
+				margin: 20px auto;
+			}
+			
+			.newdetails-middle {
+				width: 95%;
+			}
+			
+			.img {
+				text-align: center;
+			}
+			
+			.newdetails-middle a.pic {
+				width: 100%;
+				height: 395px;
+				background: no-repeat;
+				background-size: 100% 100%;
+				display: inline-block;
+			}
+			
+			.img img {
+				max-height: 400px;
+			}
+			
+			.newdetails-bottom {
+				width: 95%;
+				margin-top: 2.5%;
+				font-size: 24px;
+				position: relative;
+				line-height: 170%;
+			}
+			
+			.newdetails-bottom p {
+				color: #000;
+				font-size: inherit;
+				margin: 10px 0;
+			}
+			
+			.lblDate {
+				display: block;
+				line-height: 200%;
+			}
+			
+			@media (min-width: 1200px) {
+				.swiper-container {
+					/*height: 534px;*/
+					height: 49.4vh;
+				}
+				.newdetails-title {
+					font-size: 1.875vw;
+					margin-top: 2.315vh;
+				}
+				.div-newsdetails {
+					height: 41.25vh;
+					overflow-y: auto;
+				}
+				.newdetails-top {
+					margin: 1.85vh auto;
+					font-size: 20px;
+				}
+				.newdetails-middle a.pic {
+					/*width: 36.46vw;
+					height: 36.57vh;*/
+				}
+				.img img {
+					min-height: 37vh;
+				}
+				.newdetails-bottom {
+					font-size: 1.25vw;
+				}
+				.lblDate {
+					display: initial;
+					line-height: inherit;
+				}
+			}
+			/*@media (min-width: 1200px) {
+				.swiper-container {
+					height: 534px;
+				}
+				.lblDate {
+					display: initial;
+					line-height: inherit;
+				}
+			}*/
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>校园新闻</span>
+				</div>
+				<div class="swiper-container middle-content">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide">
+							<span class="newdetails-title tc"></span>
+							<div class="div-newsdetails scrollbar">
+								<div class="newdetails-top tc bc">
+									<span class="lblCreator"></span>
+									<span class="lblDate"></span>
+								</div>
+								<div class="newdetails-middle bc img">
+								</div>
+								<div class="newdetails-bottom bc lblContent">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<input id="inp-prev" type="hidden" name="name" value="" />
+		<input id="inp-active" type="hidden" name="name" value="" />
+		<input id="inp-next" type="hidden" name="name" value="" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		 <script src="../js/mui.min.js"></script>
+		 <script src="../js/mui.zoom.js"></script>
+		 <script src="../js/mui.previewimage.js"></script>
+		 <script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+			$(function(){
+				var id = $.getUrlParam("id");
+
+				var swiper = new Swiper('.swiper-container', {
+					on: {
+						//初始化
+						init: function() {
+							$.ajax({
+								type: "get",
+								url: url + '/api/ecb/api.ashx?type=News',
+								data: {
+									"action": "getNewsInfo",
+									"id": id
+								},
+								dataType: "json",
+								cache: false,
+								success: function(msg) {
+									if(msg.data) {
+										FillContent($(".swiper-slide"), 0, swiper, msg.data, msg.obj3[0]);
+									}
+									if(msg.obj) {
+										FillContent($(".swiper-slide").eq(0).clone(), 1, swiper, msg.obj, msg.obj3[1]);
+									}
+									if(msg.obj1) {
+										FillContent($(".swiper-slide").eq(0).clone(), 2, swiper, msg.obj1, msg.obj3[2]);
+									}
+									mui.previewImage();
+								}
+							});
+						},
+						//左滑动
+						slideNextTransitionStart: function() {
+							var len = $(".swiper-slide").length;
+							//alert(swiper.activeIndex)
+							if(len == swiper.activeIndex + 1) {
+								var id = $("#inp-next").val();
+								var div = $(".swiper-slide").eq(0).clone();
+								$.ajax({
+									type: "get",
+									url: url + '/api/ecb/api.ashx?type=News',
+									data: {
+										"action": "getNextClassNewsInfo",
+										"id": id,
+										"page_type": 2
+									},
+									dataType: "json",
+									cache: false,
+									success: function(msg) {
+										if(msg.data) {
+											FillContent($(".swiper-slide").eq(0).clone(), 2, swiper, msg.data, msg.obj1);
+										}
+										mui.previewImage();
+									}
+								});
+							}
+						},
+						//右滑动
+						slidePrevTransitionStart: function() {
+							//alert(swiper.activeIndex)
+							if(swiper.activeIndex == 0) {
+								var id = $("#inp-prev").val();
+								var div = $(".swiper-slide").eq(0).clone();
+								$.ajax({
+									type: "get",
+									url: url + '/api/ecb/api.ashx?type=News',
+									data: {
+										"action": "getNextClassNewsInfo",
+										"id": id,
+										"page_type": 1
+									},
+									dataType: "json",
+									cache: false,
+									success: function(msg) {
+										if(msg.data) {
+											FillContent($(".swiper-slide").eq(0).clone(), 1, swiper, msg.data, msg.obj1);
+										}
+										mui.previewImage();
+									}
+								});
+							}
+						},
+						touchEnd: function(event) {
+							if(swiper.translate > 200) {
+								layer.msg("已经是第一页");
+							}
+
+							dis = $(".div-newsdetails").width() * ($('.swiper-slide').length - 1) + 70;
+							TR = swiper.translate
+							if(TR < -dis) {
+								layer.msg("已经是最后一页");
+							}
+						}
+					}
+				});
+				RedirectTimer(30000);
+			})
+
+			//填充内容 1.div代表需要填充内容的元素 2.type 0本身 1上一条 2下一条 3.swiper插件本身 4.msg 数据源
+			function FillContent(div, type, swiper, data, Creator) {
+				div.find(".newdetails-title").html("");
+				div.find(".lblContent").html("");
+				div.find(".lblCreator").html("");
+				div.find(".lblDate").html("");
+				div.find(".div-newsdetails .img").html("");
+
+				div.find(".newdetails-title").html(data.Title);
+				div.find(".lblContent").html(data.Content);
+				//div.find(".lblContent").append("<div class='cb'></div>");
+				div.find(".lblContent").find("img").each(function(i) {
+					var reg = /[a-zA-z]+:\/\/[^\s]*/;
+					if(reg.test($(this).attr('src'))) {
+						div.find(".lblContent").find("img").eq(i).attr('src', $(this).attr('src'));
+					} else {
+						div.find(".lblContent").find("img").eq(i).attr('src', webUrl + $(this).attr('src'));
+					}
+				});
+				div.find(".lblCreator").html("发布人:" + Creator);
+				var time;
+				if(data.AddTime.length > 10) {
+					time = data.AddTime;
+				}
+				div.find(".lblDate").html("发布时间:" + time);
+				if(data.ImgUrl && data.ImgUrl.length > 0) {
+					var a = $('<a class="pic"></a>');
+					var img = $("<img data-preview-src='' data-preview-group='" + data.Id + "'>").attr("src", webUrl + data.ImgUrl);
+					a.html(img);
+					div.find(".div-newsdetails .img").html(a);
+				}
+
+				if(type == 0) {
+					$("#inp-active").val(data.Id);
+					$(".swiper-wrapper").append(div);
+				} else if(type == 1) {
+					$("#inp-prev").val(data.Id);
+					swiper.prependSlide(div);
+				} else if(type == 2) {
+					$("#inp-next").val(data.Id);
+					swiper.appendSlide(div);
+				}
+			}
+
+			 
+		</script>
+	</body>
+
+</html>

@@ -1,0 +1,94 @@
+/*中部样式 begin*/
+.double .middle {
+	height: 710px;
+	background:transparent;
+}
+
+.mid-left,
+.mid-right {
+	padding: 110px 0 110px 70px;
+	border-radius: 20px;
+	width: 870px;
+	margin-top: 30px;
+}
+
+.mid-left {
+	background: linear-gradient(45deg, #1EBFF6 0%, #0B87F7 100%);
+}
+
+.mid-right {
+	background: linear-gradient(45deg, #1FBEF6 0%, #0B87F9 100%);
+}
+
+.tea-left {
+	width: 330px;
+	height: 460px;
+	text-align: center;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+}
+
+.tea-left img {
+	height: 100%;
+}
+
+.tea-right {
+	width: 400px;
+	height: 440px;
+	padding-top: 70px;
+	font-size: 26px;
+	line-height: 1.5em;
+}
+
+.tea-right .row {
+	height: 120px;
+	display: flex;
+	align-items: flex-start
+}
+
+.tea-right .row:first-child {
+	line-height: 50px;
+}
+
+.tea-right .row .row-title {
+	vertical-align: top;
+	margin-right: 35px;
+	white-space: nowrap;
+}
+
+.name {
+	font-size: 50px;
+	font-weight: bold;
+}
+.tea-right .row:last-child {
+	line-height: 64px;
+}
+.status {
+	width: 210px;
+	height: 64px;
+	border-radius: 20px;
+	text-align: center;
+	line-height: 64px;
+}
+
+.mid-bottom {
+
+	display: flex;
+	width: 850px;
+	margin: auto;
+		margin-top: 45px;
+	justify-content: space-between;
+}
+
+.mid-bottom .item {
+	width: 120px;
+	height: 120px;
+	line-height: 1.5em;
+	text-align: center;
+	padding: 20px 0;
+	color: #fff;
+	font-size: 26px;
+	border-radius: 50%;
+	background: linear-gradient(-67deg,rgba(28,164,226,1.00) 0%, #1cdcba 100%);
+}

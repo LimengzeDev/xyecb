@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/common.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<style lang="css">
+			body {
+				padding: 40px;
+				background-color: #fff;
+			}
+
+			.student_list {
+				overflow: auto;
+				height: 815px;
+			}
+
+			.student_list li {
+				float: left;
+				position: relative;
+				margin: 10px 40px;
+				list-style: none;
+			}
+
+			.student_list .photo {
+				padding-bottom: 150%;
+				margin: 0;
+				width: 145px;
+				position: relative;
+			}
+
+			.student_list .photo .shade {
+				background: rgba(0, 0, 0, .5);
+				color: #fff;
+				text-align: center;
+				height: 100%;
+				position: absolute;
+				bottom: 0;
+				width: 100%;
+				padding-top: 175px;
+				font-size: 22px;
+			}
+
+			.student_list .photo .shade.update {
+				height: 50px;
+				padding-top: 10px;
+			}
+
+			.student_list .stuName {
+				margin-top: 10px;
+				text-align: center;
+				color: #222;
+			}
+		</style>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				GetClassMate();
+			})
+			//获取学生信息
+			function GetClassMate() {
+				$(".matelist .slide-ul").html('');
+				var pageSize = 1000;
+				var currentPageIndex = 1;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfoByClassId",
+						"id": classid,
+						"pageSize": pageSize,
+						"currentPageIndex": currentPageIndex
+					},
+					success: function(msg) {
+						if (msg.data) {
+							if (msg.data.length > 0) {
+								//给ul填充数据
+								$(msg.data).each(function(i) {
+									var li = li = $(
+										"<li><div class='photo'><div class='shade'>点击上传</div></div><div class='stuName'></div></li>"
+										);
+									//默认图片
+									var photo = "images/index/student_photo.png";
+									if (this.Photo && this.Photo.length > 0) {
+										photo = webUrl + this.Photo
+										li = $(
+											"<li><div class='photo'><div class='shade update'>重新上传</div></div><div class='stuName'></div></li>");
+									}
+									li.attr('stuid', this.ID).find('.photo').css("background-image",
+										"url('" + photo + "')");
+									li.find('.stuName').html(this.StudentName);
+									$(".student-ul").append(li);
+								});
+								$(".student-ul>li").click(function() {
+									redirect("face.html?stuid=" + $(this).attr("stuid"));
+								});
+							}
+						}
+					}
+				});
+			}
+		</script>
+	</head>
+	<body>
+		<div>
+			<div style="font-size: 46px;" class="line-h-lg text-center text-secondary">人脸采集</div>
+			<div>
+				<div class="font-weight font-md class_name">
+				</div>
+				<div>
+					<div class="text-danger m-4 ">温馨提示:<span class="text-dark">为保障人险录取的准确性，请勿在强光下、光线过暗的情况下采集人险信息!</span>
+					</div>
+					<div class="student_list student-ul fl scro">
+						<ul></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</body>
+</html>

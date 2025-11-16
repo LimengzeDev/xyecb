@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title></title>
+    <link href="../css/swiper.min.css" rel="stylesheet" />
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+    <link href="css/newsdetails.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+    <link href="../js/layer/theme/default/layer.css" rel="stylesheet" />
+     
+    <!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/swiper.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>
+    <script src="../js/baguetteBox/baguetteBox.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>-->
+    <style>
+        .swiper-container {
+            width: 1800px;
+            height: 840px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+       <div class="head bc">
+       	<div class="redFlag"></div>
+       	<div class="head-left-message fl" style="display:block;">
+       		<img class="img-sound" src="images/index/pic_sound.png" />
+       		<div class="note-scroll">
+       			<div class="notecontent-scroll"><span></span><span></span></div>
+       		</div>
+       	</div>
+       	<div class="head-right fr">
+       		<span class="fl"></span>
+       		<ul class="calendar fl">
+       			<li class="calendar-date"></li>
+       			<li class="calendar-week"></li>
+       		</ul>
+       	</div>
+       	<div class="head-middle-weather fr">
+       		<img class="img-weather fl" src="" />
+       		<ul class="fl">
+       			<li class="weather-situation"></li>
+       			<li class="weather-temperature tr"></li>
+       		</ul>
+       	</div>
+       </div>
+        <div class="swiper-container bbcr1" >
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <span class="middle-title tc">
+                    </span>
+                    <div class="div-newsdetails scrollbar">
+                        <div class="middle-top tc bc">
+                            <span>发布人:</span>
+                            <span class="lblCreator"></span>
+                            <span>发布时间:</span>
+                            <span class="lblDate"></span>
+                        </div>
+                        <div class="middle-middle bc img">
+                        </div>
+                        <div class="middle-bottom bc lblContent">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    <div class="back tc">
+        返回上一级
+        <div class="back-img"></div>
+    </div>
+    <div class="identify-left">
+        左滑查看下一篇
+        <div class="identify-left-img"></div>
+    </div>
+
+    <div class="identify-right">
+        右滑查看上一篇
+        <div class="identify-right-img"></div>
+    </div>
+    <input id="inp-prev" type="hidden" name="name" value="" />
+    <input id="inp-active" type="hidden" name="name" value="" />
+    <input id="inp-next" type="hidden" name="name" value="" />
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/swiper.min.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	 <script src="../js/baguetteBox/baguetteBox.js"></script>
+	 <script src="../js/sweet-alert/sweet-alert.js"></script>
+	<script src="../js/layer/layer.js"></script>
+    <script type="text/javascript" charset="utf-8">
+ 
+        $(function(){
+            RedirectTimer(30000);
+            ValidateLogin();
+            var id = $.getUrlParam("nid");
+            var swiper = new Swiper('.swiper-container', {
+                on: {
+                    //初始化
+                    init: function () {
+                        $.ajax({
+                            type: "get",
+                            url: url + '/api/ecb/api.ashx?type=News',
+                            data: { "action": "getClassNewsInfo", "id": id },
+                            dataType: "json",
+                            cache: false,
+                            success: function (msg) {
+                                if (msg.data) {
+                                    var div = $(".swiper-slide");
+                                    div.find(".middle-title").html(msg.data.Title);
+                                    div.find(".lblContent").html(msg.data.Content);
+                                    div.find(".lblContent").append("<div class='cb'></div>");
+
+                                    div.find(".lblCreator").html(msg.obj1);
+                                    var time;
+                                    if (msg.data.AddTime.length > 10) {
+                                        time = new Date(msg.data.AddTime).Format("yyyy-MM-dd HH时mm分");
+                                    }
+                                    div.find(".lblDate").html(time);
+                                    if (msg.data.ImgUrl && msg.data.ImgUrl.length > 0) {
+                                        var a = $('<a class="pic" data-caption="" href="' + webUrl + msg.data.ImgUrl + '" href="#"></a>');
+                                        a.css("background-image", "url(" + (webUrl + msg.data.ImgUrl) + ")");
+                                        //a.html(img);
+                                        div.find(".div-newsdetails .img").html(a);
+                                    }
+                                    $(".swiper-wrapper").append(div);
+                                    $("#inp-active").val(msg.data.Id);
+                                    div.find('.lblContent img').each(function() {
+                                    	$(this).attr("src", webUrl + $(this).attr(
+                                    		"src"));
+                                    });
+                                }
+                                baguetteBox.run('.img');
+                            }
+                        });
+
+                        $.ajax({
+                            type: "get",
+                            url: url + '/api/ecb/api.ashx?type=News',
+                            data: { "action": "getNextClassNewsInfo", "id": id, "page_type": 1 },
+                            dataType: "json",
+                            cache: false,
+                            success: function (msg) {
+                                if (msg.data) {
+                                    var div = $(".swiper-slide").eq(0).clone();
+                                    div.find(".middle-title").html(msg.data.Title);
+                                    div.find(".lblContent").html(msg.data.Content);
+                                    div.find(".lblContent").append("<div class='cb'></div>");
+
+                                    div.find(".lblCreator").html(msg.obj1);
+                                    var time;
+                                    if (msg.data.AddTime.length > 10) {
+                                        time = new Date(msg.data.AddTime).Format("yyyy-MM-dd HH时mm分");
+                                    }
+
+                                    div.find(".lblDate").html(time);
+                                    if (msg.data.ImgUrl && msg.data.ImgUrl.length > 0) {
+                                        var a = $('<a class="pic" data-caption="" href="' + webUrl + msg.data.ImgUrl + '" href="#"></a>');
+                                        var img = $("<img>").attr("src", webUrl + msg.data.ImgUrl);
+                                        a.html(img);
+                                        div.find(".div-newsdetails .img").html(a);
+                                    }
+                                    $("#inp-prev").val(msg.data.Id);
+									div.find('.lblContent img').each(function() {
+										$(this).attr("src", webUrl + $(this).attr(
+											"src"));
+									});
+                                    swiper.prependSlide(div);
+                                }
+                                baguetteBox.run('.img');
+                            }
+                        });
+
+                        $.ajax({
+                            type: "get",
+                            url: url + '/api/ecb/api.ashx?type=News',
+                            data: { "action": "getNextClassNewsInfo", "id": id, "page_type": 2 },
+                            dataType: "json",
+                            cache: false,
+                            success: function (msg) {
+                                if (msg.data) {
+                                    var div = $(".swiper-slide").eq(0).clone();
+                                    div.find(".middle-title").html(msg.data.Title);
+                                    div.find(".lblContent").html(msg.data.Content);
+                                    div.find(".lblContent").append("<div class='cb'></div>");
+
+                                    div.find(".lblCreator").html(msg.obj1);
+                                    var time;
+                                    if (msg.data.AddTime.length > 10) {
+                                        time = new Date(msg.data.AddTime).Format("yyyy-MM-dd HH时mm分");
+                                    }
+
+                                    div.find(".lblDate").html(time);
+                                    if (msg.data.ImgUrl && msg.data.ImgUrl.length > 0) {
+                                        var a = $('<a class="pic" data-caption="" href="' + webUrl + msg.data.ImgUrl + '" href="#"></a>');
+                                        var img = $("<img>").attr("src", webUrl + msg.data.ImgUrl);
+                                        a.html(img);
+                                        div.find(".div-newsdetails .img").html(a);
+                                    }
+                                    $("#inp-next").val(msg.data.Id);
+									div.find('.lblContent img').each(function() {
+										$(this).attr("src", webUrl + $(this).attr(
+											"src"));
+									});
+                                    swiper.appendSlide(div);
+                                }
+                                baguetteBox.run('.img');
+                            }
+                        });
+                    },
+                    //左滑动
+                    slideNextTransitionStart: function () {
+                        var len = $(".swiper-slide").length;
+                        //alert(swiper.activeIndex)
+                        if (len == swiper.activeIndex + 1) {
+                            var id = $("#inp-next").val();
+                            var div = $(".swiper-slide").eq(0).clone();
+                            $.ajax({
+                                type: "get",
+                                url: url + '/api/ecb/api.ashx?type=News',
+                                data: { "action": "getNextClassNewsInfo", "id": id, "page_type": 2 },
+                                dataType: "json",
+                                cache: false,
+                                success: function (msg) {
+                                    if (msg.data) {
+                                        div.find(".middle-title").html(msg.data.Title);
+                                        div.find(".lblContent").html(msg.data.Content);
+                                        div.find(".lblContent").append("<div class='cb'></div>");
+
+                                        div.find(".lblCreator").html(msg.obj1);
+                                        var time;
+                                        if (msg.data.AddTime.length > 10) {
+                                            time = msg.data.AddTime.substring(0, 10);
+                                        }
+                                        div.find(".lblDate").html(time);
+                                        if (msg.data.ImgUrl && msg.data.ImgUrl.length > 0) {
+                                            var a = $('<a class="pic" data-caption="" href="' + webUrl + msg.data.ImgUrl + '" href="#"></a>');
+                                            var img = $("<img>").attr("src", webUrl + msg.data.ImgUrl);
+                                            a.html(img);
+                                            div.find(".div-newsdetails .img").html(a);
+                                        }
+										div.find('.lblContent img').each(function() {
+											$(this).attr("src", webUrl + $(this).attr(
+												"src"));
+										});
+                                        swiper.appendSlide(div);
+                                        $("#inp-next").val(msg.data.Id);
+                                    }
+                                    baguetteBox.run('.img');
+                                }
+                            });
+                        }
+                    },
+                    //右滑动
+                    slidePrevTransitionStart: function () {
+                        //alert(swiper.activeIndex)
+                        if (swiper.activeIndex == 0) {
+                            var id = $("#inp-prev").val();
+                            var div = $(".swiper-slide").eq(0).clone();
+                            $.ajax({
+                                type: "get",
+                                url: url + '/api/ecb/api.ashx?type=News',
+                                data: { "action": "getNextClassNewsInfo", "id": id, "page_type": 1 },
+                                dataType: "json",
+                                cache: false,
+                                success: function (msg) {
+                                    if (msg.data) {
+                                        div.find(".middle-title").html(msg.data.Title);
+                                        div.find(".lblContent").html(msg.data.Content);
+                                        div.find(".lblContent").append("<div class='cb'></div>");
+
+                                        div.find(".lblCreator").html(msg.obj1);
+                                        var time;
+                                        if (msg.data.AddTime.length > 10) {
+                                            time = msg.data.AddTime.substring(0, 10);
+                                        }
+                                        div.find(".lblDate").html(time);
+                                        if (msg.data.ImgUrl && msg.data.ImgUrl.length > 0) {
+                                            var a = $('<a class="pic" data-caption="" href="' + webUrl + msg.data.ImgUrl + '" href="#"></a>');
+                                            var img = $("<img>").attr("src", webUrl + msg.data.ImgUrl);
+                                            a.html(img);
+                                            div.find(".div-newsdetails .img").html(a);
+                                        }
+                                        $("#inp-prev").val(msg.data.Id);
+										div.find('.lblContent img').each(function() {
+											$(this).attr("src", webUrl + $(this).attr(
+												"src"));
+										});
+                                        swiper.prependSlide(div);
+                                    }
+                                    baguetteBox.run('.img');
+                                }
+                            });
+                        }
+                    },
+                    touchEnd: function (event) {
+                        if (swiper.translate > 200) {
+                            layer.msg("已经是第一页");
+                        }
+
+                        dis = $(".div-newsdetails").width() * ($('.swiper-slide').length - 1) + 70;
+                        TR = swiper.translate
+                        if (TR < -dis) {
+                            layer.msg("已经是最后一页");
+                        }
+                    }
+                }
+            });
+        })
+         
+    </script>
+</body>
+</html>

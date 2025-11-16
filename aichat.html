@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<meta charset="UTF-8">
+		<title>AI智能问答</title>
+		<style>
+			[v-cloak] {
+				display: none;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app" class="container" v-cloak>
+			<button class="back-button" @click="goBack"></button>
+			<div class="header" v-text="title">
+				
+			</div>
+			<div class="chat-container" ref="chatHistory">
+				<div v-for="(msg, index) in messages" :key="index"
+					:class="['message', msg.role === 'user' ? 'user-message' : 'bot-message']">
+					<img :src="msg.role === 'user' ? userAvatar: aiAvatar" :alt="msg.role === 'user' ? '用户头像' : 'AI头像'"
+						class="avatar">
+					<div class="message-content" v-html="formatMarkdown(msg.content)">
+					</div>
+					<div v-if="msg.role === 'assistant' && msg.audioUrl" class="play-button"
+							:class="{ playing: msg.isPlaying }" @click="playAudio(index)">
+							<img :src="msg.isPlaying ? 'images/ai/pause.png' : 'images/ai/play.png'" />
+					</div>
+				</div>
+				<div v-if="isLoading" class="message bot-message">
+					<img :src="aiAvatar" alt="AI头像" class="avatar">
+					<div class="message-content">
+						<div v-if="!streamingResponse" class="loading-dots">正在输入</div>
+    <div v-else v-html="formatMarkdown(streamingResponse)"></div>
+					</div>
+				</div>
+			</div>
+			<div class="voice-input-container" v-show="!showTextInput">
+				<button class="voice-input" :class="{ recording: isRecording }" @touchstart="startRecording">
+				</button>
+				<div class="voice-input-text" v-text="isRecording?'点击停止':'录音提问'"></div>
+			</div>
+
+			<div class="text-input-container" v-show="showTextInput">
+				<input type="text" class="text-input" v-model="inputText" :class="{ disabled: isConverting }"
+					@focus="handleFocus" placeholder="">
+				<button class="btn btn-back" @click="backToVoice">返回</button>
+				<button class="btn btn-send" @click="sendTextMessage">发送</button>
+			</div>
+
+			<div class="bot-bg"></div>
+			<div class="soundAlert" v-if="isRecording">
+				<div class="recording-timer">{{ formatTime(recordingTime) }}</div>
+				<div class="circle-wrapper">
+					<div class="circle"></div>
+					<div class="circle"></div>
+					<div class="circle"></div>
+				</div>
+				<div class="tips" :class="{ cancel: recordCancel }">
+					{{ recordingTip }}
+				</div>
+			</div>
+			<div v-if="isConverting" class="loading-text">正在识别</div>
+		</div>
+		<link rel="stylesheet" href="css/aichat.css">
+		<link rel="stylesheet" href="js/katex/katex.min.css">
+		<script src="js/marked.min.js"></script>
+		<script src="js/vue.min.js"></script>
+		<script src="js/jquery-1.11.3.min.js"></script>
+		<script src="js/katex/katex.min.js"></script>
+		<script src="js/katex/auto-render.min.js"></script>
+		<script src="js/config.js"></script>
+		<script src="js/aichat.js"></script>
+
+
+	</body>
+</html>

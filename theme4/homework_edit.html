@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		 
+		<style>
+			/*作业管理*/
+			
+			p.top-title {
+				line-height: 90px;
+				text-align: center;
+				font-size: 40px;
+				color: #C3F8E6;
+				margin: 0;
+				position: relative;
+				border-top: 1px solid #7BB29F;
+			}
+			
+			.info {
+				margin-bottom: 20px;
+				border-bottom: 1px solid #7BB29F;
+				padding: 30px 0 50px 50px
+			}
+			
+			.del {
+				position: absolute;
+				width: 45px;
+				height: 45px;
+				top: 20px;
+				background: url(images/del.png) no-repeat center;
+				right: 100px;
+			}
+			
+			p.title {
+				line-height: 64px;
+				font-size: 36px;
+				text-align: left;
+				margin-bottom: 35px;
+				margin: 0;
+				padding: 0 40px;
+				color: #C3F8E6;
+			}
+			
+			p.title .submit {
+				padding: 14px 44px;
+				background-color: #fff;
+				color: #17533F;
+				float: right;
+				border-radius: 10px;
+				line-height: 1;
+			}
+			
+			.homework-stu {
+				padding: 0 40px;
+				margin-top: 35px;
+				height: 1100px;
+				overflow: auto;
+			}
+			
+			.homework-stu ul {
+				margin-top: -35px;
+			}
+			
+			.homework-stu li {
+				margin-top: 35px;
+				display: inline-block;
+				width: 140px;
+				text-align: center;
+				position: relative;
+			}
+			
+			.stu-name {
+				margin-top: 15px;
+				display: block;
+			}
+			
+			.stu-photo {
+				width: 108px;
+				margin: auto;
+				height: 108px;
+				border-radius: 50%;
+				background-size: cover;
+				background-repeat: no-repeat;
+				background-position: center center;
+			}
+			
+			.stu-statu {
+				position: absolute;
+				top: 0;
+				right: 0;
+				display: inline-block;
+				width: 58px;
+				height: 26px;
+				text-align: center;
+				font-size: 18px;
+				line-height: 26px;
+			}
+			
+			.stu-statu.pass {
+				background-color: #19B8E0;
+			}
+			
+			.stu-statu.nopass {
+				background-color: #EF3B3F;
+			}
+			
+			.txtPostTime {
+				width: 260px;
+			}
+			
+			.ddlSubject {
+				width: 260px;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		 <script src="../js/sweet-alert/sweet-alert.js"></script>
+		 <script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		 <script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var homeworkid;
+
+ 
+			$(function(){
+				homeworkid = $.getUrlParam("homeworkid");
+				RedirectTimer(30000);
+				getHomeworkStatus();
+				//删除
+				$(".del").click(function() {
+					//询问框
+					swal({
+							title: "删除",
+							text: "确定要删除吗？",
+							type: "warning",
+							showCancelButton: true,
+							confirmButtonText: "确定",
+							confirmButtonColor: "#FF8383",
+							cancelButtonText: "取消",
+							closeOnConfirm: false
+						},
+						function() {
+							$.ajax({
+								type: "get",
+								url: url + "/api/ecb/api.ashx?type=HomeWorks",
+								data: {
+									"action": "delHomework",
+									"homeworkid": homeworkid
+								},
+								success: function(result) {
+									if(result.code) {
+										swal({
+											title: "成功！",
+											text: "删除成功！",
+											type: "success"
+										}, function() {
+											redirect("homework.html");
+										});
+									} else {
+										swal("失败！", "删除失败", "error");
+									}
+								}
+							})
+						})
+				})
+			})
+
+			function getHomeworkStatus() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=HomeWorks",
+					cache: false,
+					data: {
+						"action": "getHomeworkStatus",
+						"id": classid,
+						"homeworkid": homeworkid,
+						"userid": userId
+					},
+					success: function(msg) {
+						if(msg.code) {
+							$('.homework-stu ul').empty();
+							$.each(msg.data, function(i, n) {
+								var _li = $('.clone li.stu-item').clone();
+								_li.attr("data-id", n.ID).find('.stu-name').html(n.StudentName);
+								var photo = "images/index/student_photo.png";
+								if(this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								//头像
+								_li.find('.stu-photo').css('background-image', 'url("' + photo + '")');
+
+								if(msg.obj) {
+									//显示状态
+									if(n.IsPass == 0) {
+										_li.find('.stu-statu').addClass('nopass').html('未交');
+									} else {
+										_li.find('.stu-statu').addClass('pass').html('已交');
+									}
+								}
+								$('.homework-stu ul').append(_li);
+							});
+							//科目下拉
+							if(msg.obj1) {
+								$(msg.obj1).each(function() {
+									$(".ddlSubject").append("<option value='" + this.SubjectCode + "'>" + this.DictText + "</option>");
+								})
+							}
+							//编辑赋值
+							if(msg.obj) {
+								//是否可以删除
+								if(msg.obj.UserID == userId) {
+									$(".del").show();
+								}
+								$(".txtPostTime").val(msg.obj.FinishDate);
+								$(".ddlSubject").val(msg.obj.SubjectCode);
+							}
+							//开始时间
+							$('.txtPostTime').mobiscroll().datetime({
+								theme: 'android-holo-light',
+								mode: "scroller",
+								display: "center",
+								lang: "zh",
+								stepMinute: 10,
+								rows: 6,
+								height: 60,
+								width: 160,
+								controls: ['calendar', 'date']
+							});
+							//选择未交状态
+							$('.homework-stu ul li').click(function() {
+								if($(this).find('.stu-statu').hasClass('nopass')) {
+									if(msg.obj) {
+										$(this).find('.stu-statu').removeClass('nopass').addClass('pass').html('已交');
+									} else {
+										$(this).find('.stu-statu').removeClass('nopass').html('');
+									}
+								} else {
+									$(this).find('.stu-statu').addClass('nopass').html('未交');
+								}
+							})
+							//确认
+							$('.submit').click(function() {
+								if($(".txtPostTime").val().length < 10) {
+									layer.msg("请选择布置作业时间");
+									return;
+								}
+								if(!$(".ddlSubject").val()) {
+									layer.msg("请选择科目");
+									return;
+								}
+								//选择的学生
+								var students = "";
+								$('.homework-stu ul li').each(function() {
+									if($(this).find('.stu-statu').hasClass('nopass')) {
+										students = students + $(this).attr("data-id") + "|";
+									}
+								})
+								$.ajax({
+									type: "get",
+									url: url + "/api/ecb/api.ashx?type=HomeWorks",
+									data: {
+										"action": "saveHomeworkStatus",
+										"id": classid,
+										"homeworkid": homeworkid,
+										"students": students,
+										"subject": $(".ddlSubject").val(),
+										"postTime": $(".txtPostTime").val(),
+										"userid": userId
+									},
+									success: function(msg) {
+										if(msg.code) {
+											swal({
+												title: "成功！",
+												text: "保存成功！",
+												type: "success"
+											}, function() {
+												redirect("homework.html");
+											});
+										} else {
+											swal("失败！", msg.msg, "error");
+										}
+									}
+								})
+							});
+						}
+					}
+				})
+			}
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="homework">
+					<p class="top-title">添加作业提交情况
+						<span class="del" style="display: none;"></span>
+					</p>
+					<div class="info">
+						<span style="color: red;">*</span>布置作业时间 &nbsp;&nbsp;
+						<input type="text" name="txtPostTime" autocomplete="off" class="txtPostTime input-calendar">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<span style="color: red;">*</span>选择科目 &nbsp;&nbsp;
+						<select class="ddlSubject">
+						</select>
+					</div>
+					<p class="title">
+						作业提交情况<span class="submit">确认</span>
+					</p>
+					<div class="homework-stu">
+						<ul></ul>
+					</div>
+				</div>
+				<!--
+                    	描述：作业管理
+                    -->
+			</div>
+			<div class="clone" style="display: none;">
+				<li class="stu-item">
+					<div class="stu-photo">
+					</div>
+					<span class="stu-name"></span>
+					<span class="stu-statu"></span>
+				</li>
+			</div>
+			<div class="btn-back" url="homework.html"></div>
+		</div>
+	</body>
+
+</html>

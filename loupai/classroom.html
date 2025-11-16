@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.middle {
+				background: rgba(240, 240, 241, 1);
+				box-shadow: 0px 8px 12px 0px rgba(3, 15, 41, 0.2);
+				min-height: 664px;
+				height: 664px;
+			}
+			
+			.tea-title {
+				line-height: 90px;
+				height: 90px;
+				text-align: center;
+				box-shadow: 0px 2px 6px 0px rgba(3, 15, 41, 0.15);
+			}
+			
+			.tea-title span {
+				color: #000;
+				font-size: 34px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				line-height: 90px;
+				height: 90px;
+				display: inline-block;
+				padding: 0 20px 0 65px;
+			}
+			
+			.tea-title span.sel {
+				border-bottom: 3px solid #475BD4;
+				color: #475BD4;
+			}
+			
+			.title-fun {
+				background: url(images/functionRoom.png) no-repeat  20px center;
+			}
+			
+			.title-class {
+				background: url(images/classRoom.png) no-repeat 20px center;
+				margin-left: 280px;
+			}
+			
+			.btn-back {
+				top: 0;
+				right: 48px;
+				width: 126px;
+				line-height: 50px;
+				margin: 20px 0;
+				font-size: 24px;
+				border-radius: 10px;
+				background-color: #475BD4;
+			}
+			
+			.school-content {
+				font-size: 26px;
+				line-height: 170%;
+				color: #222222;
+				letter-spacing: 2px;
+				padding: 0 40px;
+				overflow-y: auto;
+				height: 494px;
+				margin: 40px 0;
+			}
+			
+			@media (width: 1080px) {
+				.middle {
+					width: 92%;
+					height: 1458px;
+				}
+				.school-content {
+					height: 1288px;
+				}
+			}
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fl"></li>
+						</ul>
+					</div>
+					<div class="head-school tc"></div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+								<li>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="tea-title pr">
+					<span class="title-fun">功能室</span>
+					<span class="title-class sel">年级教室</span>
+					<div class="btn-back pa">返回</div>
+				</div>
+				<div class="school-content middle-content"></div>
+			</div>
+
+		</div>
+		<script src=" ../js/jquery-1.11.3.min.js "></script>
+		<script src=" ../js/layer/layer.js "></script>
+		<script src=" ../js/config.js "></script>
+		<script src=" js/Common.js "></script>
+		<script type="text/javascript " charset="utf-8 ">
+ 
+		</script>
+	</body>
+
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+     
+    <style>
+        /*作业管理*/
+
+        .homework-list {
+            overflow-x: auto;
+            height: 740px;
+            width: 760px;
+            border-right: 1px solid #fff;
+        }
+
+        .homework-list ul {
+            width: 100%;
+            margin-top: 60px;
+            overflow: auto;
+            height: 500px;
+        }
+
+        .homework-list li {
+            padding: 0px 20px;
+            overflow: hidden;
+            line-height: 70px;
+        }
+
+        .homework-list li * {
+            line-height: 70px;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .homework-list li.bbcr1 {
+            background-color: rgba(255, 255, 255, 0.2);
+            ;
+        }
+
+        .homework-list li .date {
+            margin-right: 50px;
+            display: inline-block;
+            text-align: right;
+            width: 150px;
+        }
+
+        .homework-list li .clock {
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .homework-list li .subject {
+            font-size: 30px;
+            width: 300px;
+            padding-right: 50px;
+            text-align: right;
+        }
+
+        .homework-list li .time {
+            width: 70px;
+        }
+
+        .homework-list li .handle {
+            float: right;
+            margin-right: 20px;
+        }
+
+        .homework-list li .del {
+            color: #FF5961;
+        }
+
+        .homework-list li:nth-last-of-type(1) {
+            margin: 0;
+        }
+
+        .homework-list li span {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .homework-list li i {
+            float: right;
+        }
+
+        .submit {
+            padding: 14px 44px;
+            background-color: #fff;
+            color: #17533F;
+            border-radius: 10px;
+            line-height: 1;
+            margin: 50px auto 0;
+            width: 200px;
+            text-align: center;
+            font-size: 32px;
+        }
+
+        p.title {
+            line-height: 90px;
+            font-size: 36px;
+            text-align: left;
+            margin: 0;
+            padding: 0 40px;
+            background: rgba(255, 255, 255, .2);
+            text-align: center;
+        }
+
+        .homework-stu {
+            height: 740px;
+            width: 960px;
+            padding: 0 40px;
+            overflow: auto;
+        }
+
+        .homework-stu ul {}
+
+        .homework-stu li {
+            margin-top: 32px;
+            display: inline-block;
+            width: 145px;
+            text-align: center;
+            position: relative;
+        }
+
+        .stu-name {
+            margin-top: 15px;
+            display: block;
+        }
+
+        .stu-photo {
+            width: 108px;
+            margin: auto;
+            height: 108px;
+            border-radius: 50%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+        }
+
+        .stu-statu {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: inline-block;
+            width: 58px;
+            height: 26px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 26px;
+        }
+
+        .stu-statu.pass {
+            background-color: #19B8E0;
+        }
+
+        .stu-statu.nopass {
+            background-color: #EF3B3F;
+        }
+    </style>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+						
+						<script src="../js/config.js"></script>
+						<script src="js/Common.js"></script>
+						<script src="../js/layer/layer.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+    <script type="text/javascript" charset="utf-8">
+			var homeworkid;
+ 
+			var _classId;
+			$(function(){
+				//教师
+				if(localStorage.getItem("userId") && localStorage.getItem("userType") == "tea") {
+					$(".btn-back").attr("url", "teainfo.html");
+					_classId=classid;
+				} else if(localStorage.getItem("userId") && localStorage.getItem("userType") == "stu") {
+					$(".btn-back").attr("url", "stuinfo.html");
+					_classId=classId_stu;
+				}
+				RedirectTimer(30000);
+				getHomeWork();
+			})
+			function getHomeWork() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=HomeWorks",
+					data: {
+						"action": "getHomeworksByClassId",
+						"id": _classId,
+						"userid": userId
+					},
+					cache: false,
+					success: function(msg) {
+						if(msg.code) {
+							$.each(msg.data, function(i, n) {
+								var _li = $('.clone li.homework-item').clone();
+								var datetime = n.FinishDate.split(" ");
+									da=Date.now()
+								if(datetime[0] == new Date().getFullYear() + "-" + (new Date().getMonth() + 1) + "-" + new Date().getDate()) {
+									_li.find('.date').html("今天");
+								} else if(datetime[0] == new Date().getFullYear() + "-" + (new Date().getMonth() + 1) + "-" + (new Date().getDate() - 1)) {
+									_li.find('.date').html("昨天");
+								} else {
+									_li.find('.date').html(datetime[0]);
+								}
+
+								if(datetime.length > 1) {
+									_li.find('.time').html(datetime[1]);
+								}
+
+								_li.find('.subject').html(n.DictText);
+								if(n.IsEdit) {
+									_li.find('.edit').show();
+								}
+								//作业情况
+								_li.attr('data-id', n.ID).click(function() {
+									$(this).addClass("bbcr1").siblings().removeClass("bbcr1");
+									homeworkid = $(this).attr("data-id");
+									getHomeworkStatus();
+								});
+								//作业修改
+								_li.find('.edit').click(this.ID, function(e) {
+									var id = e.data;
+										redirect("homework_edit.html?homeworkid=" + id);
+									e.stopPropagation();
+								});
+								$(".homework-list ul").append(_li);
+							});
+							$('.homework-list li').eq(0).click();
+
+						}
+						if(msg.obj) {
+							$(".submit").show();
+							$(".submit").click(function() {
+								redirect("homework_edit.html");
+							})
+						}
+					}
+				});
+			};
+
+			function getHomeworkStatus() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=HomeWorks",
+					cache: false,
+					data: {
+						"action": "getHomeworkStatus",
+						"homeworkid": homeworkid,
+						"userid": userId
+					},
+					success: function(msg) {
+						if(msg.code) {
+							$('.homework-stu ul').empty();
+							$.each(msg.data, function(i, n) {
+								var _li = $('.clone li.stu-item').clone();
+								_li.attr("data-id", n.ID).find('.stu-name').html(n.StudentName);
+								var photo = "images/index/student_photo.png";
+								if(this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								//头像
+								_li.find('.stu-photo').css('background-image', 'url("' + photo + '")');
+								//完成后才初始显示状态
+								if(msg.obj) {
+									if(n.IsPass == 0) {
+										_li.find('.stu-statu').addClass('nopass').html('未交');
+									} else {
+										_li.find('.stu-statu').addClass('pass').html('已交');
+									}
+								}
+								$('.homework-stu ul').append(_li);
+							});
+						}
+					}
+				})
+			}
+			 
+    </script>
+</head>
+
+<body class="plus">
+    <div class="content">
+        <div class="head bc">
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle">
+            <div class="homework">
+
+                <div class="homework-list fl">
+                    <ul></ul>
+                    <div class="submit" style="display: none;">新增</div>
+                </div>
+
+                <div class="homework-stu fl">
+                    <ul></ul>
+                </div>
+            </div>
+        </div>
+        <div class="clone" style="display: none;">
+            <li class="homework-item">
+                <span class="date"></span><img src="images/index/pic_clock.png" class="clock"><span class="time"></span><span class="subject"></span>
+                <div class="handle">
+                    <span class="edit" style="display: none;">修改</span>
+                </div>
+            </li>
+            <li class="stu-item">
+                <div class="stu-photo">
+                </div>
+                <span class="stu-name"></span>
+                <span class="stu-statu"></span>
+            </li>
+        </div>
+        <div class="btn-back"></div>
+    </div>
+</body>
+
+</html>

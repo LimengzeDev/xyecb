@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班牌使用情况统计</title>
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			body {
+				font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+				font-size: 24px !important;
+				color: #ffffff;
+				margin: 0;
+				width: 1920px;
+				height: 1080px;
+				background-repeat: no-repeat;
+				background-size: 1920px;
+				line-height: 1.15;
+				background-image: url('images/bgMain.jpg');
+				overflow: hidden;
+			}
+			.noDate{display: block;width: 100%; height: 580px; text-align: center; line-height: 580px;color: #2393E3;}
+			.title{    background-image: url(images/title.png);
+						background-repeat: no-repeat;
+						height: 85px;
+						width: 744px;
+						line-height: 85px;
+						text-align: center;
+						font-size: 30px;
+						position: absolute;
+						left: 30.5%;
+						z-index: 999;
+					}
+					.title span{
+						margin: 0 30px;
+						cursor: pointer;
+					}
+					.title span.active{
+						color: #00FFF6;
+					}
+					.up{
+						background-image: url(images/up.png);
+						background-repeat: no-repeat;
+						padding-left: 20px;
+						color:#46C066 ;
+					}
+					.down{
+						background-image: url(images/down.png);
+						background-repeat: no-repeat;
+						padding-left: 20px;
+						color:#DA3E63 ;
+						background-position-y: center;
+					}
+					.tips{
+						font-size: 20px;
+						color: #2891B8;
+						position: absolute;
+						bottom: 28px;
+						left: 21%;
+						line-height: 36px;
+					}
+
+					.content {
+						width: 1782px;
+						height: 878px;
+						background-image: url(images/bg_frame.png);
+						background-repeat: no-repeat;
+						background-size: 100% 100%;
+						margin: auto;
+						margin-top: 60px;
+					}
+
+				/*返回按钮*/
+
+				.btn-back {
+					width: 288px;
+					height: 78px;
+					background-image: url('images/btn-back.png');
+					background-repeat: no-repeat;
+					background-size: 100% 100%;
+					position: absolute;
+					bottom: 28px;
+					left: 72px;
+					color: #8DE0FF;
+					text-align: center;
+					line-height: 78px;
+				}
+				text.highcharts-drilldown-axis-label {
+				color: #b01f1f !important;
+				text-decoration: unset !important;
+				fill: #8DE0FF !important;
+				}
+				.highcharts-label.highcharts-data-label.highcharts-tracker.highcharts-drilldown-data-label span {
+					color: #FFFFFF !important;
+					text-decoration: unset !important;
+					}
+					.highcharts-drillup-button{
+						/* background: url(images/title.png) no-repeat center; */
+					}
+					rect.highcharts-button-box {
+						height: 53px;
+						width: 180px;
+						x: 0;
+						Y: -8;
+						stroke-width: 0.1;
+						opacity: 0.3;
+						transform:skew(-20deg); /*设置倾斜度为-20*/   
+						-webkit-transform: skew(-20deg);   
+						-moz-transform: skew(-20deg);   
+						-o-transform:skew(-20deg);   
+						-ms-transform:skew(-20deg);   
+					}
+					rect.highcharts-point {
+						stroke: transparent;
+					}
+					.loading{    position: absolute; left: 50%;top: 50%;}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="title"><span onclick="changechart(this,1);">上传内容量统计</span><span>|</span><span onclick="changechart(this,0);">班牌活跃指数</span></div>
+			<div class="loading"><img src="images/loading.gif" /></div>
+			<div id="container" style="min-width:400px;height:878px;padding-left: 59px;padding-right: 65px;"></div>
+			<div style="display: flex;">
+				<div class="btn-back">返回上一页</div>
+				<div class="tips"><span class="activetips">班牌活跃指数统计规则：基础分1+连续奖励分N天。</span><br />
+					统计内容：1、风采 (学校风采 班级风采 2、荣誉 (教师荣誉 学生荣誉 班级荣誉) 3、作品 (教师作品 学生作品) 4、学生表扬</div>
+			</div>
+			<input id="hidtype" type="hidden" value="" />
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/highcharts.js"></script>
+		 <script src="../js/drilldown.js"></script>
+		 <script src="../js/highcharts-zh_CN.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+
+			$(function(){
+				RedirectTimer(30000);
+				$(".loading").show();
+				$.getUrlParam = function(name) {
+					var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+					var r = window.location.search.substr(1).match(reg);
+					if (r != null && r != undefined) return unescape(r[2]);
+					return null;
+				};
+				if ($.getUrlParam("type") == "1") {
+					if ($('#hidtype').val() == "") {
+						setTimeout(function() {
+							$('.title').find("span").eq(0).addClass("active");
+							$('.activetips').hide();
+							$('.tips').css('line-height', '72px');
+						}, 10)
+						var xdata1 = [];
+						var series1 = "";
+						var drillseries = "";
+						Bindcontent();
+					} else
+					if ($('#hidtype').val() == "0") {
+						setTimeout(function() {
+							$('.title').find("span").eq(2).addClass("active");
+							$('.activetips').show();
+							$('.tips').css('line-height', '36px');
+						}, 10)
+						var xdata = [];
+						var ydata = [];
+						var series = [];
+						Binddata();
+					} else {
+						setTimeout(function() {
+							$('.title').find("span").eq(0).addClass("active");
+							$('.activetips').hide();
+							$('.tips').css('line-height', '72px');
+						}, 10)
+						var xdata1 = [];
+						var series1 = "";
+						var drillseries = "";
+						Bindcontent();
+					}
+
+				} else {
+					if ($('#hidtype').val() == "") {
+						setTimeout(function() {
+							$('.title').find("span").eq(2).addClass("active");
+							$('.activetips').show();
+							$('.tips').css('line-height', '36px');
+						}, 10)
+						var xdata = [];
+						var ydata = [];
+						var series = [];
+						Binddata();
+					} else
+					if ($('#hidtype').val() != "0") {
+						setTimeout(function() {
+							$('.title').find("span").eq(0).addClass("active");
+							$('.activetips').hide();
+							$('.tips').css('line-height', '72px');
+						}, 10)
+						var xdata1 = [];
+						var series1 = "";
+						var drillseries = "";
+						Bindcontent();
+					} else {
+						setTimeout(function() {
+							$('.title').find("span").eq(2).addClass("active");
+							$('.activetips').show();
+							$('.tips').css('line-height', '36px');
+						}, 10)
+						var xdata = [];
+						var ydata = [];
+						var series = [];
+						Binddata();
+					}
+				}
+
+				//绑定数据
+				function Binddata() {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=School",
+						async: false,
+						data: {
+							"action": "getSchoolUseHeat",
+							"columnId": columnId,
+							"webUrl":webUrl
+						},
+						success: function(msg) {
+							if (msg.code) {
+								$(msg.data).each(function() {
+									xdata.push(this.SchoolName);
+									series.push({y:this.totalscore,color:this.color});
+									ydata.push(this.compare);
+									var chart = Highcharts.chart('container', {
+										chart: {
+											type: 'bar',
+											backgroundColor: 'transparent',
+											style: {
+												fontSize: "20px",
+											},
+											marginTop: 180,
+											panning: true,
+											pinchType: 'x',
+											resetZoomButton: {
+												position: {
+													y: -1000
+												}
+											}
+										},
+										title: {
+											text: "<div></div>",
+											useHTML: true,
+											style: {
+												color: '#00C0FF',
+												fontSize: '30px'
+											},
+											y: 18
+										},
+										subtitle: {
+											text: "<div style='display:flex;font-size:20px;height:36px;'><span class='up'>排名上升</span><span style='margin-left:39px;' class='down'>排名下降</span></div>",
+											align: 'right',
+											x: -10,
+											y: 92,
+											useHTML: true,
+										},
+										credits: {
+											enabled: false
+										},
+										exporting: {
+											enabled: false
+										}, //右上角打印及导出功能
+										xAxis: {
+											categories: xdata,
+											lineColor: '#0084FF',
+											tickColor: 'transparent',
+											labels: {
+												style: {
+													color: '#8DE0FF',
+													fontSize: "20px",
+												}
+											},
+											title: {
+												text: '学校',
+												align: 'high',
+												x: 158,
+												rotation: 360,
+												style: {
+													color: '#FFFFFF'
+												}
+											},
+										},
+										yAxis: {
+											min: 0,
+											minRange: 50,
+											labels: {
+												style: {
+													color: '#8DE0FF',
+													fontSize: "20px",
+												}
+											},
+											title: {
+												text: '活跃指数',
+												align: 'high',
+												y: -38,
+												style: {
+													color: '#FFFFFF'
+												}
+											},
+											lineColor: '#0084FF',
+											tickAmount: 10,
+											lineWidth: 1,
+											gridLineWidth: 0,
+											showLastLabel: false
+										},
+										tooltip: {
+											headerFormat: '<span style="font-size:20px;padding-left:20px;">{point.x}</span><br>',
+											shadow: false,
+											borderRadius: 10,
+											backgroundColor: '#FFFFFF',
+											useHTML: true,
+											style: {
+												fontSize: "18px",
+												lineHeight: '30px'
+											},
+											followTouchMove: false
+										},
+										plotOptions: {
+											bar: {
+												pointWidth: 40, //柱子宽度
+												dataLabels: {
+													enabled: true,
+													allowOverlap: true, // 允许数据标签重叠
+													useHTML: true,
+													color: '#FFFFFF',
+													align: 'center',
+													formatter: function() {
+														if (ydata[this.point.index] != 0) {
+															return "<div style='display:flex;font-size:20px;'><p style='margin-right:30px;'>" + this.y +
+																"</p>" + (ydata[this.point.index] > 0 ? "<p class='down'>" + ydata[this.point.index] + "</p>" :
+																	"<p class='up'>" + Math.abs(ydata[this.point.index]) + "</p>") + "</div>";
+														} else {
+															return "<div style='display:flex;font-size:20px;'><p style='margin-right:30px;'>" + this.y +
+																"</p></div>";
+														}
+													}
+												}
+											},
+										},
+										legend: {
+											enabled: false
+										},
+										series: [{
+											name: "班牌使用热度",
+											data: series,
+										}]
+									}, function(c) {
+										// 动态改变 x 轴范围即可实现拖动
+										if (xdata.length > 7) {
+											c.xAxis[0].setExtremes(1, 4);
+										}
+									});
+								});
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+							}
+						},
+						complete: function() {
+							$(".loading").hide();
+						}
+					});
+				}
+				//绑定数据
+				function Bindcontent() {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=School",
+						async: false,
+						data: {
+							"action": "getSchoolContentRank",
+							"columnId": columnId,
+							"webUrl":webUrl
+						},
+						success: function(msg) {
+							var ColumnId = [];
+							if (msg.code) {
+								series1 = msg.obj;
+								$.ajax({
+									type: "get",
+									url: url + "/api/ecb/api.ashx?type=School",
+									async: false,
+									data: {
+										"action": "getSchoolContentCount",
+										"columnId": columnId,
+										"webUrl":webUrl
+									},
+									success: function(msg) {
+										if (msg.code) {
+											drillseries = msg.data;
+											var chart = Highcharts.chart('container', {
+												lang: {
+													drillUpText: '返回 内容条目'
+												},
+												chart: {
+													type: 'bar',
+													backgroundColor: 'transparent',
+													style: {
+														fontSize: '20px',
+													},
+													marginTop: 180,
+													panning: true,
+													pinchType: 'x',
+													resetZoomButton: {
+														position: {
+															y: -1000
+														}
+													},
+												},
+												title: {
+													text: "<div></div>",
+													useHTML: true,
+													style: {
+														color: '#00C0FF',
+														fontSize: '30px'
+													},
+													y: 18
+												},
+												credits: {
+													enabled: false
+												},
+												exporting: {
+													enabled: false
+												}, //右上角打印及导出功能
+												xAxis: {
+													type: 'category',
+													lineColor: '#0084FF',
+													tickColor: 'transparent',
+													labels: {
+														style: {
+															color: '#8DE0FF',
+															fontSize: '20px',
+														}
+													},
+													title: {
+														text: '学校',
+														align: 'high',
+														x:158,
+														rotation: 360,
+														style: {
+															color: '#FFFFFF'
+														}
+													},
+												},
+												yAxis: {
+													min: 0,
+													minRange: 50,
+													labels: {
+														style: {
+															color: '#8DE0FF',
+															fontSize: '20px',
+														}
+													},
+													title: {
+														text: '内容数（条）',
+														align: 'high',
+														y: -38,
+														style: {
+															color: '#FFFFFF'
+														}
+													},
+													lineColor: '#0084FF',
+													tickAmount: 10,
+													lineWidth: 1,
+													gridLineWidth: 0,
+													showLastLabel: false,
+													stroke: 'transparent'
+												},
+												tooltip: {
+													headerFormat: '<span style="font-size:20px;padding-left:20px;">{point.key}</span><br>',
+													shadow: false,
+													borderRadius: 10,
+													backgroundColor: '#FFFFFF',
+													useHTML: true,
+													style: {
+														fontSize: "18px",
+														lineHeight: '30px'
+													},
+													followTouchMove: false
+												},
+												plotOptions: {
+													bar: {
+														pointWidth: 40, //柱子宽度
+														dataLabels: {
+															enabled: true,
+															allowOverlap: false, // 允许数据标签重叠
+															color: '#FFFFFF !important',
+															align: 'center',
+															useHTML: true,
+															x: -20,
+															style: {
+																fontSize: '20px',
+															}
+														}
+													},
+													column: {
+														maxPointWidth: 20 // 设置最大宽度
+													}
+												},
+												legend: {
+													enabled: false
+												},
+												series: [{
+													name: '内容条目',
+													color: '#2094EF',
+													data: series1
+												}],
+												drilldown: {
+													activeAxisLabelStyle: {
+														textDecoration: 'none',
+														color: '#ffffff'
+													},
+													activeDataLabelStyle: {
+														textDecoration: 'none',
+														color: '#ffffff'
+													},
+													drillUpButton: {
+														relativeTo: 'spacingBox',
+														position: {
+															y: 50,
+															x: -100
+														},
+														theme: {
+															fill: '#0d4677',
+															relativeTo: 'spacingBox',
+															stroke: '#0d4677',
+															r: 0,
+															states: {
+																hover: {
+																	fill: '#0d4677'
+																},
+															},
+															style: {
+																color: '#8DE0FF',
+																fontSize: '22px'
+															}
+														}
+													},
+													series: drillseries
+												}
+											}, function(c) {
+												// 动态改变 x 轴范围即可实现拖动
+												if (drillseries.length > 7) {
+													c.xAxis[0].setExtremes(1, 4);
+												}
+											});
+
+										}
+									}
+								});
+
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+							}
+						},
+						complete: function() {
+							$(".loading").hide();
+						}
+					});
+				}
+			})
+			 
+
+			function changechart(obj, type) {
+				$('#hidtype').val(type);
+				$(obj).parent().find("span").removeClass("active");
+				$(obj).addClass("active");
+				loadComplete();
+			}
+		</script>
+	</body>
+</html>

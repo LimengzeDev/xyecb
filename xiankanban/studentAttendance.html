@@ -1,0 +1,343 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>学生考勤</title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.default{overflow:hidden}
+			.frame{text-align:center;position:relative}
+			.tilte{background-image:url(images/title.png);background-repeat:no-repeat;height:85px;width:744px;line-height:85px;text-align:center;margin:0 auto}
+			.tilte span.type{  cursor:pointer;  padding: 20px 30px;}
+			.tilte span.active{color:#00fff6}
+			.time{position:absolute;right:80px;top:40px;border:1px solid #094d9a;background:rgba(11,106,195,0);border-bottom:2px solid #014c8f}
+			.time ul li{float:left;    padding: 10px 0px;}
+			.time ul li span.sel{color:rgba(0,222,255,1)}
+			.time ul li span.timeType{padding:10px 20px;}
+			.highcharts-drillup-button tspan{fill:#8de0ff;font-size:20px}
+			.noDate{display:block;width:100%;height:580px;text-align:center;line-height:580px;color:#2393e3}
+			.loading{    position: absolute; left: 50%;top: 50%;}
+	</style>
+	</head>
+	<body class="default">
+		<div class="frame">
+			<div class="tilte">
+				<span value="0" class="active type">学校全勤统计</span>
+				<span>|</span>
+				<span value="1" class="type">异常考勤统计</span>
+			</div>
+			<div class="time">
+				<ul>
+					<li style="border-right: 1px solid rgb(9, 77, 154);"><span value='0' class="timeType sel">日</span></li>
+					<li style="border-right: 1px solid rgb(9, 77, 154);"><span value='1' class="timeType">周</span></li>
+					<li><span value='2' class="timeType">月</span></li>
+			</div>
+			<span class="coordinate ytitle" style="position: absolute;left: 35px;top: 80px;">全勤率</span>
+			<span class="coordinate" style="position: absolute;bottom: 60px;right: 0px;">学校</span>
+			<div class="loading"><img src="images/loading.gif" /></div>
+			<div id="container" style="width: 1680px; height: 770px; margin: 0 auto;padding-top: 25px;"></div>
+		</div>
+		<div class="btn-back">返回上一页</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var dblclick = false;
+			var result;
+			var drilldowndata;
+ 
+			$(function(){
+
+				$('span.timeType').click(function() {
+					if (!$(this).hasClass("sel")) {
+						$('span.timeType').removeClass("sel");
+						$(this).addClass("sel");
+						Bind();
+					}
+				})
+				$('span.type').click(function() {
+					if (!$(this).hasClass("active")) {
+						$('span.type').removeClass("active");
+						$(this).addClass("active");
+						Bind();
+					}
+				})
+				Bind();
+				RedirectTimer(30000);
+			})
+			 
+
+			function Bind() {
+				$(".loading").show();
+				//学校全勤统计
+				if ($('span.type.active').attr("value") == "0") {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=Attendance",
+						dataType: 'json',
+						data: {
+							"action": "getCityAttendanceInfo",
+							"columnId": columnId,
+							"timeType": $('span.timeType.sel').attr("value"),
+							"webUrl":webUrl
+						},
+						success: function(msg) {
+							if (msg.code) {
+								var data = {
+									max: 100,
+									min: 0,
+									categories: msg.xdata,
+									data: msg.ydata
+								};
+								var chart = new Highcharts.Chart('container', {
+									chart: {
+										type: 'area',
+										backgroundColor: 'transparent',
+										panning: true,
+										pinchType: 'x',
+										resetZoomButton: {
+											position: {
+												y: -1000
+											}
+										}
+									},
+									colors: ['#00DEFF'],
+									title: {
+										text: null
+									},
+									credits: {
+										enabled: false
+									}, //右下角版权信息
+									exporting: {
+										enabled: false
+									}, //右上角打印及导出功能
+									xAxis: {
+										type: 'category',
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px', //字体
+												fontWeight: 400
+											}
+										},
+										lineWidth: 1,
+										categories: data.categories
+									},
+									yAxis: {
+										max: data.max,
+										min: data.min,
+										tickInterval: (data.max - data.min) / 5,
+										title: {
+											text: null
+										},
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1,
+										allowDecimals: false,
+										gridLineColor: 'rgba(0,132,255,0.4)',
+										showLastLabel: false,
+										maxPadding: 0.2
+									},
+									tooltip: {
+										followTouchMove: false,
+										formatter: function() {
+											return '<b>' + this.x + '</b><br/> 全勤率: ' + this.y + '%<br/>' +
+												'总人数: ' + this.point.all + '<br/>' +
+												'未到: ' + this.point.lack;
+										},
+										shadow: false,
+										borderColor: 'transparent',
+										borderRadius: 10,
+										padding: 15,
+										style: {
+											fontSize: '18px'
+										}
+									},
+									plotOptions: {
+										series: {
+											fillColor: {
+												linearGradient: [0, 0, 0, 900],
+												stops: [
+													[0, Highcharts.getOptions().colors[0]],
+													[1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
+												]
+											}
+										}
+									},
+									legend: {
+										enabled: false
+									},
+									series: [{
+										data: data.data
+									}]
+								});
+								if (msg.xdata.length > 9) {
+									chart.xAxis[0].setExtremes(0, 10);
+								}
+								chart.tooltip.refresh(chart.series[0].data[0]);
+								//用于删除第一条网格线，防止阻挡住标题
+								$('.highcharts-yaxis-grid').eq(0).find('.highcharts-grid-line').last().hide();
+								$("span.coordinate").show();
+								$("span.coordinate.ytitle").html("全勤率");
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+								$("span.coordinate").hide();
+							}
+
+						},
+						complete: function() {
+							$(".loading").hide();
+						}
+					});
+				}
+				//学校考勤统计
+				else if ($('span.type.active').attr("value") == "1") {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=Attendance",
+						dataType: 'json',
+						data: {
+							"action": "getSchoolAttendanceInfo",
+							"columnId": columnId,
+							"timeType": $('span.timeType.sel').attr("value"),
+							"webUrl":webUrl
+						},
+						success: function(msg) {
+							if (msg.xdata.length > 0 && msg.ydata.length > 0) {
+								var chart1 = Highcharts.chart('container', {
+									chart: {
+										spacing: [30, 0, 0, 0],
+										type: 'column',
+										backgroundColor: 'transparent',
+										panning: true,
+										pinchType: 'x',
+										resetZoomButton: {
+											position: {
+												y: -1000
+											}
+										}
+									},
+									title: {
+										text: null
+									},
+									legend: {
+										enabled: false
+									},
+									colors: ['#EC9813', '#DA3E63', '#058DC7'],
+									credits: {
+										enabled: false
+									}, //右下角版权信息
+									exporting: {
+										enabled: false
+									}, //右上角打印及导出功能
+									xAxis: [{
+										categories: msg.xdata,
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px', //字体
+												fontWeight: 400
+											},
+											formatter: function() {
+												var labelVal = this.value;
+												var reallyVal = labelVal;
+												var lvl = labelVal.length;
+												if (lvl > 7 && lvl <= 14) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substring(7, lvl);
+												} else if (lvl > 14 && lvl <= 21) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substring(
+														14,
+														lvl);
+												} else if (lvl > 21) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substr(
+															14, 21) +
+														"<br/>" + labelVal.substring(21, lvl);
+												}
+												return reallyVal;
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1
+									}],
+									yAxis: [{
+										min: 0,
+										title: {
+											text: null
+										},
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1,
+										allowDecimals: false,
+										gridLineWidth: 0
+									}],
+									tooltip: {
+										followTouchMove: false,
+										shared: true,
+										shadow: false,
+										borderColor: 'transparent',
+										borderRadius: 10,
+										padding: 15,
+										useHTML: true,
+										formatter: function() {
+											var s = '<small style="font-size:20px">' + this.x + '</small>';
+											$.each(this.points, function(i, point) {
+												s += '<br/><span style="font-size:18px; color:' + point.color + '">\u25cf ' +
+													point.series.name + ': ' + point.y + ' 人</span>';
+											});
+											return s;
+										}
+									},
+									plotOptions: {
+										column: {
+											maxPointWidth: 120,
+											borderWidth: 0,
+											stacking: 'normal',
+											dataLabels: {
+												enabled: true,
+												fontWeight: 400,
+												color: 'white',
+												style: {
+													fontSize: '22px',
+													// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+													textOutline: 'none'
+												}
+											}
+										}
+									},
+									series: msg.ydata
+								});
+								if (msg.xdata.length > 9) {
+									//可 数据滚动
+									chart1.xAxis[0].setExtremes(0, 10);
+								}
+								// chart1.tooltip.refresh(chart1.series[0].data[0]);
+								$("span.coordinate.ytitle").html("人数");
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+								$("span.coordinate").hide();
+							}
+						},
+						complete: function() {
+							$(".loading").hide();
+						}
+					})
+				}
+			}
+		</script>
+
+	</body>
+
+</html>

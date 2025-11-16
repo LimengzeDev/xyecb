@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教室信息</title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.middle {
+				display: flex;
+				flex-direction: column;
+			}
+			
+			.middle>div {
+				flex: none;
+			}
+			.middle .class-content{flex:auto;}
+				
+				.middle .class-content>*{flex: auto;}
+			.middle-title span {
+				color: #222;
+				font-size: 28px;
+				font-weight: 400;
+			}
+			/*标题 begin*/
+			
+			.middle-title .functionRoom,
+			.middle-title .gradeRoom {
+				color: #222222;
+				font-size: 28px;
+				margin: 0;
+				padding: 0;
+				letter-spacing: 2px;
+			}
+			
+			.middle-title .functionRoom.active span,
+			.middle-title .gradeRoom.active span {
+				color: #475BD4;
+				border-bottom: 4px solid #475BD4;
+				padding: 0 20px;
+				display: inline-block;
+			}
+			
+			.functionRoom i {
+				background-image: url('images/functionRoom.png');
+				background-size: 100% 100%;
+				width: 30px;
+				height: 32px;
+				display: inline-block;
+				vertical-align: text-bottom;
+				margin-right: 5px;
+			}
+			
+			.functionRoom.active i {
+				background-image: url('images/functionRoom_active.png');
+			}
+			
+			.gradeRoom i {
+				background-image: url('images/gradeRoom.png');
+				background-size: 100% 100%;
+				width: 33px;
+				height: 30px;
+				display: inline-block;
+				vertical-align: text-bottom;
+				margin-right: 5px;
+			}
+			
+			.gradeRoom.active i {
+				background-image: url('images/gradeRoom_active.png');
+			}
+			/*标题 end*/
+			/*内容 begin*/
+			
+			.class-content {
+				padding: 0 15px;
+			}
+			/*ul_grade 年级*/
+			
+			.ul_grade {
+				display: -webkit-box;
+				overflow-x: auto;
+				padding: 24px 0;
+				width: 100%;
+				flex:none;
+			}
+			/*滚动条隐藏*/
+			
+			.ul_grade::-webkit-scrollbar {
+				display: none;
+			}
+			
+			.ul_grade li {
+				width: calc(33.33333333% - 20px);
+				margin: 0 10px;
+				height: 55px;
+				line-height: 55px;
+				font-size: 26px;
+				color: #222;
+				background: rgba(255, 255, 255, 1);
+				box-shadow: 0px 1px 10px 0px rgba(3, 15, 41, 0.1);
+				border-radius: 6px;
+				text-align: center;
+			}
+			
+			.ul_grade li.active {
+				background: #448DF0;
+				color: #FFFFFF;
+			}
+			
+			.ul_grade li.active:after {
+				content: " ";
+				width: 0;
+				height: 0;
+				border-width: 17px 15px 0;
+				border-style: solid;
+				border-color: #448DF0 transparent transparent;
+				position: relative;
+				display: table;
+				margin: auto;
+				margin-top: -1px;
+			}
+			/*ul_class 班级*/
+			/*ul_functionRoom 功能室*/
+			
+			.ul_class,
+			.ul_functionRoom {
+				overflow-y: auto;
+				width: 100%;
+			}
+			
+			.ul_class {
+				height: 800px;
+				margin: 14px 0 0 0;
+			}
+			
+			.ul_functionRoom {
+				margin-top: 43px;
+				height: 880px;
+			}
+			
+			.ul_class li {
+				height: 265px;
+				padding: 0 10px;
+				margin-bottom: 18px !important;
+				float: left;
+			}
+			
+			.ul_functionRoom li {
+				height: 246px;
+				padding: 0 10px;
+				margin-bottom: 18px !important;
+				float: left;
+			}
+			
+			.ul_class li>div,
+			.ul_functionRoom li>div {
+				width: 100%;
+				height: 100%;
+				background: rgba(255, 255, 255, 1);
+				box-shadow: 0px 1px 10px 0px rgba(3, 15, 41, 0.1);
+				border-radius: 8px;
+			}
+			
+			.ul_class li .classTitle,
+			.ul_functionRoom li .classTitle {
+				height: 80px;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				background-color: #448DF0;
+				color: #fff;
+				font-size: 28px;
+				text-align: center;
+				border-top-left-radius: 8px;
+				border-top-right-radius: 8px;
+			}
+			
+			.ul_class li .classTitle {
+				font-size: 24px;
+				height: 50px;
+			}
+			/*无数据样式*/
+			
+			.nodata {
+				line-height: 215px;
+				font-size: 24px;
+				color: #666666;
+				text-align: center;
+			}
+			
+			.data {
+				font-size: 18px;
+				color: #222222;
+				text-align: center;
+			}
+			
+			.ul_functionRoom .data {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				height: 166px;
+				display: none;
+			}
+			
+			.ul_functionRoom .nodata {
+				line-height: 166px;
+				height: 166px;
+			}
+			
+			.data img {
+				width: 112px;
+				height: 112px;
+				border-radius: 50%;
+				margin: 12px 0;
+			}
+			
+			.data b {
+				font-size: 16px;
+				color: #666666;
+				line-height: 22px;
+				display: inline-block;
+				font-weight: 400;
+			}
+			
+			.teaName,
+			.subject,
+			.className {
+				text-align: left;
+				line-height: 22px;
+				padding: 6px;
+			}
+			
+			.ul_functionRoom .teaName,
+			.ul_functionRoom .subject,
+			.ul_functionRoom .className {
+				padding: 12px;
+			}
+			/*内容 end*/
+			
+			@media (min-width: 1200px) {
+				.class-content {
+					/*padding: 0 25px;*/
+					padding: 0 1.3vw;
+				}
+				.middle-title span {
+					/*font-size: 34px;*/
+					font-size: 1.77vw;
+				}
+				.middle-title .functionRoom.active span,
+				.middle-title .gradeRoom.active span {
+					padding: 0 1.04vw;
+					border-bottom: 0.37vh solid #475BD4;
+				}
+				.functionRoom i {
+					width: 1.5625vw;
+					height: 1.823vw;
+				}
+				.gradeRoom i {
+					width: 1.98vw;
+					height: 1.823vw;
+				}
+				.ul_functionRoom {
+					/*height: 490px;*/
+					height: 55.37vh;
+					margin-top: 3.98vh;
+				}
+				.ul_functionRoom li {
+					height: 22.78vh;
+					/*padding: 0 16px;*/
+					padding: 0 0.83vw;
+				}
+				.ul_grade {
+					padding: 2.222vh 0;
+				}
+				.ul_grade li {
+					/*width: calc(16.66666667% - 30px);*/
+					width: calc(16.66666667% - 1.5625vw);
+					/*margin: 0 15px;*/
+					margin: 0 0.78125vw;
+					height: 5.09vh;
+					line-height: 5.09vh;
+					font-size: 1.35vw;
+				}
+				.ul_class {
+					/*height: 412px;*/
+					height: 48.148vh;
+				}
+				.ul_class li {
+					/*height: 286px;*/
+					height: 26.48vh;
+					/*padding: 0 15px;*/
+					padding: 0 0.78125vw;
+					;
+				}
+				.ul_class li .classTitle,
+				.ul_functionRoom li .classTitle {
+					height: 7.4vh;
+					font-size: 1.458vw;
+				}
+				.ul_class li .classTitle {
+					/*font-size: 28px;*/
+					font-size: 1.458vw;
+					height: 4.63vh;
+				}
+				.nodata {
+					/*line-height: 236px;*/
+					line-height: 21.58vh;
+					font-size: 1.25vw;
+				}
+				.ul_functionRoom .nodata {
+					line-height: 15.37vh;
+					height: 15.37vh;
+				}
+				.ul_functionRoom .data {
+					height: 15.37vh;
+				}
+				.data {
+					/*font-size: 22px;*/
+					font-size: 1.1458vw;
+				}
+				.data b {
+					/*font-size: 20px;*/
+					font-size: 1.0416vw;
+				}
+				.data img {
+					width: 5.83vw;
+					height: 5.83vw;
+					margin: 0.625vw 0;
+				}
+				.teaName,
+				.subject,
+				.className {
+					line-height: 2.037vh;
+					padding: 0.3125vw;
+				}
+				.ul_functionRoom .teaName,
+				.ul_functionRoom .subject,
+				.ul_functionRoom .className {
+					padding: 0.625vw;
+				}
+			}
+	
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<!--头部-->
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--中部-->
+			<div class="middle">
+				<!--标题-->
+				<div class="middle-title pr">
+					<div class="col-lg-3 col-md-3 col-xs-2"></div>
+					<div class="col-lg-3 col-md-3 col-xs-4 functionRoom">
+						<span><i></i>功能室</span>
+					</div>
+					<div class="col-lg-3 col-md-3 col-xs-4 gradeRoom active">
+						<span><i></i>年级教室</span>
+					</div>
+					<div class="col-lg-3 col-md-3"></div>
+				</div>
+				<!--内容-->
+				<div class="class-content">
+					<ul class="ul_grade" style="display: none;"></ul>
+					<ul class="ul_class" style="display: none;"></ul>
+					<!--用于撑起功能室的ul，防止margin-top无效-->
+					<div style="display: block; height: 1px;"></div>
+					<ul class="ul_functionRoom" style="display: block;"></ul>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/jquery.SuperSlide.2.1.3.js"></script>
+		  <script src="../js/jquery.SuperSlide.2.1.3.source.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var time1; //教室当前上课课程
+			var time2; //功能室当前上课课程
+ 
+			$(function(){
+				lazyimg("images/backimg.png");
+				//初始化年班级列表
+				GetGradeAndClassInfo();
+				//初始化功能室列表
+				GetFunctionRoomInfo();
+				$(".functionRoom").click(function() {
+
+					if(!$(this).hasClass("active")) {
+						$(this).parent().find("div").removeClass("active");
+						$(this).addClass("active");
+						$(".ul_grade").hide();
+						$(".ul_class").hide();
+						$(".ul_functionRoom").show();
+						clearInterval(time1);
+						GetCurrentSubjectByFunctionRoom();
+						//						time2 = setInterval(GetCurrentSubjectByFunctionRoom, 5000);
+					}
+				});
+
+				$(".gradeRoom").click(function() {
+
+					if(!$(this).hasClass("active")) {
+						$(this).parent().find("div").removeClass("active")
+						$(this).addClass("active");
+						$(".ul_grade").show();
+						$(".ul_class").show();
+						$(".ul_functionRoom").hide();
+						clearInterval(time2);
+						$(".ul_grade li").first().click();
+
+						//						time1 = setInterval(GetCurrentSubject, 5500); //设定定时器，循环运行
+					}
+				});
+				$(".ul_grade").show();
+				$(".ul_class").show();
+				$(".ul_functionRoom").hide();
+				
+				RedirectTimer(30000);
+			})
+
+			function GetGradeAndClassInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getClassAndGradeInfoByColumnId",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if(msg.code) {
+							$(".ul_grade").html("");
+							//年级
+							$.each(msg.obj, function(i) {
+								var li = $("<li gradeid='" + msg.obj[i].id + "' index='" + i + "' ></li>");
+								li.append('<div class="gradeName">' + msg.obj[i].name + '</div>');
+								$(".ul_grade").append(li);
+							});
+
+							//点击年级生成班级列表
+							$(".ul_grade li").click(function() {
+								$(".ul_grade li").removeClass("active")
+								if(!$(this).hasClass("active")) {
+									$(this).addClass("active");
+									var index = $(this).attr("index");
+									$(".ul_class").html("");
+									$.each(msg.obj[index].childs, function(i) {
+										var li = $("<li class='col-lg-2 col-xs-4' classid='" + msg.obj[index].childs[i].id + "' index='" + i + "' ></li>");
+										li.append("<div></div>");
+										li.find("div").append('<div class="classTitle">' + msg.obj[index].childs[i].name + '</div>');
+										li.find("div").first().append('<div class="nodata">当前暂无课程</div>');
+										li.find("div").first().append('<div class="data"></div>');
+										$(".ul_class").append(li);
+									});
+									//填充当前时间正在上课的信息
+									GetCurrentSubject();
+								}
+							});
+							//							$(".ul_grade li").first().click();
+							$(".ul_grade li").first().click();
+						}
+					}
+				});
+			}
+
+			function GetCurrentSubject() {
+				var exsit = false;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TimeTable",
+					data: {
+						"action": "getCurrentSubjectByGrade",
+						"id": $('.ul_grade .active').attr("gradeid")
+					},
+					dataType: "json",
+					cache: false,
+					beforeSend: function() {
+						exsit = true;
+					},
+					success: function(msg) {
+						//						console.log(1234);
+						if(msg.code) {
+							//当前课程
+							$.each(msg.obj, function(i) {
+								var li = $(".ul_class").find("li[classid='" + msg.obj[i].classId + "']");
+								li.find(".nodata").hide();
+								li.find(".data").html("");
+								if(msg.obj[i].photo && msg.obj[i].photo.length > 0) {
+									li.find(".data").append('<img src="' + (webUrl + msg.obj[i].photo) + '">');
+								} else {
+									li.find(".data").append('<img src="images/menu_teacher1.png">');
+								}
+
+								li.find(".data").append('<div class="teaName"><b>上课教师：</b>' + msg.obj[i].teacherName + '</div><div class="subject"><b>当前课程：</b>' + msg.obj[i].subjectName + '</div>');
+							});
+						}
+					}
+				}).then(function() {
+					if(exsit) {
+						time1 = setTimeout(GetCurrentSubject, 5500);
+					}
+				});
+			}
+
+			function GetFunctionRoomInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getFunctionRoomInfoByColumnId",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if(msg.code) {
+							$(".ul_functionRoom").html("");
+							var width = $(".content").width();
+							$.each(msg.data, function(i) {
+								var li = $("<li class='col-lg-2 col-xs-4' classid='" + msg.data[i].ID + "'></li>");
+								li.append("<div></div>");
+								li.find("div").append('<div class="classTitle">' + msg.data[i].RoomName + '</div>');
+								li.find("div").first().append('<div class="nodata">当前暂无课程</div>');
+								li.find("div").first().append('<div class="data"></div>');
+								$(".ul_functionRoom").append(li);
+							});
+							//填充当前时间正在上课的信息
+							GetCurrentSubjectByFunctionRoom();
+							//							time2 = setInterval(GetCurrentSubjectByFunctionRoom, 5500); //设定定时器，循环运行
+						}
+					}
+				});
+			}
+
+			function GetCurrentSubjectByFunctionRoom() {
+				var exsit = false;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TimeTable",
+					data: {
+						"action": "getCurrentSubjectByFunctionRoom",
+						"columnId": columnId
+					},
+					dataType: "json",
+					cache: false,
+					beforeSend: function() {
+						exsit = true;
+					},
+					success: function(msg) {
+						//						console.log(123);
+						if(msg.code) {
+							//当前课程
+							$.each(msg.obj, function(i) {
+								var li = $(".ul_functionRoom").find("li[classid='" + msg.obj[i].classId + "']");
+								li.find(".nodata").hide();
+								li.find(".data").css({
+									"display": "flex"
+								});
+								li.find(".data").html("");
+								li.find(".data").append('<div class="subject"><b>当前课程：</b>' + msg.obj[i].subjectName + '</div>');
+								li.find(".data").append('<div class="teaName"><b>上课教师：</b>' + msg.obj[i].teacherName + '</div>');
+								li.find(".data").append('<div class="className"><b>上课班级：</b>' + msg.obj[i].className.replace('（', '(').replace('）', ')') + '</div>');
+							});
+
+						}
+					}
+				}).then(function() {
+					if(exsit) {
+						time2 = setTimeout(GetCurrentSubjectByFunctionRoom, 5000);
+					}
+				});
+			}
+
+			 
+		</script>
+	</body>
+
+</html>

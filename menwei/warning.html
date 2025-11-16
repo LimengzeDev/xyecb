@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	 
+	<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>-->
+	<style>
+		body {
+			overflow: hidden;
+		}
+
+		.title {
+			text-align: center;
+			font-size: 90px;
+			font-family: MicrosoftYaHei-Bold;
+			font-weight: bold;
+			color: rgba(255, 222, 0, 1);
+			line-height: 90px;
+			margin-top: 120px;
+		}
+
+		.info {
+			height: 600px;
+			overflow: hidden;
+			overflow-y: auto;
+		}
+
+		body.plus .btn-index {
+			background: url('images/index.png') no-repeat;
+			position: absolute;
+			right: 32px;
+			bottom: 18px;
+			width: 106px;
+			height: 113px;
+		}
+	</style>
+</head>
+<html>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="title">紧急通知</div>
+				<div class="info"></div>
+			</div>
+			<div class="btn-index"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				lazyimg("images/backimg1.png");
+				$(".foot").hide();
+				$(".quitExam").hide();
+				InitPage();
+			})
+
+			function InitPage() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getWarning&type=EcbInfo',
+					data: {
+						"columnid":columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(".info ").empty();
+							$(".info ").html(msg.data);
+							if (msg.data) {
+								$.each($(".info ").find('img'), function(i, n) {
+									var src = $(n).attr("src");
+									if (src.indexOf("http") == -1) {
+										src = webUrl + src;
+										$(n).attr("src", src);
+									}
+								});
+							}
+							if (msg.obj) {
+								$('.btn-index').hide();
+							}
+						}
+					},
+					error: function() {
+						setTimeout(InitPage, 10000);
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

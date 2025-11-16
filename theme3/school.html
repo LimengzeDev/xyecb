@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="css/school.css" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+
+		<script src="../js/jquery-1.11.3.min.js"></script>
+
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/CacheFile.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<style>
+			video::-webkit-media-controls,
+			video::-moz-media-controls,
+			video::-webkit-media-controls-enclosure {
+				display: none !important;
+			}
+
+			video::-webkit-media-controls-panel,
+			video::-webkit-media-controls-panel-container,
+			video::-webkit-media-controls-start-playback-button {
+				display: none !important;
+				-webkit-appearance: none;
+			}
+		</style>
+		<script type="text/javascript" charset="utf-8">
+			var swiper;
+			var Count = 0;
+			$(function() {
+				lazyimg("images/backimg.png");
+				RedirectTimer(300000);
+				ValidateLogin();
+				GetTopNew();
+				GetTodayHistory();
+				GetVideo();
+				GetSchoolInfo();
+				GetSchoolStar();
+				TimerVideo();
+				GetAudioVolume();
+			})
+			//获取音量配置信息
+			function GetAudioVolume() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetAudioVolume",
+						"columnid": columnId
+					},
+					success: function(msg) {
+						//console.log(msg)
+						if (msg.code) {
+							localStorage.setItem("AudioVolume", msg.data); //班牌设备总时长
+						}
+					},
+					error: function() {}
+				});
+			}
+
+			function TimerVideo() {
+				if (Count > 0) {
+					Count--;
+				}
+				setTimeout(TimerVideo, 1000);
+			}
+			//获取校园之星
+			function GetSchoolStar() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolStar",
+						"currentPageIndex": 1,
+						"pageSize": 3,
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.no-star').hide();
+							$.each(msg.data, function() {
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								var li = $(
+									"<LI><div class='photo'><div class='stuName'></div></div><div class='praiseName'></div><div class='gradeName'></div></li>"
+								);
+								li.attr('stuid', this.StudentId).find('.photo').css("background-image",
+									"url('" + photo + "')");
+								li.attr('id', this.Id).find('.stuName').html(this.CName);
+								li.find('.praiseName').html(this.Name);
+								li.find('.gradeName').html(this.GradeName);
+								$(".school-star ul").append(li);
+							})
+							$(".school-star li").click(function() {
+								redirect("schoolstar.html?id=" + $(this).attr("id"));
+							});
+						}
+					}
+				});
+
+			}
+			//获取学校信息
+			function GetSchoolInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.school-name').html(msg.obj);
+							$('.school-desc').html(msg.obj1.stripHTML());
+							$('.school-motto-title').html(msg.obj2);
+						}
+					}
+				});
+			}
+			//获取视频
+			function GetVideo() {
+				var canplay = false;
+				var video_list;
+				var video_count;
+				var domain = "";
+				var videoType = 0;
+				var curr = 0;
+				var video = document.getElementById('video');
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolVideo",
+						columnId: columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.obj) {
+								domain = msg.obj;
+							}
+							if (msg.obj1) {
+								videoType = msg.obj1;
+							}
+							video_list = msg.data;
+							video_count = video_list.length;
+							play();
+						}
+					}
+				});
+				video.addEventListener("canplaythrough", function() {
+					canplay = true;
+				});
+
+				video.addEventListener('ended', play);
+				//点击全屏
+				$('#video').on("touchstart", (function(e) {
+					if (canplay && Count == 0) {
+						Count = 1;
+						if (!document.webkitIsFullScreen) {
+							launchIntoFullscreen(video);
+						} else {
+							exitFullscreen();
+						}
+					}
+					e.stopPropagation();
+				}))
+				// 添加屏幕尺寸变化监听，确保全屏下视频正确显示
+				$(window).resize(function() {
+					if (document.webkitIsFullScreen) {
+						// 确保全屏状态下视频正确显示
+						video.style.width = '100%';
+						video.style.height = '100%';
+					}
+				});
+
+				function launchIntoFullscreen(element) {
+					if (element.requestFullscreen) {
+						element.requestFullscreen();
+					} else if (element.webkitRequestFullscreen) {
+						element.webkitRequestFullscreen();
+					}
+					CleanRedirectTimer();
+					video.muted = false;
+					setAudioVolume();
+				}
+
+				function exitFullscreen() {
+					if (document.exitFullscreen) {
+						document.exitFullscreen();
+					} else if (document.webkitExitFullscreen) {
+						document.webkitExitFullscreen();
+					}
+					RedirectTimer(30000);
+					video.muted = true;
+					//退出全屏恢复音量
+					var classMode = localStorage.getItem("classMode")
+					if (classMode == "3" || classMode == "4") {
+						plus.device.setVolume(0);
+						console.log('恢复音量:0');
+					} else {
+						plus.device.setVolume(100);
+						console.log('恢复音量:1');
+					}
+				}
+				//分时间段获取音量
+				function setAudioVolume() {
+					var volume = localStorage.getItem("AudioVolume");
+					console.log('开始设置音量' + volume);
+					var classMode = localStorage.getItem("classMode")
+					if (volume && volume.length > 0) {
+						var json = JSON.parse(volume);
+						for (var index in json) {
+							switch (json[index].type) {
+								case "1": //上课
+									if (classMode == "4") {
+										plus.device.setVolume(Number(json[index].volume) / 100);
+										console.log('设置上课音量:' + Number(json[index].volume) / 100);
+									}
+									break;
+								case "2": //下课
+									if (classMode != "4") {
+										plus.device.setVolume(Number(json[index].volume) / 100);
+										console.log('设置下课音量:' + Number(json[index].volume) / 100);
+									}
+									break;
+								case "3": //自定义
+									if ($.IsNowInInterval(json[index].start, json[index].end)) {
+										plus.device.setVolume(Number(json[index].volume) / 100);
+										console.log('设置自定义音量:' + Number(json[index].volume) / 100);
+									}
+									break;
+							}
+						}
+					}
+				}
+
+				function play() {
+					if (document.webkitIsFullScreen) {
+						exitFullscreen();
+					}
+					canplay = false;
+					if (video_list.length == 0) {
+						$('#video').hide();
+						return;
+					};
+					video.poster = "images/video.gif";
+					$('#video').show();
+					if (videoType == 0) {
+						setFile('video', webUrl + video_list[curr].Path);
+					} else {
+						setFile('video', domain + video_list[curr].Path);
+					}
+					curr++;
+					if (curr >= video_count) {
+						curr = 0; //播放完后，重新播放
+					}
+				}
+			}
+			//获取新闻
+			function GetTodayHistory() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getToDayHistory",
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(".history_img ").css("background-image", "url(" + (webUrl + msg.obj.ImgUrl) + ")");
+							$(".history_zhaiyao ").html(msg.obj.ZhaiYao.length > 50 ? msg.obj.ZhaiYao.substring(0,
+								50) + "..." : msg.obj.ZhaiYao);
+							$('.school-history').click(function() {
+								redirect("history_detail.html");
+							})
+						}
+					}
+				});
+			}
+			//获取新闻
+			function GetTopNew() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"pageSize": 3,
+						"showType": "2",
+						"currentPageIndex": 1,
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							swiper = new Swiper('.swiper-container', {
+								spaceBetween: 30,
+								loop: true,
+								autoplay: {
+									delay: 3000,
+									disableOnInteraction: false,
+								},
+							});
+							$(msg.data).each(function() {
+								var item = $('.clone .swiper-slide').clone();
+								item.find(".news_title").html(this.Title.length > 16 ? this.Title.substring(
+									0, 16) + "..." : this.Title);
+								item.find(".topnews_img ").css("background-image", "url(" + (webUrl + this
+									.ImgUrl) + ")");
+								item.find('.topnews_img').attr("data-id", this.Id);
+								appendSwiper(item);
+							})
+							$('.topnews_img').click(function() {
+								redirect("newsdetails.html?nid=" + $(this).attr("data-id"));
+							})
+						}
+					}
+				});
+			}
+
+			function updateSwiper() {
+				swiper.update(true);
+			}
+
+			function removeSwiper() {
+				swiper.removeAllSlides()
+			}
+
+			function appendSwiper(slides) {
+				swiper.appendSlide(slides)
+			}
+		</script>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="middle bc">
+				<div class="middle-top">
+					<div class="school-motto">
+						<div class="school-name"></div>
+						<div class="school-motto-title"></div>
+						<div class="school-desc"></div>
+					</div>
+					<div class="school-new">
+						<p>
+							<span></span>
+							&nbsp;&nbsp;
+							<a class="more" href="schoolnews.html">更多></a>
+						</p>
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<div class="middle-bottom">
+					<div>
+						<div class="school-star">
+							<p>校园之星</p>
+							<ul></ul>
+							<div class="no-star"></div>
+						</div>
+
+					</div>
+
+					<div class="school-video">
+						<video id='video' width='640px' ; height='360px' ; style="display: none;" autoplay muted>
+							您的浏览器不支持 video 。
+						</video>
+					</div>
+					<div>
+						<div class="school-history">
+							<p>历史上的今天</p>
+							<div class="history_img">
+
+							</div>
+							<div class="history_zhaiyao"></div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="clone" style="display: none;">
+					<div class='swiper-slide'>
+						<div class="topnews_img">
+
+						</div>
+						<div class="news_title"></div>
+					</div>
+				</div>
+			</div>
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a onclick="redirect('index.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('class.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classtable.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('honer.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classactivity.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('school.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="swiperCard('personal.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('system.html')">
+
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="btn-attence"></div>
+		</div>
+	</body>
+
+</html>

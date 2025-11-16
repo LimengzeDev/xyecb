@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	<link href="css/exam.css" rel="stylesheet" />
+
+	<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>-->
+	<style>
+		.middle {
+			position: relative;
+		}
+
+
+		.foot .btn-navbar {
+			line-height: 68px;
+		}
+
+		.foot .btn-navbar {
+			display: block;
+		}
+	</style>
+</head>
+<html>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-class fl">
+					<span class="fl"></span>
+				</div>
+				<div class="head-left-RoomTitle fl" style="margin-top: 20px;">
+					<span id="RoomTitle" style=" padding-left: 20px;"></span>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle" style="height: 940px;">
+				<div class="middle-top">
+					<div class="TestTitle"></div>
+				</div>
+				<div class="middle-bottom">
+					<div class="middle-bottom-left fl">
+						<div class="mask"></div>
+						<div class="student-div">
+							<ul class="middle-left-stu">
+								<li></li>
+							</ul>
+						</div>
+						<div class="exam-kaoqin">
+							<label class="all font"></label>
+							<label class="actual font"></label>
+							<label class="late font" style="color: #FFA200;"></label>
+							<label class="lack font" style="color: #FFA200;"></label>
+						</div>
+					</div>
+					<div class="middle-bottom-right fl">
+						<div class="kcap Remark"></div>
+						<div id="SubjectName" style="color: #feb302;font-size: 34px;	margin: 40px 30px;"></div>
+						<div class=" test">
+							<div id="TestTime"></div>
+							<div id="TestTeachers"></div>
+							<div id="TestXunKao"></div>
+						</div>
+						<div class=" TestInstruction"></div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-back">
+					退出
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				$(".foot").hide();
+				//ValidateLogin();
+				GetAttence();
+				$(".content").click(function() {
+					if ($(".foot").is(":hidden")) {
+						$(".foot").show();
+					} else {
+						$(".foot").hide();
+					}
+				});
+				$("#foot-btn-back").click(function(e) {
+					swiperCard('index.html');
+					e.stopPropagation();
+				});
+			})
+
+			function GetAttence() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Exam",
+					data: {
+						"action": "getPckTest",
+						"id": classid
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.obj4 != null) {
+								$(".Remark").html(msg.obj4);
+							}
+							if (msg.obj != null) {
+								$(".TestInstruction").html(msg.obj);
+							}
+							if (msg.data.RoomTitle != null) {
+								$("#RoomTitle").html(msg.data.RoomTitle);
+							}
+							if (msg.data.TestTitle != null) {
+								$(".TestTitle").html(msg.data.TestTitle);
+							}
+							if (msg.data.TestTime != null) {
+								$("#TestTime").html("考试时间：" + msg.data.TestTime);
+							}
+							if (msg.data.SubjectName != null) {
+								$("#SubjectName").html("考试科目：" + msg.data.SubjectName);
+							}
+							if (msg.data.RoomTitle != null) {
+								$("#TestTeachers").html("监考老师： ");
+								$.each(msg.data.TestTeachers, function() {
+									$("#TestTeachers").append(this + " ");
+								});
+								$("#TestXunKao").html("巡考老师： ");
+								$.each(msg.data.TestXunKao, function() {
+									$("#TestXunKao").append(this + " ");
+								});
+							}
+
+							//考场签到
+							if (msg.data.TestRerocds != null) {
+								$(".exam-kaoqin .all").html("考勤信息 总人数 " + msg.data.TestRerocds["应到"]);
+								$(".exam-kaoqin .actual").html("正常 " + msg.data.TestRerocds["实到"]);
+								$(".exam-kaoqin .lack").html("缺卡 " + msg.data.TestRerocds["未到"]);
+								$(".exam-kaoqin .late").html("迟到 " + msg.data.TestRerocds["迟到"]);
+							}
+
+							//考场学生
+							$(".middle-left-stu").html("");
+							if (msg.data.TestStudent != null) {
+								$.each(msg.data.TestStudent, function() {
+									$(".middle-left-stu").append('<li><div><span class="SeatNumber">' + this
+										.SeatNumber + '号</span> <span class="StudentName">' + this
+										.StudentName + '</span></div></li>');
+								});
+							}
+						}
+					}
+				});
+				setTimeout(GetAttence, 60000);
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,27 @@
+.middle{width:1793px;height:858px;background:rgba(21,47,60,1);border:1px solid rgba(91,255,218,1);border-radius:10px;}
+.category{margin-bottom: 30px;}
+.category ul{list-style-type:none;margin-top:20px;text-align:center;}
+.category ul li{display:inline-block;width:175px;font-size:26px;line-height:56px;text-align: left;padding: 0px 0px 0px 55px;}
+.category ul li{ background-image: url(../images/classBrande.png); background-repeat: no-repeat; background-position-y: 10px;background-position-x: 15px;}
+/* .category ul li:last-child{ background-image: url(../images/functionRoom.png); background-repeat: no-repeat;background-position-y: 10px;} */
+.category ul li.sel{color: #5BFFDA; border-bottom: 1px solid #40BBA5;}
+.category ul li.sel{background-image: url(../images/classBrandeSel.png);}
+/* .category ul li:last-child.sel{background-image: url(../images/functionRoomSel.png);} */
+.statistics{margin:10px 0;text-align:center;font-size:24px;position: absolute;right: 130px; top: 180px}
+#on-line{color: #FFF100;}
+#off-line{color: #DC5153;}
+.class-content {width: 100%;  height: 100px; padding:0px 20px; overflow-y: hidden;overflow-x: auto;white-space: nowrap;}
+.class-content ul {display: -webkit-box; white-space:nowrap; width:100%; overflow:auto;}
+.class-content li {*float:left; width:210px; margin: 0px 20px; *clear:right;height:50px; line-height: 50px; background:#143342;border-radius:6px; text-align:center; display:inline-block}
+.class-content ul::-webkit-scrollbar {display: none;}
+.class-content li.sel{background: #152f3c;background-image: url(../images/gradeSel.png); height:78px; }
+.div-classBrandelist{height:650px;border-bottom-left-radius:5px;border-bottom-right-radius:5px;padding:0px 20px;overflow:auto}
+.div-classBrandelist ul{padding:0;margin:0;list-style-type:none}
+.div-classBrandelist ul li{list-style-type:none;float:left;width:210px;margin: 15px 20px;display:inline-block;}
+.div-classBrandelist .divBox{height:185px;width:210px;border:1px solid #273F4A;border-radius:5px;line-height:25px;font-size:16px;float:left;background: #273F4A;}
+.div-classBrandelist .divTitle{height:30px;width:100%;background-color:#40BBA5;text-align:center;line-height:30px;color:#fff}
+.div-classBrandelist .divInfo table{ height: 140px;}
+.div-classBrandelist .divInfo table td{text-align: center; width: 200px;}
+
+.noDate{display:block;width: 100%;height: 580px; text-align: center;line-height: 580px; color: #2393E3;}
+.loading{    position: absolute; left: 50%;top: 50%;}

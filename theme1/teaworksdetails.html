@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+    <link href="css/newsdetails.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+     
+    <!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/config.js"></script>    
+    <script src="js/Common.js"></script>
+    <script src="../js/baguetteBox/baguetteBox.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>-->
+    <style>
+        .div-newsdetails { height: 730px; }
+
+        .works { overflow: hidden; }
+
+            .works li { float: left; margin-left: 73px; margin-top: 20px; }
+
+                .works li a { display: block; }
+
+                .works li img { width: 500px; height: 240px; }
+
+        .lblContent { word-wrap: break-word; width: 92%; line-height: 36px; margin-top: 1.5%; }
+    </style>
+</head>
+<body>
+    <div class="content" style="position:relative;">
+        <div class="head bc">
+            <div class="head-left-class fl">
+                <span class="fl"></span>
+                <ul class="fl">
+                    <li>班级人数</li>
+                    <li>60人</li>
+                </ul>
+            </div>
+            <div class="head-left-message fl" style="display:block;">
+                <img class="img-sound" src="images/index/pic_sound.png" />
+                <div class="note-scroll"><div class="notecontent-scroll"><span></span><span></span></div></div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                <img class="img-weather fl" src="images/index/pic_weather.png" />
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="middle bc">
+            <span class="middle-title tc">
+            </span>
+            <div class="div-newsdetails scrollbar">
+                <div class="middle-top tc bc">
+                    <span>发布人:</span>
+                    <span class="lblCreator"></span>
+                    <span>发布时间:</span>
+                    <span class="lblDate"></span>
+                </div>
+                <div class="middle-bottom bc lblContent">
+                </div>
+                <ul class="works"></ul>
+            </div>
+        </div>
+
+        <div class="foot">
+            <div class="btn-navbar pr" id="foot-btn-navbar">
+                <div class="btn-navbar-img pa"></div>
+                导航
+            </div>
+            <div class="navbar-mask">
+            </div>
+            <div class="navbar">
+                <table class="tab-navbar">
+                    <tr>
+                        <td>
+                            <a href="index.html">
+                                <img src="images/index/menu_foot_index.png" /><br />
+                                班级首页
+                            </a>
+                        </td>
+                        <td>
+                            <a href="class.html">
+                                <img src="images/index/menu_foot_class.png" /><br />
+                                我的班级
+                            </a>
+                        </td>
+                        <td>
+                            <a href="classtable.html">
+                                <img src="images/index/menu_foot_teacher.png" /><br />
+                                班级课程
+                            </a>
+                        </td>
+                        <td>
+                            <a href="schoolnews.html">
+                                <img src="images/index/menu_foot_news.png" /><br />
+                                校内新闻
+                            </a>
+                        </td>
+                        <td>
+                            <a href="personal.html">
+                                <img src="images/index/menu_foot_info.png" /><br />
+                                个人中心
+                            </a>
+                        </td>
+                        <td>
+                            <a href="classactivity.html">
+                                <img src="images/index/menu_foot_photo.png" /><br />
+                                风采照片
+                            </a>
+                        </td>
+                        <td style="display: none;">
+                            <a href="system.html">
+                                <img src="images/index/menu_foot_setting.png" /><br />
+                                系统设置
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="back tc">
+        返回上一级
+        <div class="back-img"></div>
+    </div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	 <script src="../js/baguetteBox/baguetteBox.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+    <script type="text/javascript" charset="utf-8">
+        
+ 
+        $(function(){
+            RedirectTimer(30000);
+            ValidateLogin();
+            var id = $.getUrlParam("id");
+            var teaname = getUrlParam("teaname");
+            getTeacherWorkInfo(id, teaname);
+        })
+        //解决中文乱码
+        function getUrlParam(name) {
+            //构造一个含有目标参数的正则表达式对象
+            var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+            //匹配目标参数
+            var r = window.location.search.substr(1).match(reg);
+            //alert(r);
+            //返回参数值
+            if (r != null) return decodeURI(r[2]);
+            return null;
+        }
+
+        function getTeacherWorkInfo(id, teaname) {
+            $.ajax({
+                type: "get",
+                url: url + '/api/ecb/api.ashx?type=TeacherInfo',
+                data: { "action": "getTeacherWorkInfo", "id": id },
+                dataType: "json",
+                cache: false,
+                success: function (msg) {
+                    if (msg.data) {
+                        var div = $(".middle");
+                        div.find(".middle-title").html(msg.data.Title);
+                        var time;
+                        if (msg.data.UploadTime.length > 10) {
+                            time = new Date(msg.data.UploadTime).Format("yyyy-MM-dd HH时mm分");
+                        }
+                        div.find(".lblDate").html(time);
+
+                        div.find(".lblContent").html(msg.data.WorksDesc);
+                        div.find(".lblCreator").html(teaname);
+
+                        //图片名字和路径
+                        var imgpath = msg.data.UploadFilePath.split('|');
+                        imgpath.splice(imgpath.length - 1, 1);
+
+                        for (var i = 0; i < imgpath.length; i++) {
+                            var li = $('<li><a class="pic" data-caption="" href="' + webUrl + imgpath[i] + '" href="#"></a></li>');
+                            li.find("a").append("<img src='" + webUrl + imgpath[i] + "' />");
+                            $(".works").append(li);
+                        }
+                    }
+                    baguetteBox.run('.works');
+                }
+            });
+        }
+         
+    </script>
+</body>
+</html>

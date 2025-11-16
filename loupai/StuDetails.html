@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>学生详情</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.stu-content {
+				overflow: hidden;
+				margin-bottom: 38px;
+			}
+			
+			.stu-content-left {
+				text-align: center;
+				padding-top: 10px;
+			}
+			
+			.stu-content-left>div {
+				position: relative;
+				display: inline-block;
+				width: 100%;
+			}
+			
+			.photo {
+				width: 154px;
+				height: 154px;
+				border: 6px solid #EB7271;
+				border-radius: 50%;
+				margin-left: 10px;
+			}
+			
+			.schoolstarName {
+				font-size: 25px;
+				color: #fff;
+				background: url('images/schoolstar_bg.png') no-repeat;
+				background-size: 100%;
+				width: 100%;
+				height: 65px;
+				line-height: 170%;
+				position: absolute;
+				left: 0;
+				top: 120px;
+			}
+			
+			.stu-content-right {
+				padding-right: 50px;
+			}
+			
+			.stuinfo {
+				font-size: 30px;
+				margin: 22px 0;
+			}
+			
+			.stuname {
+				font-weight: bold;
+				border-bottom: 1px solid #475BD4;
+				color: #475BD4;
+				padding: 0 9px;
+				margin-right: 20px;
+			}
+			
+			.classname {
+				color: #000;
+			}
+			
+			.studesc {
+				font-size: 26px;
+				height: 448px;
+				line-height: 175%;
+				overflow-y: auto;
+				color: #222222;
+				letter-spacing: 2px;
+			}
+			
+			.motto {
+				color: #475BD4;
+				font-size: 30px;
+			}
+			
+			.stu-work {
+				padding: 0 40px;
+			}
+			
+			.work-title {
+				height: 50px;
+			}
+			
+			.work-title-bg {
+				height: 1px;
+				background-color: #475BD4;
+				width: 100%;
+				top: 50%;
+			}
+			
+			.work-title-border {
+				width: 155px;
+				height: 47px;
+				background: rgba(240, 240, 241, 1);
+				left: 75px;
+			}
+			
+			.work-title-border span {
+				transform: rotate(15deg);
+				width: 1px;
+				height: 100%;
+				background-color: #475BD4;
+				display: inline-block;
+			}
+			
+			.work-title-content {
+				font-size: 30px;
+				color: #475BD4;
+				line-height: 50px;
+				left: 90px;
+			}
+			
+			.stu-work-content {
+				margin-top: 40px;
+			}
+			
+			.stu-work-content a {
+				margin: 0 13px;
+				/*width: 286px;*/
+				height: 173px;
+				display: block;
+			}
+			
+			.stu-work-content img {
+				height: 100%;
+			}
+			
+			.swiper-slide {
+				width: auto!important;
+			}
+			
+			@media (min-width: 1200px) {
+				.photo {
+					width: 8.02vw;
+					height: 8.02vw;
+					margin-left: 0.5vw;
+				}
+				.studesc {
+					/*height: 125px;*/
+					height: 11.574vh;
+					font-size: 1.354vw;
+				}
+				.schoolstarName {
+					/*top: 127px;*/
+					top: 11.759vh;
+					/*height: 75px;*/
+					height: 6.94vh;
+					line-height: 205%;
+					font-size: 1.3vw;
+				}
+				.stuinfo {
+					font-size: 1.5625vw;
+					margin: 2.037vh 0;
+				}
+				.stu-work {
+					padding: 0 2.08vw;
+				}
+				.work-title {
+					height: 4.63vh;
+				}
+				.work-title-border {
+					width: 8.07vw;
+					height: 4.35vh;
+					left: 3.9vw;
+				}
+				.work-title-content {
+					font-size: 1.5625vw;
+					line-height: 4.63vh;
+					left: 4.6875vw;
+				}
+				.stu-work-content {
+					margin-top: 3.7vh;
+				}
+				.stu-work-content a {
+					margin: 0 8px;
+					/*width: 191px;*/
+					height: 115px;
+				}
+			}
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span></span>
+				</div>
+				<div class="stu-content">
+					<div class="stu-content-left col-md-3 col-xs-4 col-lg-2">
+						<div>
+							<img class="photo" src="images/index/student_photo.png">
+							<div class="schoolstarName"></div>
+						</div>
+					</div>
+					<div class="stu-content-right col-md-9 col-xs-8 col-lg-10">
+						<div class="stuinfo">
+							<span class="stuname"></span>
+							<span class="classname"></span>
+						</div>
+						<div class="studesc"></div>
+					</div>
+				</div>
+				<div class="stu-work">
+					<div class="work-title pr">
+						<div class="work-title-bg pa"></div>
+						<div class="work-title-border pa">
+							<span></span>
+							<span style="float: right;"></span>
+						</div>
+
+						<div class="work-title-content pa">学生风采</div>
+					</div>
+					<div class="stu-work-content swiper-container">
+						<div class="swiper-wrapper works">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		 <script src="../js/baguetteBox/baguetteBox.js"></script>
+		 <script src="../js/imagesloaded.pkgd.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+			$(function(){
+				lazyimg("images/backimg.png");
+				$(".schoolstarName").text(userinfo("schoolstarName"));
+				GetStudentInfo(userinfo("id"))
+				getStudentWork(userinfo("id"));
+
+				RedirectTimer(30000);
+			})
+
+			//验证班级页面过来的用户信息
+			function userinfo(name) {
+				var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+				var r = window.location.search.substr(1).match(reg);
+				if(r != null) return decodeURI(r[2]);
+				return null;
+			}
+
+			function GetStudentInfo(stuid) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": stuid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result.data) {
+							$(".middle-title span").html(result.data.studentName + "同学的简介")
+							$(".stuname").html(result.data.studentName + " 同学");
+
+							$(".classname").html(result.data.className);
+
+							//头像
+							if(result.data.photo.length > 0) {
+								$(".photo").attr("src", webUrl + result.data.photo);
+							}
+							//个人简介
+							$(".studesc").html(result.data.SelfIntroduction);
+						}
+					}
+				})
+			}
+
+			//获取学生风采
+			function getStudentWork(stuid) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getStudentFenCai&type=StudentInfo',
+					data: {
+						"id": stuid,
+						pageSize: 10,
+						currentPageIndex: 1
+					},
+					success: function(msg) {
+						if(msg.code) {
+							if(msg.data.length > 0) {
+								//填充数据
+								$.each(msg.data, function(i, n) {
+									var item = $('<li class="swiper-slide"><a class="pic" href="'+(webUrl + n.FilePath)+'"><img data-preview-src="" data-preview-group="1" src="' + (webUrl + n.FilePath) + '" /></a></li>').appendTo('.works');});
+								var i = 0;
+								var widthCount = 0;
+								var loop = false;
+								$('.works').imagesLoaded().progress(function(instance, image) {
+									widthCount += $('.works').find('li').eq(i).width();
+									if(loop == false && widthCount >= $('.works').width()) {
+										loop = true;
+										swiper = new Swiper('.swiper-container', {
+											spaceBetween: 0,
+											slidesPerView: "auto",
+											loop: true,
+											autoplay: {
+												delay: 3000,
+												disableOnInteraction: false,
+											}
+										});
+										baguetteBox.run('.works');
+									}
+									i++;
+									if(i == $('.works').find('li').length) {
+										baguetteBox.run('.works');
+									}
+								});
+							}
+						}
+					}
+				});
+			}
+			 
+		</script>
+	</body>
+
+</html>

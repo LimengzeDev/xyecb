@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head autocomplete="off">
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+	</head>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>	
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bbcr1">
+				
+			</div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a onclick="redirect('index.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('class.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classtable.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('honer.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classactivity.html')">
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('school.html')">
+							</a>
+						</td>
+						<td>
+							<a onclick="swiperCard('personal.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('system.html')">
+
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/qrcode.min.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var qrcode; //二维码对象
+			var sid; //二维码唯一标识
+			var expires; //二维码有幸有效时间(时间戳)
+			var seconds = 60000; //过期时间秒
+			var isExpire = true; //是否过期
+			var scanTimeout;
+			var scanInterval;
+
+			$(function() {
+				// SwipeCard("1055801015");  //学生
+				// SwipeCard("1204163863");    //教师
+				
+				//SwipeCard("562143157")//.8教师
+				// SwipeCard("570165733");//.8学生
+				var AttendanceMode = localStorage.getItem("AttendanceMode");
+				//默认人脸刷卡的情况
+				if (AttendanceMode == "4"&&plus) {
+					plus.faceHelper.FaceLogin(url, placeId, function(id) {
+						SwipeCard(id);
+					})
+				}
+				//初始化登录方式
+				var EnableAttedanceMode = localStorage.getItem("EnableAttedanceMode"); 
+				if (EnableAttedanceMode) {
+					var lstEnableAttedanceMode = EnableAttedanceMode.split('|');
+					$('.username').find("div[type]").each(function() {
+						if ($.inArray($(this).attr("type"), lstEnableAttedanceMode) < 0) {
+							$(this).remove();
+						}
+					})
+				}
+				RedirectTimer(30000);
+				//单刷卡登录方式
+				if ($('.username').find("div[type='3']").length > 0 && plus) {
+					//刷卡事件
+					plus.serialport.ReadCardNo(function(result) {
+						SwipeCard(result);
+					}, function(result) {
+						layer.msg('刷卡出现未知错误!')
+					});
+				}
+				//二维码登录方式
+				if ($('.username').find("div[type='2']").length > 0) {
+					CreateQRcode();
+				}
+				//教师
+				// if (localStorage.getItem("userId") && localStorage.getItem("userType") == "tea") {
+				// 	redirect("teainfo.html");
+				// 	return;
+				// } else if (localStorage.getItem("userId") && localStorage.getItem("userType") == "stu") {
+				// 	redirect("stuinfo.html");
+				// 	return;
+				// } else if (localStorage.getItem("userId") && localStorage.getItem("userType") == "admin") {
+				// 	redirect("system.html");
+				// 	return;
+				// }
+				//返回重新扫码
+				$(".return span").click(function() {
+					clearInterval(scanInterval);
+					clearTimeout(scanTimeout);
+					$(".scan-success").hide();
+					$(".qrcode-success").show();
+					//清除垃圾数据
+					ClearScan();
+					//生成二维码
+					CreateQRcode();
+				})
+				$('#btnLogin').click(function() {
+					var username = $('#txtUserName').val();
+					var pwd = $('#txtPwd').val();
+					if (username == "" || pwd == "") {
+						layer.msg("帐号密码不能为空");
+						//						$('.facemsg').removeClass('success').html('帐号密码不能为空');
+						return;
+					}
+					SwipeCard(username + '|' + pwd);
+				})
+				$(".content").show();
+			})
+
+			function FaceLogin() {
+				plus.faceHelper.FaceLogin(url, placeId, function(id) {
+					SwipeCard(id);
+				})
+			}
+			//人脸+刷卡
+			function PhotoCard() {
+				layer.open({
+					type: 2,
+					title: false,
+					shadeClose: true,
+					move: false,
+					shift: 2,
+					area: ['650px', '750px'],
+					content: 'photo_card.html'
+				});
+			}
+			//刷卡
+			function SwipeCard(no, img) {
+				var CurrentCard = localStorage.getItem("cardNo");
+				if (CurrentCard && CurrentCard == no) {
+					return;
+				}
+				$.ajax({
+					type: "post",
+					url: url + "/api/ecb/api.ashx?type=UserInfo&action=getUserByICCard&no=" + no + "&columnId=" +
+						columnId,
+					data: {
+						"img": img
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (plus) {
+								plus.faceHelper.StopFaceRecognition();
+							}
+							//学生
+							if (msg.data.Type == "stu") {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("userType", "stu");
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								localStorage.setItem("loginTime", new Date());
+								localStorage.setItem("classId_stu", msg.data.ClassId);
+								localStorage.setItem("IdCardNo", msg.data.IdCardNo);
+								redirect("stuinfo.html?code=1");
+							}
+							//教师
+							else if (msg.data.Type == "tea") {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("userType", "tea");
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("loginTime", new Date());
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								redirect("teainfo.html?code=1");
+							}
+							//管理员
+							else if (msg.data.IsAdmin) {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("userType", "admin");
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								localStorage.setItem("loginTime", new Date());
+								redirect("system.html?code=1");
+							} else {
+								layer.msg(msg.msg);
+							}
+
+						} else {
+							layer.msg(msg.msg);
+						}
+					}
+				});
+
+			}
+			// 生成二维码
+			function CreateQRcode() {
+				isExpire = false;
+				sid = $.getGuid();
+				expires = (new Date()).getTime(); //获取当前时间戳
+				expires += seconds; //过期时间
+
+				if (qrcode == undefined) {
+					qrcode = new QRCode(document.getElementById("qrcode"), {
+						width: 220,
+						height: 220,
+						colorDark: '#000000',
+						colorLight: '#ffffff',
+						correctLevel: QRCode.CorrectLevel.L
+					});
+
+				}
+				qrcode.makeCode(webUrl + "/QRcodeCheck.html?type=login&sid=" + sid + "&expires=" + expires);
+				//60秒二维码过期
+				scanTimeout = setTimeout(CreateQRcode, seconds);
+				//sid保存本地
+				//$.cookie('qr_sid', sid, { path: '/' });
+
+				//检测扫码情况，3秒一次
+				scanInterval = self.setInterval(ScanCheck, 3000);
+			}
+
+			//检测扫码情况
+			function ScanCheck() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/qrcodescan.ashx?action=GetScan",
+					data: datas,
+					dataType: "json",
+					async: true,
+					success: function(msg) {
+						if (msg.code == 201) {
+							//扫码成功
+							$(".scan-success").show();
+							$(".qrcode-success").hide();
+						} else if (msg.code == 202) {
+							//确认成功
+							clearInterval(scanInterval);
+							clearTimeout(scanTimeout);
+							//扫码登录
+							SwipeCard(msg.msg);
+						} else {
+
+						}
+					},
+					error: function(msg) {}
+				});
+			} //清除垃圾数据
+			function ClearScan() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "post",
+					url: url + "/api/ecb/qrcodescan.ashx?action=ClearScan",
+					data: datas,
+					dataType: "json",
+					success: function(msg) {},
+					error: function(msg) {}
+				});
+			}
+		</script>
+	</body>
+</html>

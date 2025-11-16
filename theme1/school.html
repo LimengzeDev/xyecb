@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="css/school.css" />
+		 
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/CacheFile.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<style>
+			video::-webkit-media-controls,
+			video::-moz-media-controls,
+			video::-webkit-media-controls-enclosure {
+				display: none !important;
+			}
+			
+			video::-webkit-media-controls-panel,
+			video::-webkit-media-controls-panel-container,
+			video::-webkit-media-controls-start-playback-button {
+				display: none !important;
+				-webkit-appearance: none;
+			}
+		</style>
+		<script type="text/javascript" charset="utf-8">
+			var swiper;
+			var Count = 0;
+			$(function() {
+				lazyimg("images/backimg.png");
+				RedirectTimer(300000);
+				ValidateLogin();
+				GetTopNew();
+				GetTodayHistory();
+				GetVideo();
+				GetSchoolInfo();
+				GetSchoolStar();
+				TimerVideo();
+				GetAudioVolume();
+			})
+			//获取音量配置信息
+			function GetAudioVolume() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetAudioVolume",
+						"columnid": columnId
+					},
+					success: function(msg) {
+						//console.log(msg)
+						if (msg.code) {
+							localStorage.setItem("AudioVolume", msg.data); //班牌设备总时长
+						}
+					},
+					error: function() {}
+				});
+			}
+
+			function TimerVideo() {
+				if (Count > 0) {
+					Count--;
+				}
+				setTimeout(TimerVideo, 1000);
+			}
+			//获取校园之星
+			function GetSchoolStar() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolStar",
+						"currentPageIndex": 1,
+						"pageSize": 3,
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function() {
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								var li = $(
+									"<LI><div class='photo_o'><div class='stuName'></div></div><div class='praiseName'></div><div class='gradeName'></div></li>");
+								li.attr('stuid', this.StudentId).find('.photo_o').css("background-image", "url('" + photo + "')");
+								li.find('.praiseName').html(this.Name);
+								li.find('.gradeName').html(this.CName);
+								$(".school-star ul").append(li);
+							})
+							$(".school-star li").click(function() {
+								redirect("studetails.html?stuid=" + $(this).attr("stuid"));
+							});
+						}
+					}
+				});
+
+			}
+			//获取学校信息
+			function GetSchoolInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.school-name').html(msg.obj);
+							$('.school-desc').html(msg.obj1.stripHTML());
+							$('.school-motto-title').html(msg.obj2);
+						}
+					}
+				});
+			}
+			//获取视频
+			function GetVideo() {
+				var canplay = false;
+				var video_list;
+				var video_count;
+				var domain = "";
+				var videoType = 0;
+				var curr = 0;
+				var video = document.getElementById('video');
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolVideo",
+						columnId: columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.obj) {
+								domain = msg.obj;
+							}
+							if (msg.obj1) {
+								videoType = msg.obj1;
+							}
+							video_list = msg.data;
+							video_count = video_list.length;
+							play();
+						}
+					}
+				});
+				video.addEventListener("canplaythrough", function() {
+					canplay = true;
+				});
+
+				video.addEventListener('ended', play);
+				//点击全屏
+				$('#video').on("touchstart", (function(e) {
+					if (canplay && Count == 0) {
+						Count = 1;
+						if (!document.webkitIsFullScreen) {
+							launchIntoFullscreen(video);
+						} else {
+							exitFullscreen();
+						}
+					}
+					e.stopPropagation();
+				}))
+
+				function launchIntoFullscreen(element) {
+					if (element.requestFullscreen) {
+						element.requestFullscreen();
+					} else if (element.webkitRequestFullscreen) {
+						element.webkitRequestFullscreen();
+					}
+					CleanRedirectTimer();
+					video.muted = false;
+					setAudioVolume();
+				}
+
+				function exitFullscreen() {
+					if (document.exitFullscreen) {
+						document.exitFullscreen();
+					} else if (document.webkitExitFullscreen) {
+						document.webkitExitFullscreen();
+					}
+					RedirectTimer(30000);
+					video.muted = true;
+					//退出全屏恢复音量
+					var classMode = localStorage.getItem("classMode")
+					if (classMode == "3" || classMode == "4") {
+						plus.device.setVolume(0);
+						console.log('设置音量'+0);
+					} else {
+						plus.device.setVolume(1);
+						console.log('设置音量'+1);
+					}
+				}
+				//分时间段获取音量
+				function setAudioVolume() {
+					var volume = localStorage.getItem("AudioVolume");
+					var classMode = localStorage.getItem("classMode");
+					if (volume && volume.length > 0) {
+						var json = JSON.parse(volume);
+						for (var index in json) {
+							switch (json[index].type) {
+								case "1": //上课
+									if (classMode == "4") {
+										plus.device.setVolume(Number(json[index].volume)/100);
+									}
+									break;
+								case "2": //下课
+									if (classMode != "4") {
+										plus.device.setVolume(Number(json[index].volume)/100);
+									}
+									break;
+								case "3": //自定义
+									if ($.IsNowInInterval(json[index].start, json[index].end)) {
+										plus.device.setVolume(Number(json[index].volume)/100);
+									}
+									break;
+							}
+							console.log('设置视频音量'+json[index].volume);
+						}
+					}
+				}
+
+				function play() {
+					if (document.webkitIsFullScreen) {
+						exitFullscreen();
+					}
+					canplay = false;
+					if (video_list.length == 0) {
+						$('#video').hide();
+						return;
+					};
+					video.poster = "images/video.gif";
+					$('#video').show();
+					if (videoType == 0) {
+						setFile('video', webUrl + video_list[curr].Path);
+					} else {
+						setFile('video', domain + video_list[curr].Path);
+					}
+					curr++;
+					if (curr >= video_count) {
+						curr = 0; //播放完后，重新播放
+					}
+				}
+			}
+			//获取新闻
+			function GetTodayHistory() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getToDayHistory",
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(".history_img ").css("background-image", "url(" + (webUrl + msg.obj.ImgUrl) + ")");
+							$(".history_zhaiyao ").html(msg.obj.ZhaiYao.length > 50 ? msg.obj.ZhaiYao.substring(0, 50) + "..." : msg.obj.ZhaiYao);
+							$('.school-history').click(function() {
+								redirect("history_detail.html");
+							})
+						}
+					}
+				});
+			}
+			//获取新闻
+			function GetTopNew() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"pageSize": 2,
+						"showType": "2",
+						"currentPageIndex": 1,
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							$(msg.data).each(function(i,n) {
+								if(i>1){return;}
+								var item = $('.clone .swiper-slide').clone();
+								item.find(".news_title").html(this.Title.length > 16 ? this.Title.substring(0, 16) + "..." : this.Title);
+								item.find(".news_content").html(this.Content.length > 30 ? this.Content.stripHTML().substring(0, 30) + "..." : this.Content.stripHTML());
+								item.find(".topnews_img ").css("background-image", "url(" + (webUrl + this.ImgUrl) + ")");
+								item.find('.topnews_img').attr("data-id", this.Id);
+								$('.swiper-wrapper').append(item);
+							})
+							$('.swiper-slide').click(function() {
+								var img=$(this).find('.topnews_img');
+								redirect("newsdetails.html?nid=" + img.attr("data-id"));
+							})
+						}
+					}
+				});
+			}
+		</script>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="middle-top">
+					<div class="school-motto bbcr1">
+						<div class="school-name"></div>
+						<div class="school-motto-title"></div>
+						<div class="school-desc"></div>
+					</div>
+					<div class="school-video bbcr1">
+						<video id="video" width="735px" height="415px" style="display: none;" autoplay muted>
+							您的浏览器不支持 video 。
+						</video>
+					</div>
+				</div>
+				<div class="middle-bottom">
+					<div class="school-star bbcr1">
+						<p>校园之星</p>
+						<ul></ul>
+					</div>
+					<div class="bbcr1">
+						<div class="school-history ">
+							<p>历史上的今天</p>
+							<div class="history_img">
+
+							</div>
+							<div class="history_zhaiyao"></div>
+						</div>
+						<div class="school-new">
+							<p><a class="" href="schoolnews.html">校园新闻>></a></p>
+
+
+							<div class="swiper-wrapper">
+
+							</div>
+						</div>
+
+
+					</div>
+				</div>
+
+				<div class="clone" style="display: none;">
+					<div class='swiper-slide'>
+						<div class="topnews_img">
+
+						</div>
+						<div class="news">
+							<div class="news_title"></div>
+							<div class="news_content"></div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+
+	</body>
+
+</html>

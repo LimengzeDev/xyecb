@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<style>
+			.swiper-container {
+				width: 100%;
+				height: 340px;
+			}
+
+			.msgs .swiper-slide {
+				line-height: 41px;
+				height: 41px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="middle-left">
+					<div class="middle-left-top bbcr1">
+						<table class="tab-class bc tc">
+							<tr>
+								<td colspan="4" class="className"></td>
+							</tr>
+							<tr>
+								<td colspan="4" class="classHeader"></td>
+							</tr>
+							<tr class="attence">
+								<td>总人数</td>
+								<td>实到</td>
+								<td>缺卡</td>
+								<td>迟到</td>
+							</tr>
+							<tr class="attence">
+								<td class="classNum">0</td>
+								<td class="actualNum">0</td>
+								<td class="lackNum">0</td>
+								<td class="laterNum">0</td>
+							</tr>
+							<tr>
+								<td colspan="4">
+									<div class="classDesc"></div>
+								</td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="middle-left-middle blg2 ">
+						<span class="title">
+							留言板
+						</span>
+						<div class="msg-container">
+							<ul class="msgs swiper-wrapper" style="display:block;">
+
+							</ul>
+						</div>
+
+					</div>
+
+					<div class="middle-left-bottom blg3">
+						<div class="tab-onduty">
+							<div style="display: inline-block; text-align: center; vertical-align: top;">
+								<img src="images/index/pic_broom.png" /><br />
+								值日生
+							</div>
+							<div class="onduty scrollbar">
+								<ul></ul>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="middle-middle">
+					<div class="middle-middle-top">
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+								<img src="images/new-nodata.png" style="width: 100%;" />
+							</div>
+						</div>
+					</div>
+
+					<div class="middle-middle-middle bbcr2 ">
+						<span class="title">
+							表扬
+							<i onclick="redirect('honer.html')">更多▶ </i>
+						</span>
+						<div class="school-star">
+							<ul>
+
+							</ul>
+						</div>
+					</div>
+
+					<div class="middle-middle-bottom bbcr2 schoollog">
+						<span class="title">
+							<span>校务日志</span>
+							<i class="more" onclick="redirect('duty_score-day.html')">更多▶</i>
+						</span>
+						<table class="tab-schoollog">
+							<tr>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+						</table>
+					</div>
+				</div>
+
+				<div class="middle-right">
+					<div class="middle-right-top bbcr3">
+						<img src="images/index/pic_clock.png" />
+						<b>今日课程</b>
+					</div>
+
+					<div class="middle-right-foot bbcr1 scrollbar pr">
+						<div class="vertical pa"></div>
+						<table class="timetable" cellspacing="0" cellpadding="0" onclick="redirect('classtable.html')">
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<!-- <script src="js/Cache.js"></script> -->
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/Update.js"></script>
+	</body>
+</html>

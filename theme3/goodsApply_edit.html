@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+		<title></title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		 
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    <script src="../js/layui/layui.js"></script>
+    <script src="../js/config.js"></script>    
+    <script src="js/Common.js"></script>
+    -->
+		<style>
+			body {
+				/*background-image: none !important;*/
+				width: 1050px !important;
+				min-height: 700px !important;
+				background-color: #fff;
+				padding-top: 0;
+				margin: 0px;
+				overflow: hidden;
+			}
+			
+			input {
+				border: 1px solid #ccc !important;
+				color: #000;
+			}
+			
+			.repair {
+				width: 1050px;
+				height: 730px;
+			}
+			
+			.repair p {
+				font-size: 30px;
+				padding: 24px;
+			}
+			/*内容*/
+			
+			.repair-edit {
+				width: 90%;
+				padding: 15px;
+				margin: 0 auto;
+				overflow-y: auto;
+				font-size: 24px;
+				height: 470px;
+			}
+			
+			.btn {
+				padding: 8px 24px;
+				background-color: transparent;
+				border: none;
+				border-radius: 5px;
+				border: 1px solid #000;
+				color: #000;
+				position: fixed;
+				bottom: 30px;
+				left: 400px;
+			}
+			.title{padding: 5px 10px;width: 600px;}
+			.top-back {
+				left: 550px;
+				padding: 10px 24px;
+			}
+			
+			.layui-form-item {
+				margin-bottom: 20px;
+			}
+			
+			.layui-textarea {
+				color: #000;
+				background-color: transparent;
+				resize: none;
+				width: 97%;
+				border: 1px solid #ccc !important;
+			}
+			
+			.layui-textarea::-webkit-input-placeholder {
+				color: #ccc;
+				font-size: 24px;
+			}
+			
+			.layui-form-label {
+				width: 120px;
+			}
+			
+			.layui-input {
+				width: 97%;
+			}
+			
+			.layui-input-block {
+				margin-left: 130px;
+			}
+			
+			.layui-btn-sm i {
+				font-size: 24px !important;
+			}
+			
+			.layui-form-radio span {
+				font-size: 24px;
+			}
+			/*明细单table*/
+			
+			.apply-goods {
+				width: 97%;
+			}
+			
+			.apply-goods td {
+				border: 1px solid #ccc;
+				padding: 8px;
+			}
+			
+			.apply-goods .num-container {
+				width: 390px;
+			}
+			
+			.apply-goods .num-action {
+				height: 30px;
+				overflow: hidden;
+				z-index: 1;
+				width: 240px;
+			}
+			
+			.apply-goods .num-action .minus,
+			.apply-goods .num-action .plus {
+				width: 20px;
+				border: 1px solid #ccc;
+				border-radius: 5px;
+				text-align: center;
+				height: 28px;
+				line-height: 28px;
+				float: left;
+			}
+			
+			.apply-goods .num-action .num {
+				float: left;
+				height: 30px;
+				width: 50px;
+				z-index: 2;
+				font: 24px/1.9 tahoma, arial, 'Hiragino Sans GB', '\5b8b\4f53', sans-serif;
+				border: none !important;
+				padding: 0;
+    text-align: center;
+			}
+			
+			.no-border {
+				border: none !important;
+			}
+			
+			.required {
+				top: 15px;
+				left: -5px;
+				color: red;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="repair">
+			<p>物品申领单</p>
+			<div class="repair-edit">
+				<form class="layui-form" action="">
+					<div class="layui-form-item">
+						<label class="layui-form-label">申领人</label>
+						<div class="layui-input-block">
+							<input type="text" autocomplete="off" class="layui-input apply-user readOnly no-border" readonly="readonly">
+							<input type="hidden" name="applyUser" class="applyUser" value="" />
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>申领部门</label>
+						<div class="layui-input-block depts">
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>标题</label>
+						<div class="layui-input-block">
+							<input type="text" name="title" class="title" autocomplete="off" class="layui-input">
+						</div>
+					</div>
+					<div class="layui-form-item layui-form-text pr">
+						<label class="layui-form-label"><i class="required pa">*</i>申领原因</label>
+						<div class="layui-input-block">
+							<textarea name="reason" placeholder="请输入内容" class="layui-textarea"></textarea>
+						</div>
+					</div>
+					<div class="layui-form-item layui-form-text">
+						<label class="layui-form-label">明细单</label>
+						<div class="layui-input-block">
+							<table class="table apply-goods">
+								<tr>
+									<td>申领物品</td>
+									<td>单位</td>
+									<td>数量</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<button class="btn" lay-submit lay-filter="formApply">提交</button>
+					<span class="top-back btn">关闭</span>
+				</form>
+			</div>
+		</div>
+
+		<!--显示明细单的html框架代码-->
+		<div style="display: none;">
+			<table class="template">
+				<tr class="p-li-item">
+					<td class="goodName col-xs-4"></td>
+					<td class="goodUnit col-xs-2"></td>
+					<td class="num-container col-xs-4">
+						<div class="layui-btn-group num-action">
+							<div class="layui-btn-sm minus bg">
+								<i class="layui-icon">-</i>
+							</div>
+							<input type="text" autocomplete="off" class="layui-input num" />
+							<div class="layui-btn-sm plus bg">
+								<i class="layui-icon">+</i>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		 <script src="../js/layui/layui.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+			var _goodsList = {};
+
+			$(function(){
+				layui.use(['layer', 'form'], function() {
+					$(".top-back").click(function() {
+						var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+						parent.layer.close(index); //关闭
+					});
+					RedirectTimer(300000);
+					GetTeacherInfo();
+					var layer = layui.layer;
+					var form = layui.form;
+					if(parent._goodSelected) {
+						GetDepts(form);
+						InitGoodList(parent._goodSelected);
+						//监听提交
+						form.on('submit(formApply)', function(data) {
+							if(data.field.applyUser == "") {
+								layer.msg("请登录！")
+								return false;
+							}
+							if(data.field.deptId == "") {
+								layer.msg("请选择部门！")
+								return false;
+							}
+							if(data.field.title == "") {
+								layer.msg("请填写标题！")
+								return false;
+							}
+							if(data.field.reason == "") {
+								layer.msg("请填写申领原因！")
+								return false;
+							}
+							var goodStr = '';
+							var _goodCount = 0;
+							if(_goodsList) {
+								$.each(_goodsList, function(i, n) {
+									_goodCount++;
+									goodStr += JSON.stringify(n) + ',';
+								});
+								goodStr = '[' + goodStr.substring(0, goodStr.length - 1) + "]";
+							}
+							if(_goodCount == 0) {
+								layer.msg("请选择要申领的物品！")
+								return false;
+							}
+							data.field["goodsList"] = goodStr;
+							AddGoodApply(data.field);
+							return false;
+						});
+					}
+				});
+			})
+
+			function GetTeacherInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TeacherInfo",
+					data: {
+						"action": "getUserInfo",
+						"id": userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result.data) {
+							var teaname = result.data.teacherName;
+							$('.apply-user').val(teaname);
+							$('.applyUser').val(userId);
+							$('.title').val(teaname + new Date().Format("yyyy年MM月dd日") + "的申领单");
+
+						}
+					}
+				})
+			}
+			// 获取部门
+			function GetDepts(form) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getTeacherDept&type=TeacherInfo',
+					data: {
+						id: userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result && result.code) {
+							$.each(result.data, function(i, n) {
+								$('<input type="radio" name="deptId" value="' + n.DeptId + '" title="' + n.DeptName + '" checked="checked">').appendTo('.depts');
+							});
+							form.render('radio');
+						}
+					}
+				});
+			};
+			// 申领
+			function AddGoodApply(datas) {
+				$.ajax({
+					url: url + '/api/ecb/api.ashx?action=submitApply&type=WPSL',
+					type: 'post',
+					dataType: 'json',
+					data: datas,
+					success: function(result) {
+						if(result && result.code == true) {
+							layer.msg("申领成功！", {
+								time: 1000,
+								end: function() {
+									closeWindow();
+								}
+							});
+						} else {
+							layer.msg(result.msg);
+						}
+					},
+					error: function() {
+						layer.msg("申领失败，请稍后重试！");
+					}
+				});
+			};
+			// 展示申领的物品列表
+			function InitGoodList(goods) {
+				var _index = 1;
+				$.each(goods, function(i, n) {
+					_goodsList[_index] = _goodInfo;
+					var _goodInfo = {
+						SerialNo: n.SerialNo,
+						GoodName: n.GoodName,
+						GoodUnit: n.Unit,
+						GoodNum: 1
+					}
+					_goodsList[_index] = _goodInfo;
+					var _tr = $('.template .p-li-item').clone().attr("no", _index);
+					_tr.find('.goodName').html(_goodInfo.GoodName);
+					_tr.find('.goodUnit').html(_goodInfo.GoodUnit);
+					_tr.find('.num-container .num').val(_goodInfo.GoodNum);
+					_tr.find('.num-container .num-action .minus').on("click", function() {
+						NumMinus(this);
+					});
+					_tr.find('.num-container .num-action .plus').on("click", function() {
+						NumPlus(this);
+					});
+					_tr.find('.action #btnDel').click(function() {
+						deleteGood(_tr);
+					});
+					_tr.find('.action #btnEdit').click(function() {
+						editGood(_tr);
+					});
+					_tr.appendTo('.apply-goods');
+					_index++;
+				});
+			}
+			// 物品数量减
+			function NumMinus(obj) {
+				var _input = $(obj).next('input.num');
+				var index = $(obj).parent().parent().parent().attr("no");
+				var _num = parseInt(_input.val());
+				_num--;
+				if(_num < 1) {
+					_num = 1;
+				}
+				_goodsList[index].GoodNum = _num;
+				_input.val(_num);
+			};
+			// 物品数量加
+			function NumPlus(obj) {
+				var _input = $(obj).prev('input.num');
+				var index = $(obj).parent().parent().parent().attr("no");
+				var _num = parseInt(_input.val());
+				_num++;
+				if(_num > 2147483647) {
+					_num = 2147483647;
+				};
+				_goodsList[index].GoodNum = _num;
+				_input.val(_num);
+			};
+
+			function closeWindow() {
+				parent.window.LoadApplyList();
+				var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+				parent.layer.close(index); //关闭
+			};
+
+			//解决中文乱码
+			function getUrlParam(name) {
+				//构造一个含有目标参数的正则表达式对象
+				var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+				//匹配目标参数
+				var r = window.location.search.substr(1).match(reg);
+				//alert(r);
+				//返回参数值
+				if(r != null) return decodeURI(r[2]);
+				return null;
+			}
+			 
+		</script>
+	</body>
+
+</html>

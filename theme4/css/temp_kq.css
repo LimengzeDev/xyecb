@@ -1,0 +1,246 @@
+body {
+	background-image: linear-gradient(to bottom right, #35C1FE, #5F90FE);
+	height: 1080px;
+}
+.head>div{margin-top: 0;}
+body.plus .btn-eaxm {
+	background: url(../images/index.png) no-repeat;
+	position: absolute;
+	right: 21px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+.head-left-class {
+	line-height: 110px;
+}
+.head-left-class span{font-size: 55px;
+    max-width: 310px;
+    height: 67px;
+    text-overflow: clip;
+    white-space: nowrap;
+    overflow-x: auto;
+	height: auto;}
+/*头部天气*/
+.head-middle-weather .img-weather {
+	margin-top: -10px;
+	width: 100px;
+	height: 100px;
+	display: block;
+}
+
+/*天气图标*/
+.head-middle .img-weather {
+	width: 100px;
+	height: 100px;
+	float: left;
+	margin-top: 35px;
+	display: none;
+}
+
+.head-middle-weather {
+	border-right: 1px solid #ffffff;
+	padding-top: 15px;
+}
+
+.head-middle-weather ul {
+	font-size: 27px;
+	border-right: none;
+	margin: 0px 0 0 15px;
+	padding: 0 19px 0 0;
+	height: 95px;
+}
+
+.head-middle-weather ul li:nth-of-type(2) {
+	padding: 16px 0 0 0;
+}
+
+/*头部时间和日期*/
+.head-right {}
+
+.head-right span:nth-of-type(1) {
+	font-size: 56px;
+	padding: 0 0 0 12px;
+}
+
+.head-right .calendar {
+	font-size: 24px;
+	margin: 8px 0 0 17px;
+}
+
+.head-right .calendar li.calendar-week {
+	padding: 0;
+	text-align: center;
+	margin-left: 10px;
+}
+
+.head-right .lastdays {
+	width: 90px;
+	height: 90px;
+	margin: 0 2px 0 0;
+}
+
+.head-right .lastdays img {
+	width: 90px;
+	height: 90px;
+	opacity: 0.4;
+}
+
+.head-right .lastdays ul {
+	font-size: 20px;
+	margin: 28px 0px 0px 0px;
+}
+
+/*头部 end*/
+
+/*考试安排*/
+.head {
+	text-align: center;
+	padding-top: 29px;
+}
+
+#RoomTitle {
+	font-size: 75px;
+	text-shadow: 0px 2px 2px rgba(9, 39, 46, 0.79);
+	font-weight: bold;
+	line-height: 110px;
+	white-space: nowrap;
+	overflow: hidden;
+	width: 100%;
+}
+
+
+.middle {
+	position: relative;
+	margin-top: 25px;
+	
+}
+
+.middle>div {
+	background-color: #fff;
+	color: #000;
+	margin: 20px;
+}
+
+/*考勤统计*/
+.middle .exam_plan {
+	letter-spacing: 1px;
+	margin-top: 20px;
+	display: flex;
+	justify-content: space-between;
+	padding-bottom: 60px;
+}
+.middle .exam_plan>div{width: 50%;}
+.attence_title {
+	color: #3b94da;
+	font-weight: 700;
+	font-size: 26px;
+	letter-spacing: 1px;
+	padding: 57px 57px;
+}
+
+.all {
+	margin: 17px 57px;
+}
+
+.attence_info {
+	padding: 60px 110px;
+}
+
+.attence_info ul {
+	display: flex;
+	justify-content: space-between;
+	text-align: center;
+}
+
+.attence_info ul .num {
+	font-size: 50px;
+	font-weight: 700;
+}
+
+.lack {
+	color: #888;
+}
+
+.attence_info ul .desc {
+	font-size: 24px;
+	margin-top: 17px;
+}
+
+.attence_legend {
+	display: flex;
+	justify-content: center;
+}
+
+.attence_legend .fang {
+	height: 20px;
+	width: 20px;
+	margin-left: 45px;
+	margin-right: 10px;
+}
+
+.btn-attence-temp {
+	margin: 50px 50px 0 50px;
+	background: url(../images/attence_temp.jpg);
+	height: 400px;
+	line-height: 400px;
+	font-weight: 700;
+	color: #ffffff;
+	letter-spacing: 3px;
+	font-size: 46px;
+	text-align: center;
+}
+
+/*考生信息*/
+.tap {
+	padding: 37px 27px;
+	display: flex;
+	justify-content: flex-start;
+}
+
+.tap .tap-item {
+	width: 129px;
+	height: 50px;
+	line-height: 50px;
+	text-align: center;
+}
+
+.tap .sel {
+	background: #3b94da;
+	border-radius: 25px;
+	color: #fff;
+}
+
+.users {
+	height: 804px;
+	padding: 0px 20px;
+	overflow: auto;
+}
+
+.users li {
+	display: inline-block;
+
+	text-align: center;
+	margin: 45px 27px;
+}
+
+.users li .photo {
+	width: 130px;
+	padding-bottom: 100%;
+	margin: 0;
+	border-radius: 50%;
+}
+.users li .Name{margin-top: 15px;}
+.users li[status='3'] {background: url(../images/templack.png) top center no-repeat;}
+.users li[status='3'] .photo{
+	opacity: 0.4;
+	
+}
+.users li[status='3'] .Name{
+	color: #888888;
+}
+.users li[status='2'] .Name{
+	color: #EA7C3F;
+}

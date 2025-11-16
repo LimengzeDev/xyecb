@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>我的班级</title>
+	<link href="css/default.css" rel="stylesheet" />
+	<link href="css/class.css" rel="stylesheet" />
+	<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+	 
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/layer/layer.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="js/class.js"></script>
+	<script src="../js/faceHelper.js"></script>
+</head>
+
+<body>
+	<div class="content">
+		<div class="head bc">
+			<div class="head-left-message fl" style="display:block;">
+				<div class="note-scroll">
+					<div class="notecontent-scroll"><span></span><span></span></div>
+				</div>
+			</div>
+			<div class="head-right fr">
+				<span class="fl"></span>
+				<ul class="calendar fl">
+					<li class="calendar-date"></li>
+					<li class="calendar-week"></li>
+				</ul>
+			</div>
+			<div class="head-middle-weather fr">
+			<ul class="fl">
+				<li class="weather-situation"></li>
+					<li class="weather-temperature tr"></li>
+				</ul>
+			</div>
+		</div>
+		<div class="foot">
+			<table class="tab-navbar">
+				<tr>
+					<td>
+						<a onclick="redirect('index.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('class.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('classtable.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('honer.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('classactivity.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('school.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="swiperCard('personal.html')">
+
+						</a>
+					</td>
+					<td>
+						<a onclick="redirect('system.html')">
+
+						</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="middle">
+			<div class="teacher_list">
+				<div class="teacher_list_title">
+					本班教师
+				</div>
+				<div class="teacherlist">
+					<ul>
+						<li>
+						</li>
+					</ul>
+				</div>
+
+			</div>
+			<div class="student_list_title">
+				本<br />班<br />学<br />生
+			</div>
+			<div class="student_list ">
+				<ul class="leader-ul"></ul>
+				<ul class="student-ul"></ul>
+			</div>
+		</div>
+		<div class="btn-attence"></div>
+	</div>
+</body>
+
+</html>

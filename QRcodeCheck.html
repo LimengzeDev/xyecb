@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>扫码登录</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link href="css/mui.min.css" rel="stylesheet" />
+    <link href="css/iconfont.css" rel="stylesheet" />
+    <style>
+        body { font-family: 微软雅黑; font-size: 16px; }
+
+        .mui-content { text-align: center; }
+
+        .row { display: flex; justify-content: center; align-items: center; }
+
+        .top { margin-top: 50px; height: 160px; width: 160px; line-height: 160px; background-color: #DDEAF9; border-radius: 50%; text-align: center; vertical-align: middle; }
+
+        .icon-xianshiqi { font-size: 80px; color: #8BA2C7; }
+
+        .middle { padding: 60px 0; }
+
+            .middle span { display: block; margin-top: 5px; }
+
+        .btn button { margin-top: 5px; padding: 10px 12px; }
+
+        .mui-content { display: none; }
+        /*#check, #download, #error, #success { display: none; }*/
+        #download p { color: #def6ff; padding: 20% 10px; font-size: 16px; padding-bottom: 30px; }
+        #success p { color: #22AC38; padding: 30% 10px; font-size: 18px; }
+        #error p { color: red; padding: 30% 10px; font-size: 18px; }
+        /*#download p span { color: #E34936; }*/
+
+        .pc-logo { }
+            .pc-logo .logo { height: 80px; }
+            .pc-logo .appname { color: #fff; font-size: 16px; letter-spacing: 1px; }
+        .ico { font-size: 0; background-repeat: no-repeat; }
+        img { border: 0 none; overflow: hidden; }
+
+        .pc-btns { margin-top: 30px; }
+            .pc-btns .btns { display: inline-block; margin-bottom: 10px; text-align: center; height: 48px; line-height: 48px; font-size: 16px; border-radius: 30px; overflow: hidden; transition: all 0.2s; -webkit-transition: all 0.4s; -moz-transition: all 0.4s; }
+                .pc-btns .btn:hover { background-color: rgba(255,255,255,.3); }
+        .btns { box-sizing: border-box; border: 1px solid #fff; color: #fff; text-align: center; }
+        .pc-btns .ico-ios { background-image: url(images/icon_ios.png); }
+        .pc-btns .ico-android { background-image: url(images/icon_android.png); }
+        .pc-btns .ico { float: left; width: 36px; height: 36px; background-position: left top; background-repeat: no-repeat; margin: 5px 6px 0 25%; background-size: 36px 36px; }
+        .pc-btns .txt { float: left; }
+    </style>
+</head>
+
+<body>
+    <!-- 确认登录 -->
+    <div id="check" class="mui-content">
+        <div class="row">
+            <div class="top mui-col-xs-5 mui-col-sm-5">
+                <i class="iconfont icon-xianshiqi"></i>
+            </div>
+        </div>
+        <div class=" middle">
+            <h4>登录网页版 办公</h4>
+            <p>请不要扫描来源不明的二维码</p>
+        </div>
+        <div class="btn">
+            <button type="button" id="CheckLogin" class="mui-col-xs-8 mui-btn mui-btn-primary">确认登录</button>
+            <!--<button type="button" id="CancelLogin" class="mui-col-xs-8 mui-btn ">取消登录</button>-->
+        </div>
+    </div>
+    <!-- 提示下载 -->
+    <div id="download" class="mui-content">
+        <p>请使用<span> 办公</span>扫描二维码登录</p>
+        <div class="pc-logo ico">
+            <div><img class="logo" src="images/logo-app.png"></div>
+            <div><span class="appname"> 办公</span></div>
+        </div>
+        <div class="pc-btns">
+            <div>
+                <a href="http://a.app.qq.com/o/simple.jsp?pkgname=net.duohuo.magapp.loveshang" class="btns mui-col-xs-8 mui-col-sm-8">
+                    <span class="ico ico-ios"></span>
+                    <span class="txt">iPhone版</span>
+                </a>
+            </div>
+            <div>
+                <a href="http://a.app.qq.com/o/simple.jsp?pkgname=net.duohuo.magapp.loveshang" class="btns mui-col-xs-8 mui-col-sm-8">
+                    <span class="ico ico-android"></span>
+                    <span class="txt">Android版</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- 错误 -->
+    <div id="error" class="mui-content">
+        <p class="error">出现错误</p>
+    </div>
+    <!-- 成功 -->
+    <div id="success" class="mui-content">
+        <p class="success">登录成功！</p>
+    </div>
+    <script src="js/jquery-1.11.3.min.js"></script>
+    <script>
+        var userAgent = navigator.userAgent.toLowerCase(), //获取userAgent
+            isInapp = userAgent.indexOf("xueyunofficeapp") >= 0; //查询是否是指定的app打开
+
+        //当前页面URL
+        var url = window.location.href;
+        var _sid = getUrlParam(url, "sid");
+        var _user_id = getUrlParam(url, "userid");
+ 
+        if (isInapp) {
+            if (_sid == "" || _user_id == "") {
+                $("#error").show();
+                $("#error p").html("扫码错误，请返回重新扫码！");
+            }
+            else {
+                $("#check").show();
+            }
+        }
+        else {
+            //$(".mui-content[id=download]").show();
+            $("#download").show();
+            $("body,.mui-content").css("background-color", "#3A6298");
+        }
+
+        $("#CheckLogin").click(function () {
+            //检测有效期
+            var _c_time = new Date().getTime();
+            var _expires = getUrlParam(url, "expires");
+            var sid = getUrlParam(url, "sid");
+            if (_c_time > _expires) {
+                alert("二维码已过期，请返回重新扫码");
+            } else {
+                var datas = "sid=" + sid;
+                $.ajax({
+                    type: "post",
+                    url: url+"/api/ecb/qrcodescan.ashx?action=ScanCheck",
+                    data: datas,
+                    dataType: "json",
+                    async: true,
+                    success: function (msg) {
+                        if (msg.code == 200) {
+                            //登录成功
+                            $("#check").hide();                             
+                            $("#success").show();
+                            $("#success p").html("登录成功！");
+                        }
+                        else {
+                            $("#check").hide();
+                            $("#error").show();
+                            $("#error p").html(msg.msg);
+                        }
+                    },
+                    error: function (msg) {
+                        $("#error").show();
+                        $("#error p").html(msg.msg);
+                    }
+                });
+            }
+        })
+
+        //获取URL参数
+        function getUrlParam(url, paras) {
+            var paraString = url.substring(url.indexOf("?") + 1, url.length).split("&");
+            var paraObj = {}
+            for (i = 0; j = paraString[i]; i++) {
+                paraObj[j.substring(0, j.indexOf("=")).toLowerCase()] = j.substring(j.indexOf("=") + 1, j.length);
+            }
+            var returnValue = paraObj[paras.toLowerCase()];
+            if (typeof (returnValue) == "undefined") {
+                return "";
+            } else {
+                return returnValue;
+            }
+        };
+    </script>
+</body>
+
+</html>

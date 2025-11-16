@@ -1,0 +1,308 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>校园新闻</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.middle-title span{color:#5bffda}
+			.category ul{margin-top:24px;text-align:center;color:#3d82f6;width:800px;margin:24px auto}
+			.category ul li{display:inline-block;width:265px;cursor:pointer;font-size:24px;height:50px;line-height:48px;float:left;background:#e9f1fe}
+			.category ul li:first-child{border-radius:28px 0 0 28px}
+			.category ul li:last-child{border-radius:0 28px 28px 0}
+			.category ul li div.sel{background:#fff;border:1px solid #3d82f6;border-radius: 28px;}
+			.div-newslist{height:570px;overflow:auto;}
+			.div-newslist ul{padding:0;margin:0;list-style-type:none}
+			.div-newslist ul li{list-style-type:none;float:left;width:740px;display:inline-block;padding:15px 15px;margin: 0px 20px; border-bottom: 1px solid rgba(255,255,255,0.7);}
+			.div-newslist .tab-news{margin:12px auto;width:95%;table-layout:fixed}
+			.div-newslist .topnews_img div{background-size:100% 100%;width:204px;height:141px;display:inline-block}
+			.div-newslist .news_title{overflow:hidden;white-space:nowrap;word-break:break-all;text-overflow:ellipsis;font-size: 30px;font-family: Microsoft YaHei Regular, Microsoft YaHei Regular-Regular;font-weight: 400;text-align: left;line-height: 30px;padding: 10px;}
+			.div-newslist .news_content{font-size:24px;word-wrap:break-word;word-break:break-all;white-space:normal;padding:5px 4px 10px 10px;line-height:150%;height:75px;overflow: hidden;}
+			.div-newslist .news_time{font-size:18px;padding-bottom:15px}
+			.layui-flow-more{display:none}
+			@media (min-width:1200px){
+			.div-newslist .tab-news{width:755px;margin:0px}
+			.div-newslist .news_time{font-size:.9375vw;padding-bottom:1.389vh}
+			}
+			.middle-left{width:1000px;height:932px;background:#f8fbff;border-radius:10px;margin:75px 25px 0 50px}
+			#SchoolWan,#container_stu,#container_tea{display:none;margin:40px 60px;height:780px;overflow:auto}
+			#SchoolWan ul li{border-bottom:1px solid #d2d2d2;padding-bottom:10px;padding-top:25px}
+			#container_stu ul li,#container_tea ul li{border-bottom:1px solid #d2d2d2;padding-bottom:10px;padding-top:25px;font-size: 24px;color: #666666;}
+			.title{font-size:34px;font-family:Microsoft YaHei Regular,Microsoft YaHei Regular-Regular;font-weight:400;text-align:left;color:#222;line-height:30px}
+			.title.red{font-size:34px;font-family:Microsoft YaHei Regular,Microsoft YaHei Regular-Regular;font-weight:400;text-align:left;color:#ff372f;line-height:30px}
+			.NoteContent{font-size:24px;font-family:Microsoft YaHei Regular,Microsoft YaHei Regular-Regular;font-weight:400;text-align:left;color:#666;line-height:36px;margin-top:20px;height:110px;overflow:auto}
+			.nowData{text-align:center;line-height:500px}
+			.middle-right{width:780px;height:932px;margin-top:75px}
+			.middle-right-top{width:100%;height:364px}
+			.middle-right-top{position:relative}
+			.news-container{width:100%;height:358px;overflow:hidden}
+			.middle-right-top .swiper-slide img{width:780px;height:360px;border-radius:20px;border:1px solid #fff}
+			.middle-right-top .mask{height:60px;width:100%;position:absolute;top:300px;overflow:hidden;background:rgba(0,0,0,.7);color:#fff;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+			.mask li{line-height:60px;font-size:24px}
+			.mask li:nth-of-type(1){float:left;width:90%;overflow:hidden;white-space:nowrap;word-break:break-all;text-overflow:ellipsis;margin-left:10px}
+			.mask li:nth-of-type(2){float:right;margin-right:10px}
+			.middle-bottom{margin-top:20px;height:320px}
+			.middle-bottom>div{float:left}
+			.middle-bottom .title{font-size:36px;font-weight:700;text-align:center;margin-top:0;margin-bottom:20px}
+			.middle-bottom-left{width:540px;height:300px;border-right:1px solid #fff}
+			.middle-right-bottom{width:780px;height:570px;background:rgba(0,0,0,0.4);border-radius:20px;overflow: auto;}
+			.middle-right-bottom td{color: #FFFFFF;}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="middle-left fl">
+				<div class="category">
+					<ul>
+						<li class="sch"><div class="sel">学校通知</div></li>
+						<li class="tea"><div>教师异常通知</div></li>
+						<li class="sta"><div>学生异常通知</div></li>
+					</ul>
+				</div>
+				<div style="clear: both;"></div>
+				<div id="SchoolWan" style="display: block;">
+					<ul></ul>
+				</div>
+				<div id="container_tea">
+					<ul></ul>
+				</div>
+				<div id="container_stu">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="middle-right fl">
+				<div class="middle-right-top">
+					<div class="news-container">
+						<div class="swiper-wrapper">
+						</div>
+					</div>
+				</div>
+				<div class="middle-right-bottom">
+					<div class="div-newslist scrollbar">
+						<ul></ul>
+					</div>
+				</div>
+				<div class="clone">
+					<table class="tab-news" style="display:none;">
+						<tr>
+							<td rowspan="2" class="topnews_img" style="width:210px; height:150px;">
+								<div></div>
+							</td>
+							<td class="news_title"></td>
+						</tr>
+						<tr>
+							<td class="news_content"></td>
+						</tr>
+						
+					</table>
+				</div>
+				<div class="btn-back">返回</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		 <script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var nextfun;
+			var swiper;
+		$(function(){
+			layui.use(['flow', 'layer'], function() {
+				var flow = layui.flow;
+				layer = layui.layer;
+				flow.load({
+					elem: '.div-newslist', //流加载容器
+					end: ' ',
+					scrollElem: '.div-newslist',
+					done: function(page, next) { //执行下一页的回调
+						nextfun = next;
+						GetTopNew(page, next);
+					}
+				});
+			});
+			
+			RedirectTimer(30000);
+			
+			$(".category li").click(function() {
+				if (!$(this).children("div").hasClass("sel")) {
+					$(".category li div").removeClass("sel");
+					$(this).children("div").addClass("sel");
+				}
+				if ($(this).hasClass("sch")) {
+					$("#SchoolWan").show();
+					$("#container_stu").hide();
+					$("#container_tea").hide();
+				}
+				else if ($(this).hasClass("tea")) {
+					$("#container_tea").show();
+					$("#container_stu").hide();
+					$("#SchoolWan").hide();
+				}else{
+					$("#container_stu").show();
+					$("#container_tea").hide();
+					$("#SchoolWan").hide();
+				}
+			})
+		
+			getSchoolWarn();
+			GetSchoolNote();
+			GetLunboNew();
+		})
+			//获取新闻
+		function GetTopNew(page, next) {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=News",
+				data: {
+					"action": "getClassNews",
+					"columnId": columnId,
+					"pageSize": 6,
+					"currentPageIndex": page
+				},
+				success: function(msg) {
+					if(msg.code && msg.data.length > 0) {
+						$(msg.data).each(function() {
+							var content = this.Content.stripHTML();
+							if(content.length > 33) {
+								content = content.substring(0, 33) + "...";
+							}
+		
+							var li = $("<li>").append($(".clone table").clone().show());
+							li.find(" .news_title").html(this.Title);
+							li.find(".news_content").html(content);
+							li.find(".topnews_img div").css("background-image", "url(" + (webUrl + this.ImgUrl) + ")");
+							li.find("table").attr("nid", this.Id);
+							$(".div-newslist ul").append(li);
+						})
+						$(".div-newslist ul").append("<div class='cb'></div>");
+						$(".div-newslist ul li table").click(function() {
+							openWindow(layer, "newDetails.html?id=" + $(this).attr("nid"));
+						})
+		
+						//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+						//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+						next("", page < msg.pageCount);
+						if(page < msg.pageCount) {
+							$(".layui-flow-more a cite").addClass("blg1");
+						}
+					} else {
+						next("", false);
+					}
+				},
+				error: function() {
+					next("", false);
+				}
+			});
+		}
+
+		//获取异常通知
+		function getSchoolWarn() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=Attendance",
+				dataType: 'json',
+				data: {
+					"action": "getWarnInfo",
+					"ColumnId": columnId,
+					"schoolnote":"1"
+				},
+				success: function(msg) {
+					if (msg && msg != null) {
+						//教师
+						if (msg.obj.length > 0) {
+							$("#container_tea ul").append(msg.obj);
+						}
+						else{
+							$("#container_tea").addClass("nowData").html("暂无数据");
+						}
+						//学生
+						if (msg.data.length > 0) {
+							$("#container_stu ul").append(msg.data);
+						}else{
+							$("#container_stu").addClass("nowData").html("暂无数据");
+						}
+					}
+				}
+			});
+		}
+		//获取学校公告
+		function GetSchoolNote() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=Notes",
+				data: {
+					"action": "getSchoolNotes",
+					"columnId": columnId,
+					pageSize: 1,
+					currentPageIndex: 1
+				},
+				dataType: "json",
+				cache: false,
+				success: function(result) {
+					if(result && result.code) {
+						if(result.data.length > 0) {
+							$(result.data).each(function(i) {
+								if(i==0)
+								{
+									$("#SchoolWan ul").append('<li><a href="school-note-show.html?id='+this.ID+'"><div class="title red">'+this.NoteTitle+'</div><div class="NoteContent">'+this.NoteContent.stripHTML()+'</div></a></li>');
+								}else{
+									$("#SchoolWan ul").append('<li><a href="school-note-show.html?id='+this.ID+'"><div class="title">'+this.NoteTitle+'</div><div class="NoteContent">'+this.NoteContent.stripHTML()+'</div></a></li>');
+									}
+								
+							})
+						}else{
+							$("#SchoolWan").addClass("nowData").html("暂无数据");
+						}
+					}
+				}
+			});
+		}
+		//获取新闻
+		function GetLunboNew() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=News",
+				data: {
+					"action": "getClassNews",
+					"columnId": columnId,
+					"showType": "2",
+					"pageSize": 8,
+					"currentPageIndex": 1
+				},
+				success: function(msg) {
+					if (msg.code && msg.data.length > 0) {
+						//获取轮播图片
+						$(".news-container .swiper-wrapper").html("");
+						$(msg.data).each(function(i) {
+							var item = $("<div class='swiper-slide' nid='" + this.Id + "'><img /><ul class='mask bbcr1'><li></li><li>" +
+								(i + 1) + "/" + msg.data.length + "</li></ul></div>");
+							item.find(".mask li").eq(0).html(this.Title);
+							item.find("img").attr("src", webUrl + this.ImgUrl);
+							var Id = this.Id;
+							$(".news-container .swiper-wrapper").append(item);
+						});
+						swiper = new Swiper('.news-container', {
+							spaceBetween: 30,
+							loop: true,
+							autoplay: {
+								delay: 3000,
+								disableOnInteraction: false,
+							},
+						});
+					}
+					$(".news-container .swiper-slide").click(function() {
+						redirect("newDetails.html?id=" + $(this).attr("nid"));
+					})
+				}
+			});
+		}
+		 
+		</script>
+
+	</body>
+
+</html>

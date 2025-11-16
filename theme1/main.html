@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/html2canvas.min.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="js/main.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<link href="css/main.css" rel="stylesheet" />
+	</head>
+	<body class="theme1">
+		<iframe id="main" allowfullscreen frameborder="0" width="1920" height="1080" border="0"
+			src="index.html"></iframe>
+		<div class="noNet"
+			style="position: absolute;z-index: 999;left: 0;top: 0;padding: 6px 30px;background-color: rgba(0,0,0,.3);font-size: 30px;display: none;">
+			脱机运行中
+		</div>
+		<script>
+			var curWidth = window.screen.width;
+			var targetWidth = 1920;
+			var scale = curWidth / targetWidth;
+			var meta = document.createElement("meta");
+			meta.name = "viewport";
+			meta.content = 'initial-scale=' + scale + ',minimum-scale=' + scale + ',maximum-scale=' + scale +
+				',user-scalable=0';
+			console.log("curWidth" + curWidth + "curHeight" + window.screen.height + "Scale" + scale);
+			document.head.appendChild(meta);
+			onlineTimeNum = localStorage.getItem("onlineTimeNum") != null ? localStorage.getItem("onlineTimeNum") : 0;
+			if (localStorage.getItem("classId") == "00000000-0000-0000-0000-000000000000" || !localStorage.getItem(
+					"classId")) {
+				localStorage.setItem("classTypeCode", "4");
+			} else {
+				localStorage.setItem("classTypeCode", "1");
+			}
+			InitPage();
+
+			function InitPage() {
+				//获取配置信息
+				if (!url) {
+					location.href = "../theme3/ecb-auth.html";
+				} else {
+					//班牌类型
+					// SelBrandType();
+					ChangeTheme();
+				}
+				setupBackgroundCleaning();
+				setTimeout(GetReBootTime,10000);
+				WebSorkct();
+				GetWebSorkct();
+				//获取设备信息
+				GetEcbInfo();
+				//获取考勤模式信息
+				GetEcbConfig();
+				//考勤学生列表
+				GetStudentList();
+				//开关机判断
+
+				CheckNet();
+			}
+		</script>
+	</body>
+</html>

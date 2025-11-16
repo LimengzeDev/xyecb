@@ -1,0 +1,213 @@
+.layui-layer-page .layui-layer-content {
+	border-radius: 10px;
+}
+
+.middle-right-title {
+	line-height: 90px;
+	background-color: rgba(255, 255, 255, 0.1);
+	font-size: 36px;
+	font-weight: bold;
+}
+
+.repair-content {
+	width: 100%;
+	height: 700px;
+	padding: 0px 60px;
+	display: inline-block;
+	text-align: left;
+}
+
+
+/*物品报修 begin*/
+
+.repair {
+	height: 963px;
+	border-radius: 5px;
+}
+
+.repair p {
+	font-size: 36px;
+	padding: 30px 0px 30px 40px;
+}
+
+
+/*报修记录*/
+.repair-bottom {
+	margin-top: 1.4%;
+}
+.repair-bottom .repair-record-list {
+	height: 400px;
+	overflow-y: auto;
+	margin-top: 40px;
+	overflow-x: hidden;
+}
+
+.repair-bottom .repair-record-list::-webkit-scrollbar {
+	display: none;
+}
+
+.repair-bottom table {
+	margin: 10px;
+	margin-top: 0;
+	border-collapse: collapse;
+	border: none;
+	width: 100%;
+}
+
+.repair-bottom table th {
+	border-collapse: collapse;
+	border: none;
+	text-align: left;
+	border-bottom: none;
+	padding: 10px;
+	padding-top: 0;
+}
+
+.repair-bottom table tr {
+	cursor: pointer;
+}
+
+.repair-bottom table td {
+	border-collapse: collapse;
+	border: none;
+	border-bottom: none;
+	padding: 10px;
+	text-align: left;
+}
+
+
+
+/*报修物品*/
+.repair-top {
+	height: 200px;
+}
+
+.repair-top .repair-goods-list {
+	height: 85%;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+
+/*报修按钮or查找按钮or物品申领按钮or保存打分按钮or周报表or打分详情*/
+
+
+
+/*tabs*/
+
+.repair-top .nav-tabs {
+	border-bottom: 1px solid #138e49;
+	height: 55px;
+}
+
+.repair-top .nav-tabs>li {
+	float: left;
+	margin-bottom: -1px;
+}
+
+.repair-top .nav-tabs>li>a {
+	position: relative;
+	display: block;
+	padding: 0 25px;
+	height: 55px;
+	line-height: 55px;
+	color: #138e49;
+}
+
+.repair-top .nav-tabs>li.active>a,
+.repair-top .nav-tabs>li.active>a:hover {
+	cursor: default;
+	background-color: #138e49;
+	border-bottom-color: transparent;
+	color: #fff;
+	;
+}
+
+.type_content {
+	height: 130px;
+	overflow: hidden;
+	overflow-y: auto;
+}
+
+.repair-valueList {
+	overflow: hidden;
+	padding-top: 10px;
+}
+
+.repair-valueList li {
+	float: left;
+	_display: inline;
+	width: 130px;
+	height: 50px;
+	line-height: 50px;
+	padding: 0;
+	border: 1px solid #aaaaaa;
+	margin: 10px 20px 0 0px;
+	text-align: center;
+	z-index: 1;
+	cursor: pointer;
+}
+
+.repair-valueList li:hover,
+.repair-valueList li.active {
+	border: 1px solid #138e49;
+}
+
+.repair-valueList li span {
+	display: block;
+	border: 1px solid #FFF;
+	height: 38px;
+	line-height: 38px;
+	width: 118px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	zoom: 1;
+	color: inherit;
+}
+
+.repair-valueList li:hover span,
+.repair-valueList li.current span {
+	border-color: #84D945;
+}
+
+
+/*报修信息详情*/
+
+.repair-info {
+	height: 600px;
+    overflow-y: auto;
+    display: none;
+    background-color: white;
+    padding: 10px 3%;
+    border-radius: 5px;
+    color: #000;
+}
+
+.repair-info p {
+	font-size: 36px;
+	padding: 20px 0px 20px 0px;
+	word-wrap: break-word;
+	color: #000000;
+}
+
+.repair-info table {
+	width: 100%;
+}
+
+.repair-info table td {
+	padding: 10px 10px;
+	line-height: 38px;
+}
+
+.repair-info .summary {
+	width: 900px;
+	height: 150px;
+	margin-left: 10px;
+	margin-top: 10px;
+	background-color: transparent;
+	resize: none;
+}
+
+
+/*物品报修 end*/

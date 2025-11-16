@@ -1,0 +1,33 @@
+html{height: 1080px;}
+body{
+	font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+	font-size: 24px !important;
+	color: #ffffff;
+	margin: 0;
+	width: 1920px;
+	height: 1080px;
+	background-size: 1920px;
+	padding-top: 0px;
+
+}
+
+iframe {
+	border: none;
+	background: none;
+	/* display: none!important; */
+}
+
+* {
+	overflow: hidden;
+	box-sizing: border-box;
+}
+.theme10{background:#00343F url(../../images/theme/theme0.jpg) no-repeat;}
+.theme11{background:#9091FB url(../../images/theme/theme1.jpg) no-repeat;}
+.theme12{background:#FD7649 url(../../images/theme/theme2.jpg) no-repeat;}
+.theme13{background:#38A3F4 url(../../images/theme/theme3.jpg) no-repeat;}
+.theme14{background:#55BA80 url(../../images/theme/theme4.jpg) no-repeat;}
+.theme15{background-image: linear-gradient(to bottom right, #0194D9, #00C9AF);}
+.theme16{background:#FADA96 url(../../images/theme/theme6.jpg) no-repeat;}
+.theme17{background:#61AEF6 url(../../images/theme/theme7.jpg) no-repeat;}
+.theme18{background:#DC100F url(../../images/theme/theme8.jpg) no-repeat;}
+.theme19{background:#8FC9DD url(../../images/theme/theme9.jpg) no-repeat;}

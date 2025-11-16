@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="js/main.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<link href="css/main.css" rel="stylesheet" />
+	</head>
+	<body>
+		<div class="head">
+			<div class="head-class fl"></div>
+			<div class="head-left-message fl" style="display:block;">
+				<img class="img-sound" src="images/index/pic_sound.png" />
+				<div class="note-scroll">
+					<!--<ul class="infoList">
+							<li></li> 
+						</ul>-->
+					<div class="notecontent-scroll"><span></span><span></span></div>
+				</div>
+			</div>
+			<div class="head-middle-weather fr">
+				<ul class="fl">
+					<li class="weather-situation"></li>
+					<li class="weather-temperature tr"></li>
+				</ul>
+				<img class="img-weather fl" src="" />
+			</div>
+			<div class="head-right fr">
+				<span></span>
+				<ul class="calendar">
+					<li class="calendar-date fl"></li>
+					<li class="calendar-week fr"></li>
+				</ul>
+			</div>
+		</div>
+		<iframe id="main" allowfullscreen frameborder="0" width="1920" height="1080" border="0" src="index.html"
+			onload="changeImgEnd()"></iframe>
+		<div class="foot main-foot">
+			<table class="tab-navbar">
+				<tr>
+					<td>
+						<a url="index.html" class="sel">
+							首页
+						</a>
+					</td>
+					<td>
+						<a url="class.html">
+							班级
+						</a>
+					</td>
+					<td>
+						<a url="classtable.html">
+							课程
+						</a>
+					</td>
+					<td>
+						<a url="honer.html">
+							荣誉墙
+						</a>
+					</td>
+					<td>
+						<a url="classactivity.html">
+							风采
+						</a>
+					</td>
+					<td>
+						<a url="school.html">
+							校园
+						</a>
+					</td>
+					<td>
+						<a url="personal.html">
+							我的
+						</a>
+					</td>
+					<td>
+						<a url="system.html">
+							更多
+						</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="heiban"></div>
+		<div class="selBrandType">
+			<div>
+				<div class="title">请选择设备类型</div>
+				<ul>
+					<li><span btype="1">班牌</span></li>
+					<li><span btype="2">功能室</span></li>
+					<li><span btype="3">楼牌</span></li>
+					<li><span btype="4">管理看板</span></li>
+					<li><span btype="5">门卫牌</span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="msg" id="msg" style="display: none;">
+			<div class="student_list ">
+				<ul class="student-ul">
+				</ul>
+			</div>
+			<div class="title">
+				<ul>
+					<li style="color:green"><span style="font-size: 30px;">■ </span>正常<span style="margin-left: 10px;"
+							class="normal"></span></li>
+					<li style="color:#bbbbbb"><span style="font-size: 30px;">■ </span>缺卡<span style="margin-left: 10px;"
+							class="lack"></span></li>
+					<li style="color:#ffae00"><span style="font-size: 30px;">■ </span>迟到<span style="margin-left: 10px;"
+							class="late"></span></li>
+					<li style="color:#00baff"><span style="font-size: 30px;">■ </span>请假<span style="margin-left: 10px;"
+							class="leave"></span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="noNet"
+			style="position: absolute;z-index: 999;left: 0;top: 0;padding: 6px 30px;background-color: rgba(0,0,0,.3);font-size: 30px;display: none;">
+			脱机运行中
+		</div>
+		<script>
+			var curWidth = window.screen.width;
+			var targetWidth = 1920;
+			var scale = curWidth / targetWidth;
+			var meta = document.createElement("meta");
+			meta.name = "viewport";
+			meta.content = 'initial-scale=' + scale + ',minimum-scale=' + scale + ',maximum-scale=' + scale +
+				',user-scalable=0';
+			console.log("curWidth" + curWidth + "curHeight" + window.screen.height + "Scale" + scale);
+			document.head.appendChild(meta);
+			onlineTimeNum = localStorage.getItem("onlineTimeNum") != null ? localStorage.getItem("onlineTimeNum") : 0;
+			if (localStorage.getItem("classId") == "00000000-0000-0000-0000-000000000000" || !localStorage.getItem(
+					"classId")) {
+				localStorage.setItem("classTypeCode", "4");
+			} else {
+				localStorage.setItem("classTypeCode", "1");
+			}
+			InitPage();
+
+			function InitPage() {
+				setupBackgroundCleaning();
+				//先进行页面调整
+				var url_redirect = $.getUrlParam('url');
+				if (url_redirect && url_redirect.length > 0) {
+					redirect(url_redirect);
+				} else {
+					redirect('index.html');
+				}
+				ChangeTheme();
+				//开关机判断
+				setTimeout(GetReBootTime, 10000);
+				WebSorkct();
+				GetWebSorkct();
+				//获取设备信息
+				GetEcbInfo();
+				//获取考勤模式信息
+				GetEcbConfig();
+				//考勤学生列表
+				GetStudentList();
+				$(".main-foot").on("click", "a[url]", function(e) {
+					$(this).addClass('sel').parent().siblings().find('a').removeClass('sel');
+					redirect($(this).attr('url'));
+					e.preventDefault();
+					return;
+				})
+				//时间
+				time();
+				//天气
+				GetWeather();
+				//通知公告
+				GetNote();
+				CheckNet();
+			}
+		</script>
+	</body>
+</html>

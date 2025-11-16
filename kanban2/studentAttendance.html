@@ -1,0 +1,232 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>学生考勤</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			@media (max-width:768px){.head{padding-top:13%}.head-bottom{margin-top:7%;padding-bottom:1%}}
+			.middle{width:1793px;
+			height:858px;
+			border-radius:10px;}
+			.highcharts-title{text-align:center;height: 35px;line-height: 35px;}
+			.highcharts-title span{padding:0;margin:0}
+			/*内容头部*/
+			.middle-grade{height: 50px;margin: 20px;box-shadow: none;}
+			.middle-grade ul{background-color: #d9e6fd;line-height: 56px;border-radius: 28px;}
+			.middle-grade ul li{display: inline-block;}
+			.middle-grade ul li:last-child{ border-radius: 0px 28px 28px 0px;}
+			.middle-grade ul li:first-child{ border-radius: 28px 0px 0px 28px;}
+			.middle-grade span{padding:  0px 20px;font-size: 30px;height: 56px;display: block;}
+			.middle-grade span.sel{ border-radius:2px; background: #fff;border: 1px solid #3D82F6;;border-radius: 28px;}
+			 #ddlGrade{width:200px;background-color: #fff;border-radius: 28px;border: 1px solid #3D82F6;color:#2393E3 ;height: 56px;line-height: 56px;background-position-x: 149px;
+    background-position-y: 20px;
+padding-left: 60px;}
+			 option{background:#fff;}
+			.noDate{display: block;width: 100%; height: 580px; text-align: center; line-height: 580px;color: #2393E3;}
+			.loading{    position: absolute; left: 50%;top: 50%;}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="title ">学生考勤<div class="middle-grade fr">
+						<div class="fl">
+							<select id="ddlGrade"></select>
+						</div>
+						<div class="fl" style="margin-left: 15px;">
+							<ul class="grade">
+								<li><span value='0' class="timeType sel">日</span></li>
+								<li><span value='1' class="timeType">周</span></li>
+								<li class="cb"><span value='2' class="timeType">月</span></li>
+							</ul>
+						</div>
+
+					</div>
+				</div>
+				<div class="cb"></div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+				<div id="studentAttendance" style="height:750px;width: 90%; margin-left: 5%;"></div>
+			</div>
+			<div class="btn-back">返回</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		 <script src="../js/layui/layui.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+			$(function(){
+				RedirectTimer(30000);
+				BindGrade();
+				highcharts();
+				//日周月
+				$('.grade span.timeType').click(function() {
+					if (!$(this).hasClass("sel")) {
+						$('.grade span.timeType').removeClass("sel");
+						$(this).addClass("sel");
+						highcharts();
+					}
+				});
+				//年级
+				$('#ddlGrade').change(function() {
+					highcharts();
+				});
+			})
+			//绑定年级
+			function BindGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					async: false,
+					data: {
+						"action": "GetGradeInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(msg.data).each(function(n, m) {
+								if (n == 0) {
+									$('.middle-title').html(this.GradeName + " 学生考勤");
+								}
+								$("#ddlGrade").append("<option value='" + this.ID + "'>" + this.GradeName + "</option>");
+							});
+						}
+					}
+				});
+			}
+			//统计图
+			function highcharts() {
+				$(".loading").show();
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getStudentAttendanceHighcharts",
+						"timeType": $('.grade span.timeType.sel').attr("value"),
+						"gradeId": $("#ddlGrade").val()
+					},
+					success: function(msg) {
+						if (msg.xdata.length > 0 && msg.ydata.length > 0) {
+							Highcharts.chart('studentAttendance', {
+								chart: {
+									type: 'column',
+									backgroundColor: 'transparent'
+								},
+								colors: ['#EFC648' ,'#FF8B93', '#cccccc','#53B8FF'],
+								title: {
+									text: null
+								},
+
+								credits: {
+									enabled: false
+								}, //右下角版权信息
+								exporting: {
+									enabled: false
+								}, //右上角打印及导出功能
+								legend: {
+									itemStyle: {
+										color: '#222',
+										fontWeight: 'bold'
+									}
+								},
+								xAxis: {
+									categories: msg.xdata,
+									labels: {
+										style: {
+											color: '#222', //颜色
+										},
+										tickWidth: 1,
+										lineColor: '#222', //设置坐标颜色  
+										lineWidth: 1, //设置坐标宽度  
+									}
+								},
+								yAxis: {
+									allowDecimals: false,
+									gridLineWidth: 0,
+									min: 0,
+									title: {
+										text: null
+									},
+									labels: {
+										style: {
+											color: '#222', //颜色
+											fontSize: '12px' //字体
+										}
+									},
+									gridLineWidth: 0,
+									lineWidth: 1,
+									tickWidth: 1,
+								},
+								tooltip: {
+									formatter: function() {
+										return '<b>' + this.x + '</b><br/>' +
+											this.series.name + ': ' + this.y + '<br/>' +
+											'总人数: ' + this.point.all + '';
+									}
+								},
+								plotOptions: {
+									column: {
+										maxPointWidth: 50,
+										stacking: 'normal',
+										borderColor: "rgba(21, 47, 60, 0)",
+										dataLabels: {
+											enabled: true,
+											color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || '#222',
+											style: {
+												// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+												textOutline: 'none'
+											}
+										}
+									}
+								},
+								series: msg.ydata
+							});
+
+						} else {
+							$('#studentAttendance').addClass("noDate").html("暂无数据");
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+			 
+		</script>
+	</body>
+
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+
+		<title>首页</title>
+		<style>
+			.sweet-alert h2 {
+				line-height: 1.5;
+			}
+
+			.sweet-alert {
+				margin-left: -170px;
+			}
+
+			.middle {
+				height: 830px;
+				display: flex;
+				justify-content: space-between;
+			}
+
+			.middle>div>div {
+				border-radius: 16px;
+				position: relative;
+			}
+
+			.left-area {
+				margin-right: 25px;
+				flex: auto;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				flex-direction: column;
+				display: flex;
+			}
+
+			.nums {
+				height: 208px;
+				background: #ffffff;
+				flex: none;
+				margin-bottom: 25px;
+				font-size: 24px;
+				color: #222222;
+				letter-spacing: 1.2px;
+
+			}
+
+			.nums ul {
+				display: flex;
+				justify-content: space-between;
+				text-align: center;
+			}
+
+			.nums ul li {
+				flex: auto;
+				padding: 64px 0px;
+			}
+
+			.nums .num {
+				text-align: center;
+				font-weight: 700;
+				font-size: 44px;
+				margin-bottom: 20px;
+			}
+
+			.record {
+				height: 592px;
+				background: #ffffff url(images/left.png) right bottom no-repeat;
+				flex: auto;
+			}
+
+			.record_list {
+				display: flex;
+				flex-flow: row wrap;
+				padding: 25px 8px 5px 30px;
+				height: 535px;
+				overflow-y: auto;
+
+			}
+
+
+			.record_list .item {
+				width: 180px;
+				height: 226px;
+				border: 1px solid #3eb2f7;
+				border-radius: 10px;
+				background-color: #fff;
+				padding: 10px;
+				text-align: center;
+				margin-right: 17px;
+				margin-bottom: 20px;
+			}
+
+			.record_list .item .photo {
+				border-radius: 50%;
+				height: 100px;
+				margin: auto;
+				width: 100px;
+				overflow: hidden;
+				background-position: center center;
+				background-size: cover;
+				background-repeat: no-repeat;
+
+			}
+
+			.record_list .item .name {
+				font-size: 24px;
+				margin: 15px 0 20px;
+				color: #3d3d3d;
+			}
+
+			.record_list .item .status {
+				width: 140px;
+				height: 36px;
+				background: #3eb2f7;
+				border-radius: 18px;
+				line-height: 36px;
+				margin: auto;
+			}
+
+			.record_list .item .status.late {
+				background: #FF9C00;
+			}
+
+			.right-area {
+				display: flex;
+				flex-wrap: wrap;
+				flex-direction: column;
+				justify-content: space-between;
+			}
+
+			.area {
+				width: 670px;
+				flex: auto;
+				margin-bottom: 25px;
+				background: #ffffff;
+			}
+
+
+			.area:last-child {
+				margin-bottom: 0px;
+			}
+
+			.title {
+				display: flex;
+				justify-content: center;
+			}
+
+			.title>* {
+				height: 60px;
+				background-color: #3EB2F7;
+				color: #fff;
+				display: inline-block;
+				font-size: 28px;
+				border-bottom-right-radius: 16px;
+				border-bottom-left-radius: 16px;
+				padding: 0 85px;
+				line-height: 60px;
+			}
+
+			.area .list {
+				display: flex;
+				flex-flow: row wrap;
+				padding: 15px 11px 0px 25px;
+				overflow-y: auto;
+				height: 340px;
+				align-content: flex-start;
+			}
+
+			.area .list>* {
+				width: 140px;
+				height: 50px;
+				line-height: 50px;
+				white-space: nowrap;
+				border: 1px solid #ff4f4f;
+				color: #ff4f4f;
+				background-color: #fff;
+				border-radius: 26px;
+				text-align: center;
+				margin: 15px 15px 15px 0px;
+			}
+
+			.late_list {
+				background: #ffffff url(images/right.png) left bottom no-repeat;
+			}
+
+			.list.late_list>* {
+				border: 1px solid #FF9C00;
+				color: #FF9C00;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="head bc">
+			<div class="head-class fl"></div>
+			<div class="head-right fr">
+				<span class=""></span>
+				<ul class="calendar ">
+					<li class="calendar-date fl"></li>
+					<li class="calendar-week fl"></li>
+				</ul>
+			</div>
+			<div class="head-middle-weather fr">
+				<img class="img-weather fl" src="images/weather/101.png" />
+				<ul class="fl">
+					<li class="weather-situation">多云转晴</li>
+					<li class="weather-temperature tr">19-25</li>
+				</ul>
+			</div>
+			<div class="head-left-message fl" style="display:block;">
+				<img class="img-sound" src="images/pic_sound.png" />
+				<div class="note-scroll">
+					<div class="notecontent-scroll"><span></span><span></span></div>
+				</div>
+			</div>
+		</div>
+		<div class="middle">
+			<div class="left-area">
+				<div class="nums">
+					<ul>
+						<li>
+							<div class="num " v-text="count.Total==null?0:count.Total"></div>
+							<div class="desc">总人数</div>
+						</li>
+						<li>
+							<div class="num" style="color: #4f91ff;" v-text="count.Actual==null?0:count.Actual"></div>
+							<div class="desc">实到</div>
+						</li>
+						<li>
+							<div class="num" style="color: #FF4F4F;" v-text="count.Lack==null?0:count.Lack"></div>
+							<div class="desc warning">缺卡</div>
+						</li>
+						<li>
+							<div class="num" style="color: #FF9C00;" v-text="count.Late==null?0:count.Late"></div>
+							<div class="desc warning">迟到</div>
+						</li>
+					</ul>
+				</div>
+				<div class="record">
+					<div class="title" @click="redirect('record.html?kqtype='+KQType)">
+						<div>人员进出记录</div>
+					</div>
+					<div class="record_list">
+						<div class="item" v-for="(item,index) in record_list">
+							<div class="photo"
+								:style="{ 'background-image':'url('+(item.url.length>0?webUrl+'/'+item.url:'images/student_photo.png')+')'}">
+							</div>
+							<div class="name" v-text="item.name"></div>
+							<div :class="['status',{late:(item.status==2)}] " v-text="item.desc"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="right-area">
+				<div class=" area">
+					<div class="title" @click="redirect('record.html?status=3&kqtype='+KQType)">
+						<div v-text="KQType==1?'未出寝名单':'未归寝名单'"></div>
+					</div>
+					<div class="lack_list list">
+						<div v-for="(item,index) in lack_list" v-text="item"></div>
+					</div>
+				</div>
+				<div class=" area">
+					<div class="title" @click="redirect('record.html?status=2&kqtype='+KQType)">
+						<div v-text="KQType==1?'晚出寝名单':'晚归寝名单'"></div>
+					</div>
+					<div class="late_list list">
+						<div v-for="(item,index) in late_list" v-text="item"></div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence" @click="Attendance()"></div>
+		</div>
+	</body>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="../js/xueyunApi.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+	<script src="../js/faceHelper.js"></script>
+	<script src="../js/layer/layer.js"></script>
+	<script src="../js/mui.min.js"></script>
+	<script src="../js/vue.min.js"></script>
+	<script src="../js/Update.js"></script>
+	<script>
+		var form = new Vue({
+			el: ".middle",
+			data: {
+				webUrl: webUrl,
+				KQType: 1,
+				count: {
+					Total: 0,
+					Actual: 0,
+					Lack: 0,
+					Late: 0
+				},
+				record_list: [],
+				late_list: [],
+				lack_list: []
+			},
+			mounted: function() {
+				this.getAttendance();
+
+				setInterval(() => {
+					this.getAttendance()
+				}, 60000);
+			},
+			methods: {
+				getAttendance() {
+					$.getJSON(url + "/api/ecb/api.ashx?type=Attendance", {
+						action: "getShAttendanceInfo",
+						columnId: columnId,
+						placeId: placeId
+					}, result => {
+						if (result.code) {
+							this.KQType = result.obj[0].KQType;
+							this.count = result.obj[0];
+							this.late_list = result.obj2.map(item => {
+								return item.CName
+							})
+							this.lack_list = result.obj3.map(item => {
+								return item.CName
+							})
+							this.record_list = result.data.map(item => {
+								var desc = "";
+								if (item.SignTime) {
+									desc = new Date(item.SignTime).Format("HH:mm");
+								}
+								if (item.Status == 2) {
+									if (this.KQType == 2) {
+										desc = "晚归 " + desc;
+									} else {
+										desc = "晚出 " + desc;
+									}
+								} else if (item.Status == 1) {
+									desc = "正常 " + desc;
+								}
+								return {
+									url: item.Photo,
+									name: item.CName,
+									status: item.Status,
+									desc: desc
+								}
+							})
+						}
+					})
+				},
+				Attendance() {
+					var obj = this;
+					var AttendanceMode = localStorage.getItem("AttendanceMode");
+					if (AttendanceMode != "4") {
+						var attence_url = "attence.html";
+						layer.open({
+							type: 2,
+							title: false,
+							shadeClose: true,
+							move: false,
+							shift: 2,
+							area: ['1650px', '900px'],
+							content: attence_url,
+							end: function() {
+								obj.getAttendance();
+							}
+						});
+					} else {
+						plus.faceHelper.FaceRecognition(url, placeId, 5, "", function() {
+							obj.getAttendance();
+						}, function() {});
+
+					}
+				}
+			},
+		})
+		var timeout;
+		$(function() {
+			mui.init({
+				gestureConfig: {
+					longtap: true,
+					hold: true,
+					release: true,
+					drag: true,
+				}
+			});
+			document.querySelector('body').addEventListener('hold', function(event) {
+				if (event.target == this) {
+					clearTimeout(timeout);
+					timeout = setTimeout(function() {
+						redirect("system.html");
+					}, 5000);
+				}
+			}, false);
+			document.querySelector('body').addEventListener('release', function(event) {
+				if (timeout) {
+					clearTimeout(timeout);
+				}
+			}, false);
+			document.querySelector('body').addEventListener('drag', function(event) {
+				if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}
+			}, false);
+		})
+	</script>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html style="height: 100%;">
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+
+		<style>
+			.btn-back {
+				background: url('images/btn-back.png') no-repeat;
+				position: absolute;
+				right: 30px;
+				bottom: 97px;
+				width: 106px;
+				height: 113px;
+				z-index: 999;
+			}
+
+			.iframe {
+				position: absolute;
+				height: 100%;
+				z-index: 1;
+				width: 100%;
+				text-align: center;
+				background-color: #f6f6f6;
+			}
+
+			.iframe1 {
+				margin: auto;
+			}
+
+			#main {
+				pointer-events: visible;
+			}
+		</style>
+	</head>
+	<body style="height: 100%;margin: 0;position: relative;">
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script>
+			var w;
+			var first = null;
+			var timer;
+			var timer_time = 5; //mins
+			var home_url;
+			var canRetrun;
+			if (window.plus) {
+				InitPage();
+			} else {
+				document.addEventListener('plusready', InitPage, false);
+			}
+
+			function clickButton1() {
+				console.log("点击关闭");
+				//首次
+				if (!first) {
+					first = new Date().getTime(); //获取第一次点击的时间戳
+					plus.nativeUI.toast("再按一次退出模式", {
+						duration: 'short'
+					});
+					setTimeout(function() {
+						first = null;
+					}, 1000);
+				} else {
+					console.log("关闭网页" + url);
+					//相差1秒以内关闭webview
+					if (new Date().getTime() - first < 1000) {
+						redirect("index.html");
+					}
+				}
+			}
+
+			function clickButton() {
+				console.log("点击返回");
+				w.canBack(function(e) {
+					if (e.canBack) {
+						w.back();
+					} else if (canRetrun) {
+						// //首次
+						// if (!first) {
+						// 	first = new Date().getTime(); //获取第一次点击的时间戳
+						// 	plus.nativeUI.toast("再按一次退出模式", {
+						// 		duration: 'short'
+						// 	});
+						// 	setTimeout(function() {
+						// 		first = null;
+						// 	}, 1000);
+						// } else {
+						// 	console.log("关闭网页" + url);
+						// 	//相差1秒以内关闭webview
+						// 	if (new Date().getTime() - first < 1000) {
+						// 		redirect("index.html");
+						// 	}
+						// }
+					}
+				})
+			}
+
+			function InitPage() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getWebsite&type=EcbInfo',
+					cache: false,
+					data: {
+						"id": placeId
+					},
+					success: function(msg) {
+						console.log(JSON.stringify(msg));
+						if (msg.data && msg.data.length > 0) {
+							var json_data = JSON.parse(msg.data);
+							if (!msg.obj) {
+								canRetrun = true;
+							} else {
+								canRetrun = false;
+							}
+							var urls = json_data.host.split("|");
+							home_url = urls[0];
+							if (canRetrun) {
+								w = plus.webview.create(home_url, '', {
+									'titleNView': {
+										style: 'transparent',
+										autoBackButton: true,
+										backButton: {
+											title: "后退"
+										}
+									},
+									subNViews: [{
+										id: 'faceAttenView',
+										styles: {
+											left: '86%',
+											bottom: '40px',
+											height: '100px',
+											width: '100px',
+											backgroundColor: 'rgba(255,255,255,0)'
+										},
+										tags: [{
+											tag: 'img',
+											id: 'font',
+											src: '/images/home.png'
+										}]
+									}]
+								});
+							} else {
+								w = plus.webview.create(home_url, '', {
+									'titleNView': {
+										style: 'transparent',
+										autoBackButton: true,
+										backButton: {
+											title: "后退"
+										}
+									}
+								});
+							}
+							w.setJsFile("_www/js/webview.js");
+							w.show(); // 显示窗口
+							
+							//拼接正则匹配字符串
+							var url_rule = ".*(";
+							for (var i = 0; i < urls.length; i++) {
+								var host = getDomainFromUrl(urls[i]);
+								if (host && host.includes(".")) {
+									url_rule += host.replace(/\./g, '\\.') + "|";
+								}
+							}
+							url_rule = url_rule.substring(0, url_rule.length - 1) + ").*";
+							console.log("url_rule:"+url_rule+"|home_url:"+home_url);
+							setTimeout(function() {
+								w.onloaded = () => {
+									console.log('onloaded_url: ' + w.getURL()+" returnHome:"+(w.getURL()!=home_url));
+									// 拦截所有页面跳转，可使用参数拦截weibo.com域名之外的跳转（{mode:'allow',match:'.*weibo\.com/.*'}）
+									w.overrideUrlLoading({
+										mode: 'allow',
+										match: url_rule
+									}, function(e) {
+										console.log('拦截url: ' + e.url);
+									});
+									if (timer) {
+										clearTimeout(timer);
+									}
+									if (timer_time > 0&&w.getURL()!=home_url) {
+										timer = setTimeout(ReturnHome, timer_time * 60000);
+									}
+								};
+								//点击人脸考勤
+								var view = plus.nativeObj.View.getViewById('faceAttenView');
+								if (view) {
+									console.log("找到View");
+									view.addEventListener("click", function() {
+										if (parent.heartCheck) {
+											parent.heartCheck.reset().start();
+										}
+										redirect("index.html");
+									}, false);
+								} else {
+									console.log("找不到View");
+								}
+							}, 1000); //如果是页面初始化调用时，需要延时一下
+							plus.key.addEventListener('backbutton', clickButton);
+							//设置无操作返回时间
+							if (json_data) {
+								timer_time = json_data.timer;
+							}
+							if (timer) {
+								clearTimeout(timer);
+							}
+							console.log("timer_time:" + timer_time);
+							if (timer_time > 0) {
+								timer = setTimeout(ReturnHome, timer_time * 60000);
+							}
+						} else {
+							setTimeout(InitPage, 10000);
+						}
+					},
+					error: function() {
+						setTimeout(InitPage, 10000);
+					}
+				});
+			}
+			//返回首页
+			function ReturnHome() {
+				console.log("返回首页");
+				w.loadURL(home_url);
+			}
+			//获取域名
+			function getDomainFromUrl(strurl) {
+				// 匹配域名的正则表达式，排除了开头的 "www."
+				var domainRegex = /(?:https?:\/\/)?(?:www\.)?([^\/]+)/;
+				// 从 URL 中提取域名
+				var matches = strurl.match(domainRegex);
+				// 返回匹配的域名
+				return matches && matches[1];
+			}
+		</script>
+	</body>
+</html>

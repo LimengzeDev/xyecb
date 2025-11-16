@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="css/default.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<style>
+			body {
+				background-color: #fff;
+			}
+
+			.item {
+				margin: 80px auto;
+			}
+
+			.title {
+				margin-bottom: 50px;
+				text-align: center;
+			}
+
+			.time {
+				margin-right: 30px;
+			}
+
+			.time,
+			.classname {
+				color: #138e49;
+			}
+
+			.attendance {
+				overflow: hidden;
+				display: flex;
+				justify-content: space-evenly;
+				margin: auto;
+				width: 800px;
+			}
+
+			.attendance li {
+				width: 125px;
+				height: 92px;
+				text-align: center;
+				font-size: 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				border-right: 1px solid #ccc;
+			}
+
+			.attendance li:first-child {
+				width: 180px;
+			}
+
+			.attendance li:last-child {
+				border-right: 0
+			}
+
+			.attendance li p {
+				color: #1E1E1E;
+				margin: 0;
+			}
+
+			.attendance li p.num {
+				font-size: 44px;
+				font-weight: 700;
+				margin: 0 0 10px 0;
+			}
+
+			.attendance li p.Leave {
+				color: #ffae01;
+			}
+
+			.attendance li p.Lack {
+				color: #FF4A4A;
+			}
+
+			.attendance li p.Late,
+			.attendance li p.Actual {
+				color: #409EFF;
+			}
+		</style>
+
+		<title></title>
+	</head>
+	<body>
+		<div style="height: 690px;padding: 66px;overflow-y: auto;padding-top: 110px;font-size:26px;color: #000;" class="list">
+			<div style="font-size: 42px;font-weight: 700;text-align: center;color: #138e49;">考勤详情</div>
+		</div>
+		<div class="hidden">
+			<div class="item">
+				<div class="title">
+					上课时间：<span class="time">8:00-10:00</span> 上课班级：<span class="classname">三（1）班</span>
+				</div>
+				<div>
+					<ul class="attendance">
+						<li>
+							<p class="num All">0</p>
+							<p>总人数</p>
+						</li>
+						<li>
+							<p class="num Actual">0</p>
+							<p>实到</p>
+						</li>
+						<li>
+							<p class="num Late">0</p>
+							<p>迟到</p>
+						</li>
+						<li>
+							<p class="num Lack">0</p>
+							<p>缺卡</p>
+						</li>
+						<li>
+							<p class="num Leave">0</p>
+							<p>请假</p>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<script>
+			var week = $.getUrlParam("week");
+			var num = $.getUrlParam("num");
+			var time = $.getUrlParam("time");
+			$(function() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getAttendanceSingle&type=Attendance',
+					data: {
+						"id": placeId,
+						"week":week,
+						"num":num
+					},
+					success: function(msg) {
+						if (msg.code) {
+							for (var i = 0; i < msg.data.length; i++) {
+								var attendce = msg.data[i];
+								var $clone = $('.hidden .item').clone();
+								$clone.find('.ALL').html(attendce.All);
+								$clone.find('.Actual').html(attendce.Actual);
+								$clone.find('.Late').html(attendce.Late);
+								$clone.find('.Lack').html(attendce.Lack);
+								$clone.find('.Leave').html(attendce.Leave);
+								$clone.find('.time').html(time);
+								$clone.find('.classname').html(attendce.ClassName);
+								$('.list').append($clone);
+							}
+							if (msg.data.length > 1) {
+								$('.list')[0].scrollTop = 50;
+							}
+						}
+					}
+				});
+			})
+		</script>
+	</body>
+</html>

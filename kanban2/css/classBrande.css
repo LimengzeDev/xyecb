@@ -1,0 +1,27 @@
+.middle{width:1793px;height:858px;background:#fff;border-radius:10px;}
+.category{margin-bottom: 30px;}
+.category ul{list-style-type:none;margin-top:20px;display: inline-block;margin-left: 40px;background-color: #e9f1fe;border-radius: 28px;}
+.category ul li{display:inline-block;width:256px;font-size:26px;line-height:56px;text-align: left;color: #3D82F6;float: left;text-align:center;}
+.category ul li:last-child{ border-radius: 0px 28px 28px 0px;}
+.category ul li:first-child{ border-radius: 28px 0px 0px 28px;}
+.category ul li.sel{background-color: #fff;border: 1px solid #3D82F6;border-radius: 28px;}
+.statistics{margin:10px 0;text-align:center;font-size:28px;display: inline-block;vertical-align: top;margin-top: 20px;line-height: 58px;margin-left: 80px;}
+#on-line{color: #3D82F6;}
+#off-line{color: #DC5153;}
+.class-content {width: 100%;  height: 100px; padding:0px 20px; overflow-y: hidden;overflow-x: auto;white-space: nowrap;}
+.class-content ul {display: -webkit-box; white-space:nowrap; width:100%; overflow:auto;}
+.class-content li {*float:left; width:256px; margin: 0px 20px; *clear:right;height:56px; line-height: 56px;background-color: #e9f1fe;color: #3D82F6;border-radius:28px; text-align:center; display:inline-block}
+.class-content ul::-webkit-scrollbar {display: none;}
+.class-content li.sel{background-color: #fff;border: 1px solid #3D82F6; }
+.div-classBrandelist{height:650px;border-bottom-left-radius:5px;border-bottom-right-radius:5px;padding:0px 20px;overflow:auto}
+.div-classBrandelist ul{padding:0;margin:0;list-style-type:none}
+.div-classBrandelist ul li{list-style-type:none;float:left;width:210px;margin: 15px 20px;display:inline-block;}
+.div-classBrandelist .divBox{height:185px;width:210px;border-radius:5px;line-height:25px;font-size:22px;float:left;background: #5B96FA;}
+.div-classBrandelist .divTitle{height:30px;width:100%;text-align:center;lline-height: 30px;
+    margin-top: 25px;color:#fff;font-size:30px;}
+.div-classBrandelist .divInfo table{ height: 100px;}
+.div-classBrandelist .divInfo table td{	 width: 200px;text-align: left;
+    padding-left: 34px;}
+
+.noDate{display:block;width: 100%;height: 580px; text-align: center;line-height: 580px; color: #2393E3;}
+.loading{    position: absolute; left: 50%;top: 50%;}

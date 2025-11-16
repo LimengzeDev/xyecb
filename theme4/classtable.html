@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="../js/layui/css/layui.css" rel="stylesheet" />
+	<link href="css/default.css" rel="stylesheet" />
+	<link href="css/classtable.css" rel="stylesheet" />
+	<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+	 
+	<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>
+    <script src="js/classtable.js"></script>-->
+	<style type="text/css">
+		.taps {
+			border-top: 1px solid #7BB29F;
+		}
+		
+		.taps ul {
+			width: 620px;
+			margin: auto;
+			margin-top: 20px;
+			margin-bottom: 38px;
+			overflow: hidden;
+		}
+		
+		.taps li {
+			border: 1px solid #fff;
+			float: left;
+			width: 50%;
+			color: #C3F8E6;
+		}
+		
+		.taps li:first-child {
+			border-radius: 32px 0 0 32px;
+		}
+		
+		.taps li:last-child {
+			border-radius: 0 32px 32px 0;
+		}
+		
+		.taps li.sel {
+			background-color: #C3F8E6;
+			color: #17533F;
+		}
+		
+		.taps li div {
+			text-align: center;
+			font-size: 40px;
+			line-height: 68px;
+		}
+		/*考勤异常名单*/
+		
+		.name-list {
+			font-size: 26px;
+			margin: 25px 0;
+			padding: 0 24px;
+			height: 70px;
+			overflow: hidden;
+			overflow-y: auto;
+			line-height: 135%;
+		}
+		
+		.name-list .item {
+			display: none;
+			margin-right: 20px;
+		}
+		
+		.name-list .label {
+			color: #FDC20C;
+		}
+		/*课程表*/
+		
+		.classtable {
+			height: 1320px;
+			overflow-y: auto;
+			position: relative;
+		}
+		
+		.classtable table {
+			width: 100%;
+			/*border: 1px solid rgba(255, 255, 255, .3);*/
+			font-size: 26px;
+			text-align: center;
+			background-color: rgba(255, 255, 255, .08);
+			vertical-align: middle;
+			border-collapse: collapse;
+			border-top: none;
+		}
+		
+		.datetime {
+			font-size: 24px;
+		}
+		
+		.classtable table tr:first-child {
+			color: rgba(253, 194, 12, 1);
+			border-bottom: 1px solid rgba(255, 255, 255, .3);
+			height: 75px;
+			font-size: 30px;
+		}
+		
+		.classtable table tr:first-child td {
+			width: 12%;
+		}
+		
+		.classtable table tr:first-child td:first-child {
+			width: 16%;
+		}
+		
+		.classtable table tr:not(:first-child) td {
+			border: 1px solid rgba(255, 255, 255, .3);
+			height: 120px;
+		}
+		
+		.classtable table tr:not(:first-child) td:first-child {
+			border-left: 0px solid rgba(255, 255, 255, .3);
+		}
+		
+		.classtable table tr:not(:first-child) td:last-child {
+			border-right: 0px solid rgba(255, 255, 255, .3);
+		}
+	</style>
+</head>
+<html>
+
+<body>
+	<div class="content">
+		<div class="head bc">
+			<div class="head-top">
+				<div class="head-class fl">
+					<span class="fl"></span>
+					<ul class="fl">
+						<li>班级人数</li>
+						<li></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation">&nbsp;</li>
+						<li class="weather-temperature tr">&nbsp;</li>
+					</ul>
+					<img class="img-weather fl" src="images/weather/101.png" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="head-bottom">
+				<div class="head-bottom-bg pa"></div>
+				<div class="head-left-message">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="middle">
+			<div class="taps">
+				<ul>
+					<li class="sel">
+						<div>每日考勤</div>
+					</li>
+					<li>
+						<div>课程表</div>
+					</li>
+				</ul>
+			</div>
+			<div class="main-content">
+				<div class="middle-attence">
+					<div class="middle-attence-title bbcr3">
+						<ul>
+							<li id="back-btn">上周</li>
+							<li week="1" class="date">周一
+								<div>3月12日</div>
+							</li>
+							<li week="2" class="date">周二
+								<div>3月13日</div>
+							</li>
+							<li week="3" class="date">周三
+								<div>3月14日</div>
+							</li>
+							<li week="4" class="date">周四
+								<div>3月15日</div>
+							</li>
+							<li week="5" class="date">周五
+								<div>3月16日</div>
+							</li>
+							<li week="6" class="date">周六
+								<div>3月17日</div>
+							</li>
+							<li week="0" class="date">周日
+								<div>3月18日</div>
+							</li>
+							<li id="next-btn">下周</li>
+						</ul>
+					</div>
+					<div class="middle-right-foot pr">
+						<table class="timetable" cellspacing="0" cellpadding="0"></table>
+					</div>
+					<div class="middle-right">
+						<div class="school-duty ">
+							<div class="title">学生到班考勤</div>
+							<ul>
+								<li>
+									<div class='num all'>0</div>
+									<div class='desc'>应到</div>
+								</li>
+								<li>
+									<div class='num actual'>0</div>
+									<div class='desc'>实到</div>
+								</li>
+								<li>
+									<div class='num late'>0</div>
+									<div class='desc' style="color: red;">迟到</div>
+								</li>
+								<li>
+									<div class='num lack'>0</div>
+									<div class='desc' style="color: red;">未打卡</div>
+								</li>
+								<li>
+									<div class='num leave'>0</div>
+									<div class='desc' style="color: red;">请假</div>
+								</li>
+							</ul>
+							<div class="school name-list">
+								<span class="item leave-list">
+									<span class="label">请假:</span>
+								<span></span>
+								</span>
+								<span class="item late-list">
+									<span class="label">迟到:</span>
+								<span></span>
+								</span>
+								<span class="item lack-list">
+									<span class="label">未打卡:</span>
+								<span></span>
+								</span>
+							</div>
+						</div>
+						<div class="class-duty ">
+							<div class="title">学生课堂考勤</div>
+							<ul>
+								<li>
+									<div class='num all'>0</div>
+									<div class='desc'>应到</div>
+								</li>
+								<li>
+									<div class='num actual'>0</div>
+									<div class='desc'>实到</div>
+								</li>
+								<li>
+									<div class='num late'>0</div>
+									<div class='desc' style="color: red;">迟到</div>
+								</li>
+								<li>
+									<div class='num lack'>0</div>
+									<div class='desc' style="color: red;">未打卡</div>
+								</li>
+								<li>
+									<div class='num leave'>0</div>
+									<div class='desc' style="color: red;">请假</div>
+								</li>
+							</ul>
+							<div class="class name-list">
+								<span class="item leave-list">
+									<span class="label">请假:</span>
+								<span></span>
+								</span>
+								<span class="item late-list">
+									<span class="label">迟到:</span>
+								<span></span>
+								</span>
+								<span class="item lack-list">
+									<span class="label">未打卡:</span>
+								<span></span>
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="classtable" style="display: none;">
+					<table>
+						<tr>
+							<td><span class="dateweek">时间</span></td>
+							<td><span class="dateweek">周一</span></td>
+							<td><span class="dateweek">周二</span></td>
+							<td><span class="dateweek">周三</span></td>
+							<td><span class="dateweek">周四</span></td>
+							<td><span class="dateweek">周五</span></td>
+							<td><span class="dateweek">周六</span></td>
+							<td><span class="dateweek">周日</span></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class="btn-attence"></div>
+		<div class="foot">
+			<table class="tab-navbar">
+				<tr>
+					<td>
+						<a href="classtable.html" class="sel">
+							课程
+						</a>
+					</td>
+					<td>
+						<a href="index.html">
+							首页
+						</a>
+					</td>
+					<td>
+						<a href="class.html">
+							班级
+						</a>
+					</td>
+					<td>
+						<a href="honer.html">
+							荣誉墙
+						</a>
+					</td>
+					<td>
+						<a href="classactivity.html">
+							风采
+						</a>
+					</td>
+					<td>
+						<a href="school.html">
+							校园
+						</a>
+					</td>
+					<td>
+						<a onclick="swiperCard('personal.html')">
+							我的
+						</a>
+					</td>
+					<td>
+						<a href="system.html">
+							设置
+						</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="../js/layer/layer.js"></script>
+	 <script src="../js/sweet-alert/sweet-alert.js"></script>
+	 <script src="js/classtable.js"></script>
+ 
+</body>
+
+</html>

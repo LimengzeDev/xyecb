@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.middle-right-title {
+				line-height: 90px;
+				background-color: rgba(255, 255, 255, 0.1);
+				font-size: 36px;
+				font-weight: bold;
+			}
+			
+			.img {
+				text-align: center;
+			}
+			
+			.img img {
+				max-height: 500px;
+			}
+			
+			.title {
+				text-align: center;
+				margin: 20px;
+				font-size: 28px;
+			}
+			
+			.detail {
+				padding: 20px;
+				margin-top: 20px;
+				position: relative;
+				line-height: 1.5;
+				letter-spacing: 2px;
+				height: 820px;
+				overflow-y: auto;
+				padding-bottom: 0;
+			}
+			
+			.detail * {
+				color: #fff!important;
+				background-color: inherit!important;
+			}
+			
+			.middle-bottom {
+				/*height: 740px;
+				overflow: auto;*/
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/mui.min.js"></script>
+		 <script src="../js/mui.zoom.js"></script>
+		 <script src="../js/mui.previewimage.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+
+			$(function(){
+				RedirectTimer(60000);
+				GetTodayHistory();
+			})
+
+			function GetTodayHistory() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getToDayHistory",
+					},
+					success: function(msg) {
+						if(msg.code) {
+							if(msg.obj.ImgUrl && msg.obj.ImgUrl.length > 0) {
+								var a = $('<a><img class="pic" data-preview-src="" data-preview-group="' + msg.obj.Id + '" src="' + webUrl + msg.obj.ImgUrl + '" ></a>');
+								$(".img").html(a);
+							}
+							$('.title').html(msg.obj.Title);
+							$('.detail').html(msg.obj.Content);
+						}
+						mui.previewImage();
+					}
+				});
+			}
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="stu-leave bbcr1">
+					<div class="middle-right-title tc bbcr3">
+						历史上的今天
+					</div>
+					<div class="middle-bottom">
+						<div class="title"></div>
+						<div class="img"></div>
+						<div class="detail"></div>
+					</div>
+
+				</div>
+			</div>
+			<div class='btn-back'></div>
+
+		</div>
+	</body>
+
+</html>

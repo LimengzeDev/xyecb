@@ -1,0 +1,248 @@
+.middle {
+	background: none;
+	box-shadow: 0px 0px 0px 0px transparent;
+	height: auto;
+	width: 95%;
+	color: #0b2734;
+}
+
+tspan {
+	font-family: "Microsoft YaHei";
+}
+
+.middle-top {
+	width: 100%;
+	height: 444px;
+}
+.middle>div{background-color: #fff;	border-radius: 10px;}
+.middle-bottom {
+	width: 100%;
+	height: 430px;
+	margin-top: 12px;
+}
+
+/* 班级评比 */
+.banjipingbi {
+	width: 720px;
+	height: 437px;
+	margin: 12px 12px 0px 12px;
+}
+
+.title {
+	display: block;
+	padding-left: 10px;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	height: 60px;
+	line-height: 60px;
+	border-left: 10px solid #e9f1ff;
+	background-color: #e9f1ff;
+	color: #0b2734;
+	font-size: 28px;
+}
+
+/* 班级评比 结束 */
+/* 功能室使用率 */
+.functionRoom {
+	height: 437px;
+	width: 700px;
+	border-radius: 10px;
+	margin-top: 12px;
+}
+
+#FunctionRoom {
+	margin-left: 15px;
+	margin-top: 8px;
+	width: 650px;
+	height: 340px;
+}
+
+#leijiCount,
+#leijiSum {
+padding-right: 10px;
+}
+
+
+/* 功能室使用率 结束 */
+.middle-right {
+	margin-left: 30px;
+}
+
+/* 设备监控 */
+.shebeijiankong {
+	width: 500px;
+	height: 437px;
+}
+
+/* 设备监控 结束 */
+
+/* 今日考勤 */
+.jinrikaoqin {
+	width:600px;
+	height: 437px;
+	border-radius: 10px;
+}
+
+#jinrikaoqin {
+	width: 100%;
+	height: 340px;
+}
+
+/* 今日考勤 结束 */
+
+
+/* 教师到课考勤 */
+.jiaoshidaoke {
+	width: 700px;
+	height: 437px;
+	border-radius: 10px;
+	margin: 0px 12px;
+}
+
+.loading {
+	position: relative;
+	top: -50%;
+	left: 50%;
+	display: none;
+}
+
+/* 左边统计图 */
+
+#jsdaoke{
+	height: 250PX;
+	width: 310px;
+}
+/* ---------- */
+
+/* 右边饼图 */
+.teaAttendper,.teaAttend {
+	width: 45%;
+	float: left;
+	margin: 20px 0px 0px 20px;
+}
+
+#jiaoshikaoqin tspan {
+	font-size: 18px;
+}
+/* 饼图标题 */
+#jiaoshikaoqin  .highcharts-title tspan {
+	font-size: 22px;
+}
+
+.inclass {
+	height: 310px;
+	position: relative;
+}
+
+.inclass img {
+	position: absolute;
+	left: 25%;
+	top: 25%;
+}
+
+.inclass span {
+	position: absolute;
+	left: 15%;
+	top: 46%;
+	color: #000000;
+	font-size: 24px;
+}
+
+/* 教师到课考勤  结束 */
+/* 功能室 使用率*/
+.functionshiyonglv{
+	width: 380px;
+	height: 437px;
+	border-radius: 10px;
+	margin-top:12px ;
+	background-repeat: no-repeat;
+	border-right: 1px dashed rgba(225, 225, 225, 0.8);
+}
+.functionshiyonglv .sum {
+	position: relative;
+	display: inline-block;
+	height: 180px;
+	width: 180px;
+	margin: 50px 100px;
+}
+.div_leijiSum {
+	margin-top: 30%;
+	margin-bottom: 10px;
+	font-family: MicrosoftYaHei-Bold;
+	font-size: 22px;
+}
+.leijiSum {
+	font-size: 36px;
+	font-weight: 700;
+}
+.percent-circle {
+	position: absolute;
+	height: 100%;
+	overflow: hidden;
+	background: #3D82F6;
+}
+
+.percent-circle-left {
+	width: 90px;
+	border-radius: 100px 0 0 100px
+}
+
+.percent-circle-left .left-content {
+	position: absolute;
+	content: '';
+	width: 100%;
+	height: 100%;
+	transform-origin: right center;
+	transform: rotate(0);
+	/* border-radius: 100px 0 0 100px; */
+	background: #DCDCDC;
+}
+
+.percent-circle-right {
+	right: 0;
+	width: 90px;
+	border-radius: 0 100px 100px 0
+}
+
+.percent-circle-right .right-content {
+	position: absolute;
+	content: '';
+	width: 100%;
+	height: 100%;
+	transform-origin: left center;
+	transform: rotate(0);
+	/* border-radius: 0 100px 100px 0; */
+	background: #DCDCDC;
+}
+
+.text-circle {
+	position: absolute;
+	display: block;
+	align-items: center;
+	text-align: center;
+	justify-content: center;
+	height: 85%;
+	width: 85%;
+	left: 14px;
+	top: 14px;
+	border-radius: 100%;
+	background: #FFFFFF;
+	color: #000000;
+	font-size: 22px;
+}
+.leijiCount{
+	font-size: 42px;
+	
+}
+
+/* ---------- */
+
+/* -最小宽度- */
+.fl.x,.fl.y,.fl.z{
+	min-width: 1px;
+}
+.zsb .fl.y{
+	border-left:2px solid #FFFFFF ;
+	border-right:3px solid #FFFFFF ;
+}
+/* ---------- */

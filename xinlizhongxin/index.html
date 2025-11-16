@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<!--<link href="../js/layui/css/layui.css" rel="stylesheet" />-->
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<style>
+			.layui-layer-TipsT {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="up">
+					<div class="info">
+						<div class="info-content"></div>
+						<div class="info-title">
+							预约通知
+						</div>
+						<div class="swiper-yuyue">
+							<ul class="swiper-wrapper">
+							</ul>
+						</div>
+					</div>
+					<div class="up_middle">
+						<video id="video" height="430px" poster="images/index/video.jpg"  style="display: none;" autoplay muted></video>
+					</div>
+					<div class="up_right">
+						<div class="news-top">
+							<div class="news-top-title">
+								
+							</div>
+						</div>
+						<ul class="news-list">
+						</ul>
+					</div>
+				</div>
+				<div class="down">
+					<div class="down_left">
+						<div class="yuyue" onclick="swiperCard('professor-list-yuyue.html')">
+							<div>
+								<img src="images/index/yuyue.png" />
+								我要预约
+							</div>
+						</div>
+						<div class="down_left_middle">
+							<div class="search" onclick="swiperCard('yuyue-record.html')"> <img
+									src="images/index/search.png" />预约查询</div>
+							<div class="professor" onclick="redirect('professor-list.html')"> <img
+									src="images/index/professor.png" />专家介绍</div>
+									<div class="repair" onclick="swiperCard('repair.html')"> <img
+											src="images/index/repair.png" />物品报修</div>
+						</div>
+						<div class="down_left_right">
+							<div class="rule" onclick="swiperPage('rule.html','baomizhidu')"> <img
+									src="images/index/rule.png" />保密制度</div>
+							<div class="xuzhi" onclick="swiperPage('rule.html','qiuzhuzhexuzhi')"> <img
+									src="images/index/xuzhi.png" />求助者需知</div>
+							<div class="famous" onclick="redirect('famous-list.html')"> <img
+									src="images/index/famous.png" />名人故事</div>
+						</div>
+					</div>
+					<div class="down_right">
+						<div class="swiper-container">
+							<ul class="swiper-wrapper carousel">
+								<li  class="swiper-slide pr"><a class="pic"><img data-preview-src="" data-preview-group="1" src="images/index/room_img.jpg" /></a></li>
+							</ul>
+							<div class="swiper-pagination"></div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/baguetteBox/baguetteBox.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/CacheFile.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script>
+			var timeout;
+			mui.init({
+				gestureConfig: {
+					longtap: true,
+					hold: true,
+					release: true,
+					drag: true,
+				}
+			});
+			document.querySelector('.content').addEventListener('hold', function(event) {
+				if (event.target == this) {
+					clearTimeout(timeout);
+					timeout = setTimeout(function() {
+						redirect("system.html");
+					}, 8000);
+				}
+			}, false);
+			document.querySelector('.content').addEventListener('release', function(event) {
+				if (timeout) {
+					clearTimeout(timeout);
+				}
+			}, false);
+			document.querySelector('.content').addEventListener('drag', function(event) {
+				if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}
+			}, false);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+     
+    <style>
+        body.plus {
+            background-image: url('../images/offschool.jpg');
+        }
+
+        .middle-top {
+            height: 400px;
+            text-align: center;
+            font-size: 82px;
+            display: table;
+            margin-top: 100px;
+            width: 1300px;
+            margin: auto;
+            margin-top: 150px;
+            font-weight: bold;
+            letter-spacing: 10px;
+        }
+
+        .middle-top span {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .title {
+            width: 220px;
+            height: 100%;
+            padding: 112px 0px;
+        }
+
+        .title span {
+            float: right;
+            font-size: 46px;
+            padding: 40px 20px;
+            border-right: 1px solid #fff;
+        }
+
+        .homework-list {
+            width: 1300px;
+            padding: 30px;
+            overflow: hidden;
+            overflow-y: auto;
+            height: 450px;
+        }
+
+        .homework-list ul {
+            margin-top: 30px;
+            padding-top: 40px;
+        }
+
+        .homework-list ul li {
+            margin: 30px 0;
+        }
+		.btn-index {
+		    text-align: center;
+		    width: 200px;
+		    height: 40px;
+		    line-height: 40px;
+		    color: #fff;
+		    font-size: 24px;
+		    border-radius: 5px;
+		    background-color: rgba(0, 0, 0,0.2);
+		    padding: 0;
+		    text-align: center;
+		    position: fixed;
+		    bottom: 20px;
+		    right: 60px;
+		    text-align: center;
+		    z-index: 998;
+		    background-image: none;
+		}
+    </style>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+					
+					<script src="../js/layer/layer.js"></script>
+					<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+    <script>
+
+
+		$(function(){
+			lazyimg("images/backimg1.png");
+			InitPage();
+			GetEcbConfig();
+		})
+		//获取作业信息
+		function InitPage() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=HomeWorks",
+				data: {
+					"action": "getClassHomeworks",
+					"id": classid
+				},
+				dataType: "json",
+				cache: false,
+				success: function(result) {
+					if(result.data) {
+						$('.homework-list ul').empty();
+						$(result.data).each(function() {
+							var li = $('<li>').html(this.DictText + "：" + this.Contents);
+							$('.homework-list ul').append(li);
+						})
+					}
+				}
+			})
+			setTimeout(InitPage, 300000);
+		}
+		//获取配置信息
+		function GetEcbConfig() {
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=EcbInfo",
+				data: {
+					"action": "GetEcbConfig",
+					"columnid": columnId
+				},
+				success: function(msg) {
+					if(msg.code && msg.data.AfterSchoolBanner) {
+						$('.middle-top span').html(msg.data.AfterSchoolBanner);
+					}
+				}
+			});
+		}
+		 
+    </script>
+</head>
+
+<body class="plus">
+    <div class="content">
+        <div class="head bc">
+
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle">
+            <div class="middle-top">
+                <span>
+                    高高兴兴放学，安安全全回家！
+                </span>
+            </div>
+				<div class="btn-index">
+				        返回上一级
+				        <div class="back-img"></div>
+				    </div>
+        </div>
+    </div>
+</body>
+</html>

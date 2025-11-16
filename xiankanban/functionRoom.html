@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<title>功能室开课统计</title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+	</head>
+	<style>
+		* {
+			-webkit-touch-callout: none;
+			/*系统默认菜单被禁用*/
+			-webkit-user-select: none;
+			/*webkit浏览器*/
+			-khtml-user-select: none;
+			/*早期浏览器*/
+			-moz-user-select: none;
+			/*火狐*/
+			-ms-user-select: none;
+			/*IE10*/
+			user-select: none;
+		}
+		
+		.default {
+			overflow: hidden;
+		}
+		
+		.frame {
+			text-align: center;
+			position: relative;
+		}
+		
+		.title {
+			width: 100%;
+			text-align: center;
+			position: absolute;
+		}
+		
+		.title_bg {
+			height: 74px;
+			font-size: 32px;
+			line-height: 74px;
+			color: #00DEFF;
+			background-image: url('images/title.png');
+			background-repeat: no-repeat;
+			background-size: 100% 100%;
+			padding: 0 100px;
+			display: inline-block;
+		}
+		
+		.highcharts-drillup-button tspan {
+			fill: #8DE0FF;
+			font-size: 24px;
+		}
+		
+		.hint {
+			position: absolute;
+			bottom: 55px;
+			font-size: 20px;
+			color: #2891B8;
+			left: 400px;
+		}
+		
+		.loading {
+			position: fixed;
+			left: 48%;
+			top: 48%;
+		}
+		rect.highcharts-button-box {
+			height: 50px;
+			width: 180px;
+			x: 0;
+			Y: -12;
+			stroke-width: 0.1;
+			transform:skew(-20deg); /*设置倾斜度为-20*/   
+			-webkit-transform: skew(-20deg);   
+			-moz-transform: skew(-20deg);   
+			-o-transform:skew(-20deg);   
+			-ms-transform:skew(-20deg);   
+		}
+		rect.highcharts-point {
+			stroke: transparent;
+		}
+	</style>
+
+	<body class="default">
+		<div class="frame">
+			<div class="title">
+				<div class="title_bg">
+					县区 功能室开课统计
+				</div>
+			</div>
+			<div class="loading"><img src="images/loading.gif" /></div>
+			<div id="container" style="width: 1750px; height: 850px; margin: 0 auto;"></div>
+		</div>
+		<div class="hint">
+			<!--点击.可查看学校详细的功能室开课统计-->
+		</div>
+		<div class="btn-back">返回上一页</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/highstock.js"></script>
+		<script src="js/exporting.js"></script>
+		<script src="../js/drilldown.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var dblclick = true;
+			var result;
+			var drilldowndata;
+
+			$(function(){
+				RedirectTimer(30000);
+
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getSchoolFunctionRoomUsageStatistics",
+						"ColumnId": columnId,
+						"webUrl":webUrl
+					},
+					success: function(msg) {
+						if (msg.code) {
+							drilldowndata = msg.drilldowndata;
+
+							Highcharts.seriesTypes.spline.prototype.drawLegendSymbol = Highcharts.seriesTypes.column.prototype.drawLegendSymbol;
+							var highcharts = Highcharts.chart('container', {
+								lang: {
+									drillUpText: '返回 学校排名'
+								},
+								chart: {
+									type: 'column',
+									backgroundColor: 'transparent',
+									panning: true,
+									pinchType: 'x',
+									resetZoomButton: {
+										position: {
+											y: -1000
+										}
+									},
+									events: {
+										drilldown: function(e) {
+											if (dblclick) {
+												if (!e.seriesOptions) {
+													$('.title_bg').html(e.point.name + ' 功能室开课统计');
+													var chart = this,
+														drilldowns = result,
+														series = drilldowns[e.point.id];
+													setTimeout(function() {
+														for (var i = 0; i < series.length; i++) {
+															chart.addSingleSeriesAsDrilldown(e.point, series[i]);
+														}
+														chart.applyDrilldown();
+														highcharts.yAxis[0].update({
+															max: msg.drilldownmaxshiyongcishu[e.point.id]
+														});
+														highcharts.yAxis[1].update({
+															max: msg.drilldownmaxshiyonglv[e.point.id]
+														});
+														$('.highcharts-yaxis-grid').eq(0).find('.highcharts-grid-line').last().hide();
+														$('.highcharts-legend').find('.highcharts-legend-item rect').attr('x', -15).attr('y', 7);
+													}, 100);
+												}
+											} else {
+												//												dblclick = true;
+												//												setTimeout(function() {
+												//													dblclick = false;
+												//												}, 500);
+											}
+										},
+										drillupall: function() {
+											$('.title_bg').html('县区 功能室开课统计');
+											//											dblclick = false;
+											highcharts.yAxis[0].update({
+												max: msg.seriesmaxshiyongcishu
+											});
+											highcharts.yAxis[1].update({
+												max: msg.seriesmaxshiyonglv
+											});
+											$('.highcharts-yaxis-grid').eq(0).find('.highcharts-grid-line').last().hide();
+											$('.highcharts-legend').find('.highcharts-legend-item rect').attr('x', -15).attr('y', 7);
+										}
+									}
+								},
+								title: {
+									text: '111',
+									margin: 100,
+									style: {
+										color: 'transparent'
+									}
+								},
+								colors: ['#2094EF', '#DA3E63'],
+								credits: {
+									enabled: false
+								}, //右下角版权信息
+								exporting: {
+									enabled: false
+								}, //右上角打印及导出功能
+								xAxis: [{
+									type: 'category',
+									labels: {
+										style: {
+											color: '#8DE0FF', //颜色
+											fontSize: '20px', //字体
+											fontWeight: 400
+										},
+										formatter: function() {
+											var labelVal = this.value;
+											var reallyVal = labelVal;
+											var lvl = labelVal.length;
+											if (lvl > 7 && lvl <= 14) {
+												reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substring(7, lvl);
+											} else if (lvl > 14 && lvl <= 21) {
+												reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substring(
+													14, lvl);
+											} else if (lvl > 21) {
+												reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substr(14,
+													21) + "<br/>" + labelVal.substring(21, lvl);
+											}
+
+											return reallyVal;
+										}
+									},
+									lineColor: 'rgba(0,132,255,0.4)',
+									lineWidth: 1
+								}],
+								yAxis: [{
+									title: {
+										text: '开课次数',
+										align: 'high',
+										offset: 0,
+										rotation: 0,
+										y: -10,
+										style: {
+											color: '#FFF', //颜色
+											fontSize: '20px' //字体
+										}
+									},
+									labels: {
+										style: {
+											color: '#8DE0FF', //颜色
+											fontSize: '20px' //字体
+										}
+									},
+									lineColor: 'rgba(0,132,255,0.4)',
+									lineWidth: 1,
+									allowDecimals: false,
+									gridLineColor: 'rgba(0,132,255,0.4)',
+									showLastLabel: false,
+									maxPadding: 0.2,
+									tickAmount: 8,
+									max: msg.seriesmaxshiyongcishu
+								}, {
+									title: {
+										text: '开课率',
+										align: 'high',
+										offset: 0,
+										rotation: 0,
+										y: -10,
+										style: {
+											color: '#FFF', //颜色
+											fontSize: '20px' //字体
+										}
+									},
+									labels: {
+										format: '{value} %',
+										style: {
+											color: '#8DE0FF', //颜色
+											fontSize: '20px' //字体
+										}
+									},
+									lineColor: 'rgba(0,132,255,0.4)',
+									lineWidth: 1,
+									opposite: true,
+									allowDecimals: false,
+									gridLineWidth: 0,
+									showLastLabel: false,
+									symbolRadius: 0,
+									tickAmount: 8,
+									max: msg.seriesmaxshiyonglv
+								}],
+								tooltip: {
+									followTouchMove: false,
+									shared: true,
+									shadow: false,
+									borderColor: 'transparent',
+									borderRadius: 10,
+									padding: 15,
+									useHTML: true,
+									headerFormat: '<small style="font-size:20px">{point.key}</small><br>',
+									style: {
+										fontSize: '18px'
+									}
+								},
+								legend: {
+									align: 'right',
+									verticalAlign: 'top',
+									x: -80,
+									y: 25,
+									floating: true,
+									symbolRadius: 0,
+									itemDistance: 60,
+									itemStyle: {
+										color: '#ffffff',
+										fontSize: '22px',
+										fontWeight: 'normal'
+									}
+								},
+								plotOptions: {
+									column: {
+										maxPointWidth: 120,
+										dataLabels: {
+											align: 'center',
+											y: 40
+										}
+									},
+									areaspline: {
+										fillColor: {
+											linearGradient: {
+												x1: 0,
+												y1: 0,
+												x2: 0,
+												y2: 1
+											},
+											stops: [
+												[0, Highcharts.Color('#DA3E63').setOpacity(0.75).get('rgba')],
+												[1, Highcharts.Color('#2094EF').setOpacity(0).get('rgba')]
+											]
+										}
+									},
+									spline: {
+										dataLabels: {
+											formatter: function() {
+												var value = this.y == 0 ? '' : this.y;
+												if (value == '') {
+													return value;
+												}
+												return value + '%';
+											}
+										}
+									},
+									series: {
+										borderWidth: 0,
+										events: {
+											click: function(e) {
+												if (!e.point.toDetail) {
+													result = drilldowndata[e.point.id];
+												}
+											}
+										},
+										dataLabels: {
+											enabled: true,
+											fontWeight: 400,
+											color: 'white',
+											style: {
+												fontSize: '22px',
+												// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+												textOutline: 'none'
+											},
+											formatter: function() {
+												return this.y == 0 ? '' : this.y;
+											}
+										}
+									}
+								},
+								series: msg.seriesdata,
+								drilldown: {
+									activeAxisLabelStyle: {
+										textDecoration: 'none',
+										color: '#8DE0FF'
+									},
+									activeDataLabelStyle: {
+										textDecoration: 'none',
+										color: '#ffffff'
+									},
+									drillUpButton: {
+										relativeTo: 'spacingBox',
+										position: {
+											y: 98,
+											x: -1420
+										},
+										theme: {
+											fill: 'RGBA(13,70,119, 0.3)',
+											'stroke-width': 0,
+											stroke: 'silver',
+											r: 0,
+										}
+									}
+								}
+							});
+							if (msg.seriesdata[0].data.length > 10) {
+								highcharts.xAxis[0].setExtremes(0, 9);
+							}
+							//用于删除第一条网格线，防止阻挡住标题
+							$('.highcharts-yaxis-grid').eq(0).find('.highcharts-grid-line').last().hide();
+							//对齐图例
+							$('.highcharts-legend').find('.highcharts-legend-item rect').attr('x', -15).attr('y', 7);
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			})
+			 
+		</script>
+	</body>
+
+</html>

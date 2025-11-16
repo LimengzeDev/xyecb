@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<style>
+			.layui-layer-TipsT {
+				display: none;
+			}
+
+			body {
+				margin: 0;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="default-view">
+				<img id="coverImg" src="images/default.jpg" alt="" srcset="">
+			</div>
+		</div>
+		<script>
+			const imageElement = document.getElementById('coverImg');
+			const screenWidth = window.screen.width;
+
+			if (screenWidth < 1100) {
+				imageElement.src = 'images/default_shu.jpg';
+			}
+		</script>
+	</body>
+
+</html>

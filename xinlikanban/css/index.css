@@ -1,0 +1,341 @@
+.cb {
+	clear: both
+}
+
+/*头部*/
+.head {
+	width: 100%;
+	height: 104px;
+	background-image: url(../images/head.png);
+	background-repeat: no-repeat;
+	box-sizing: border-box
+}
+
+.head-top {
+	overflow: hidden;
+	position: relative
+}
+
+.head-school {
+	font-size: 76px;
+	width: 535px;
+	margin-top: 30px;
+	margin-left: 20px;
+	color: rgba(255, 255, 255, 1);
+	font-weight: 700
+}
+
+.head-bottom {
+	margin-top: 40px;
+	width: 1050px;
+	margin-left: 260px;
+	padding-left: 65px;
+	background-repeat: no-repeat;
+	background-position-x: 15px
+}
+
+.head-bottom.sel {
+	background-image: url(../images/notice.png);
+}
+
+.head-bottom-bg {
+	width: 100%;
+	height: 100%;
+	top: 0;
+	opacity: 0;
+	filter: blur(10px);
+	z-index: -1
+}
+
+.warning {
+	color: #fff100
+}
+
+.head-left-message .note-scroll {
+	width: 430px;
+	display: inline-block;
+	overflow: hidden;
+	position: relative;
+	height: 50px;
+	line-height: 50px;
+	margin-left: 25px;
+	margin-top: 35px;
+}
+
+.head-left-message .note-scroll .notecontent-scroll {
+	display: inline-block;
+	font-size: 46px;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30000px
+}
+
+.head-left-message .note-scroll .notecontent-scroll span {
+	float: left;
+	display: inline-block;
+	min-width: 430px;
+	font-size: 30px;
+}
+
+.note-scroll li {
+	list-style: none;
+}
+
+.calendar {
+	display: block;
+	clear: both;
+}
+
+.calendar li {
+	float: left;
+}
+
+/*头部 END*/
+/*内容左边部分*/
+.content-left {
+	width: 1015px;
+	margin-top: 50px;
+	margin-left: 60px;
+	float: left;
+}
+
+.equipment {
+	height: 126px;
+}
+
+.count {
+	background-image: url(../images/box.png);
+	background-repeat: no-repeat;
+	width: 310px;
+	height: 130px;
+	float: left;
+	margin-right: 25px;
+}
+
+.sum .logo {
+	background-image: url(../images/sum.png);
+	background-repeat: no-repeat;
+	width: 70px;
+	height: 47px;
+	position: relative;
+	left: 47px;
+	top: 38px;
+}
+
+.on .logo {
+	background-image: url(../images/on.png);
+	background-repeat: no-repeat;
+	width: 60px;
+	height: 58px;
+	position: relative;
+	left: 47px;
+	top: 38px;
+}
+
+.off .logo {
+	background-image: url(../images/off.png);
+	background-repeat: no-repeat;
+	width: 62px;
+	height: 60px;
+	position: relative;
+	left: 47px;
+	top: 38px;
+}
+
+.shebei {
+	margin-left: 140px;
+	margin-top: -32px;
+	font-size: 20px;
+}
+
+.sum .shebei {
+	margin-left: 140px;
+	margin-top: -20px;
+}
+
+.BrandeCount {
+	letter-spacing: 0.68px;
+	font-size: 34px;
+}
+
+.text {
+	color: #57c3c6;
+	letter-spacing: 0.44px;
+}
+
+.visitors {
+	margin-top: 50px;
+	padding-left: 30px;
+}
+
+.visitors-top {
+	height: 45px;
+}
+
+.visitors-top div {
+	float: left;
+}
+
+.title {
+	color: #57C3C6;
+	font-size: 28px;
+}
+
+.number {
+	color: #57C3C6;
+	font-size: 18px;
+	margin: 8px 40px;
+}
+
+.number span {
+	color: #ffffff;
+	margin-left: 10px;
+	letter-spacing: 0.68px;
+	font-size: 26px;
+}
+
+#visitors-highcharts,
+#container-highcharts {
+	width: 100%;
+	height: 230px;
+	margin-top: 40px;
+}
+
+.container {
+	padding-top: 50px;
+	padding-left: 30px;
+	background: rgba(17, 47, 44, 0.40);
+}
+
+.container-top {
+	height: 45px;
+}
+
+.container-top div {
+	float: left;
+}
+
+.type {
+	color: #FFFFFF;
+	font-size: 18px;
+	margin: 8px 40px;
+}
+
+.type span {
+	color: #ffffff;
+	margin-right: 10px;
+	letter-spacing: 0.68px;
+	font-size: 26px;
+}
+
+/*内容左边部分 END*/
+/*内容右边部分*/
+.content-right {
+	width: 708px;
+	float: right;
+	margin-top: 50px;
+	margin-right: 90px;
+}
+
+.reservation {
+	width: 708px;
+	height: 396px;
+	background: rgba(17, 47, 44, 0.40);
+	border: 1px solid #0c5254;
+}
+
+.reservation .title {
+	margin: 32px;
+}
+
+#reservation-highcharts {
+	width: 96%;
+	margin: 0px auto;
+	height: 290px;
+}
+
+.timeTable {
+	width: 708px;
+	height: 446px;
+	margin-top: 20px;
+	background: rgba(17, 47, 44, 0.40);
+	border: 1px solid #0c5254;
+}
+
+.timeTable-top {
+	height: 165px;
+}
+
+.timeTable .title {
+	margin: 28px;
+}
+
+#timeTable-highcharts {
+	width: 96%;
+	margin: 0px auto;
+	height: 220px;
+	margin-top: 20px;
+}
+
+.paikecount {
+	width: 269px;
+	height: 95px;
+	border: 1px solid #0c5254;
+	border-radius: 10px;
+	float: left;
+	margin-left: 59px;
+}
+
+.term .logo {
+	background: url(../images/termCount.png) #13312e;
+	border-radius: 50%;
+	background-repeat: no-repeat;
+	width: 66px;
+	height: 66px;
+	position: relative;
+	left: 31px;
+	top: 13px;
+	background-position: center;
+}
+
+.today .logo {
+	background: url(../images/todayCount.png) #13312e;
+	border-radius: 50%;
+	;
+	background-repeat: no-repeat;
+	width: 66px;
+	height: 66px;
+	position: relative;
+	left: 31px;
+	top: 13px;
+	background-position: center;
+}
+
+.paike {
+	margin-left: 120px;
+	margin-top: -47px;
+	text-align: center;
+	font-size: 20px;
+}
+
+.term .paike {
+	margin-left: 120px;
+}
+
+.termCount {
+	letter-spacing: 0.68px;
+	font-size: 34px;
+}
+
+.todayCount {
+	letter-spacing: 0.68px;
+	font-size: 34px;
+}
+
+.text {
+	color: #57c3c6;
+	letter-spacing: 0.44px;
+}
+
+/*内容右边部分 END*/

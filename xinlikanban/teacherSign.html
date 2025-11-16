@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<title>教师签到来访</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+	</head>
+	<style>
+		.loading {
+			position: fixed;
+			left: 48%;
+			top: 48%;
+		}
+
+		.content-c {
+			margin: 57px auto;
+			width: 1740px;
+			height: 860px;
+			background: rgba(17, 47, 44, 0.40);
+			border: 1px solid #0c5254;
+		}
+
+		.content-c .title {
+			height: 120px;
+			text-align: center;
+			line-height: 120px;
+		}
+
+		.content-c .type {
+			float: left;
+		}
+
+		.legend {
+			position: absolute;
+			right: 250px;
+			top: 200px;
+		}
+
+		#container {
+			width: 98%;
+			height: 700px;
+			margin: 0px auto;
+			text-align: center;
+			line-height: 700px;
+		}
+
+		.select {
+			display: inline-block;
+			width: 166px;
+			position: relative;
+			vertical-align: middle;
+			padding: 0;
+			overflow: hidden;
+			background-color: rgba(17, 47, 44, 0.70);
+			color: #0C5254;
+			border: 1px solid #0c5254;
+			text-shadow: none;
+			border-radius: 4px;
+			transition: box-shadow 0.25s ease;
+			z-index: 2;
+		}
+
+		.select:hover {
+			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+		}
+
+		.select:before {
+			content: "";
+			position: absolute;
+			width: 0;
+			height: 0;
+			border: 10px solid transparent;
+			border-top-color: #57C3C6;
+			top: 14px;
+			right: 10px;
+			cursor: pointer;
+			z-index: -2;
+		}
+
+		.select select {
+			cursor: pointer;
+			padding: 10px;
+			width: 100%;
+			border: none;
+			background: transparent;
+			background-image: none;
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			line-height: 30px;
+			text-align: center;
+			color: #57C3C6;
+		}
+
+		.select select:focus {
+			outline: none;
+		}
+
+		.select option {
+			background-color: rgba(17, 47, 44, 0.70);
+		}
+	</style>
+
+	<body class="default">
+		<div class="loading"><img src="images/loading.gif" /></div>
+		<div class="content" style="min-height: 1080px;">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/tongzhi.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="fl hera-title">
+					<span></span>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="content-c">
+				<div class="title">教师签到情况</div>
+				<div class="legend">
+					<div class="select">
+						<select id="ddlType" name="ddlType">
+							<option value="1">学期</option>
+							<option value="2">本月</option>
+							<option value="3">今日</option>
+						</select>
+					</div>
+				</div>
+				<div id="container">
+
+				</div>
+			</div>
+			<div class="cb"></div>
+		</div>
+		</div>
+		<div class="btn-back">返回</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				$("#ddlType").change(function() {
+					ecbBind();
+				})
+				ecbBind();
+				RedirectTimer(30000);
+			})
+
+			function ecbBind() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					dataType: 'json',
+					data: {
+						"action": "getComeVisit",
+						"columnId": columnId,
+						"userType": 1,
+						"ddlType": $("#ddlType").val()
+					},
+					success: function(msg) {
+						if (msg.code) {
+							var chart = Highcharts.chart('container', {
+								chart: {
+									type: 'areaspline',
+									backgroundColor: 'rgba(0,0,0,0)'
+								},
+								colors: ['#28AF35'],
+								credits: {
+									enabled: false
+								},
+								legend: {
+									enabled: false
+								},
+								title: {
+									text: null
+								},
+								xAxis: {
+									categories: msg.obj,
+									labels: {
+										style: {
+											color: '#829795', //颜色
+											fontSize: '16px' //字体
+										},
+										y: 40
+									},
+									lineWidth: 0,
+									gridLineColor: 'rgba(0,0,0,0)',
+								},
+								yAxis: {
+									title: {
+										text: null
+									},
+									min: 0,
+									gridLineColor: '#112F2C',
+									labels: {
+										style: {
+											color: '#829795', //颜色
+											fontSize: '16px' //字体
+										}
+									},
+									allowDecimals: false
+								},
+								tooltip: {
+									// head + 每个 point + footer 拼接成完整的 table
+									headerFormat: '<span style="font-size:18px">{point.key}</span><table>',
+									pointFormat: '<tr><td style="color:#000;padding:0;font-size:16px">{series.name}: </td>' +
+										'<td style="padding:0;font-size:16px"><b>{point.y:.0f} 人次</b></td></tr>',
+									footerFormat: '</table>',
+									shared: true,
+									useHTML: true
+								},
+								plotOptions: {
+									areaspline: {
+										fillOpacity: 0.3
+									}
+								},
+								series: [{
+									name: '教师签到',
+									data: msg.obj1
+								}]
+							});
+						} else {
+							$("#container").html("无数据");
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

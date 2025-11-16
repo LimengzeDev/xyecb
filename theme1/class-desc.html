@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/config.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/Common.js" type="text/javascript" charset="utf-8"></script>
+		<style>
+			body {
+				background-color: #fff;
+				color: #444444;
+				padding: 10px;
+				;
+			}
+			
+			.subject {
+				text-align: center;
+				font-size: 50px;
+				color: rgba(23, 83, 63, 1);
+				line-height: 60px;
+			}
+			
+			.time {
+				text-align: center;
+				font-size: 24px;
+			}
+			
+			.content {
+				width: 740px;
+				margin-top: 65px;
+				font-size: 26px;
+				height: 400px;
+				overflow: auto;
+				line-height: 45px;
+				display: inline-block;
+			}
+			
+			.title {
+				width: 260px;
+				display: inline-block;
+				background: url(images/classdesc.png) no-repeat center;
+				height: 550px;
+				vertical-align: top;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="subject"></div>
+		<div class="time"></div>
+		<div class="title ">
+		</div>
+		<div class="content "></div>
+		<script>
+			RedirectTimer(30000);
+			var id = $.getUrlParam("id");
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=ClassInfo",
+				data: {
+					"action": "getClassInfo",
+					"id": classid
+				},
+				success: function(msg) {
+					if(msg.data) {
+						// 班级名称
+						$('.subject').html(msg.data.className);
+						// 班级别名
+						$('.time').html(msg.data.aliasName);
+						// 班级简介				
+						$('.content').html(msg.data.classDescription);
+					}
+				}
+			});
+		</script>
+	</body>
+
+</html>

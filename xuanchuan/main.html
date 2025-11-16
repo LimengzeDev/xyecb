@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title></title>
+		<link href="css/main.css" rel="stylesheet" />
+		<script src="../js/lazyload.js"></script>
+		<script>
+			var socket;
+			var isreboot = false;
+			var lockReconnect = false;
+			var onlineTime;
+			var onlineTimeNum;
+			var msgtimer;
+			var endNumTime;
+
+			function loadscript() {
+				// var curWidth = window.screen.width;
+				// var targetWidth = 1920;
+				// var scale = curWidth / targetWidth;
+				// var meta = document.createElement("meta");
+				// meta.name = "viewport";
+				// meta.content = 'initial-scale=' + scale + ',minimum-scale=' + scale + ',maximum-scale=' + scale + '';
+				// document.head.appendChild(meta);
+				// var iframeObj = document.getElementById("main");
+				// iframeObj.height = iframeObj.height - (window.screen.height - window.outerHeight) * scale;
+				LazyLoad.js([
+					"../js/jquery-1.11.3.min.js",
+					"../js/mui.min.js",
+					"../js/layer/layer.js",
+					"../js/config.js",
+					"../js/xueyunApi.js",
+					"../js/fileSource.js",
+					"js/Common.js",
+					"js/main.js",
+					"../js/db.helper.js",
+					"js/index.js",
+				], loadComplete);
+			}
+
+			function loadComplete() {
+				if (!url || !webUrl || !columnId) {
+					location.href = "../theme3/ecb-auth.html";
+				}
+				var first = null;
+				mui.init({
+					beforeback: function() {
+						if (!first) {
+							first = new Date().getTime();
+							plus.nativeUI.toast("再按一次退出应用");
+							setTimeout(function() {
+								first = null;
+							}, 2000);
+							return false;
+						} else {
+							if (new Date().getTime() - first < 2000) {
+								plus.runtime.quit();
+							}
+						}
+					}
+				});
+				//获取验证
+				CheckAuth();
+				//班牌设备总时长
+				onlineTime = localStorage.getItem("onlineTime");
+				onlineTimeNum = localStorage.getItem("onlineTimeNum") != null ? localStorage.getItem("onlineTimeNum") : 0;
+				if (onlineTime == null) {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=EcbInfo",
+						cache: false,
+						data: {
+							"action": "GetEcbInfoBySeriaNo",
+							"seriaNo": getUUID()
+						},
+						
+						success: function(msg) {
+							if (msg.code) {
+								onlineTime = msg.data.OnlineTime != null ? msg.data.OnlineTime : 0;
+								localStorage.setItem("onlineTime", onlineTime);
+								localStorage.setItem('placeId', msg.data.PlaceId);
+								if (msg.data.IsTest) {
+									localStorage.setItem("isLog", "true");
+									isLog = true
+								} else {
+									localStorage.setItem("isLog", "false");
+									isLog = false
+								}
+							} else {
+								// alert(msg.msg);
+							}
+						}
+					});
+				}
+
+				WebSorkct();
+				GetWebSorkct();
+				GetReBootTime();
+				CheckNet();
+				var index = layer.load(0, {
+					shade: 0.3
+				});
+				setTimeout(function() {
+					layer.close(index)
+				}, 5000);
+				const screenWidth = window.screen.width;
+				if (plus) {
+					if (screenWidth < 1200) {
+						plus.screen.lockOrientation("landscape-primary")
+					}
+					setTimeout(async function() {
+						var ret = await dbHelper.init();
+						//dbHelper.deleteByCondition('ecb_program')
+						programControl.play();
+					}, 5000);
+				} else {					
+					document.addEventListener("plusready", async function() {
+						if (screenWidth < 1200) {
+							plus.screen.lockOrientation("landscape-primary")
+						}
+						var ret = await dbHelper.init();
+						//dbHelper.deleteByCondition('ecb_program')
+						programControl.play();
+					})
+				}
+			}
+			setTimeout(loadscript, 10);
+		</script>
+		<style>
+			.bg {
+				background: url('images/default_shu.jpg') center center no-repeat;
+				background-size: cover;
+			}
+
+			@media (min-width: 1200px) {
+				.bg {
+					background: url('images/default.jpg') center center no-repeat;
+					background-size: cover;
+				}
+			}
+
+			body .layui-layer-loading .layui-layer-content {
+				width: 100%;
+				background-position: center center;
+			}
+		</style>
+	</head>
+
+	<body>
+		<!-- <iframe id="main" src="index.html" allowfullscreen frameborder="0" width="1920"
+    height="1080" border="0"></iframe> -->
+		<div class="bg" style="width: 100%;height: 100%; ">
+		</div>
+		<div class="noNet"
+			style="position: absolute;z-index: 999;left: 0;top: 0;padding: 6px 30px;background-color: rgba(0,0,0,.3);font-size: 30px;display: none;color: #fff">
+			脱机运行中
+		</div>
+	</body>
+
+</html>

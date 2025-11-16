@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>通知公告</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/iconfont.css" rel="stylesheet" />
+		 
+		<style>
+			/*通知公告 begin*/
+			
+			.note-title {
+				text-align: center;
+				font-size: 30px;
+				margin-top: 40px;
+				font-weight: bold;
+				color: #222222;
+			}
+			
+			.scrollbar {
+				color: #222222;
+				overflow-y: auto;
+				height: 760px;
+			}
+			
+			.sub-title {
+				text-align: center;
+				margin-top: 23px;
+				font-size: 22px;
+			}
+			
+			.time-content {
+				margin-left: 45px;
+			}
+			
+			.note-content {
+				width: 95%;
+				text-indent: 2em;
+				position: relative;
+				line-height: 170%;
+				margin: auto;
+				margin-top: 1.5%;
+			}
+			
+			.iconfont {
+				position: absolute;
+				right: 45px;
+				font-size: 40px;
+				color: #222;
+			}
+			
+			@media (min-width: 1200px) {
+				.note-title {
+					font-size: 1.875vw;
+					margin-top: 2.315vh;
+				}
+				.sub-title {
+					font-size: 1.25vw;
+					margin: 1.85vh auto;
+				}
+				.scrollbar {
+					height: 43.72vh;
+				}
+				.note-content {
+					font-size: 1.5625vw;
+				}
+				.iconfont {
+					font-size: 2.34375vw;
+					right: 2.34375vw;
+				}
+			}
+		</style>
+
+	</head>
+
+	<body class="default">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>通知公告</span>
+					<i class="iconfont icon-banjixinx"></i>
+				</div>
+				<div class="note-title">　</div>
+				<div class="scrollbar">
+					<div class="sub-title">
+						<span>发布人：</span>
+						<span class="author"></span>
+						<span class="time-content">
+							<span>发布时间：</span>
+						<span class="time"></span>
+						</span>
+					</div>
+					<div class="note-content"></div>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+
+			$(function(){
+				RedirectTimer(30000);
+				var id = $.getUrlParam("id");
+				if(id) {
+					getNoteDetail(id);
+				}
+				$('.iconfont').click(function() {
+					location.href = 'school-note-list.html';
+				})
+			})
+
+			/*获取通知公告*/
+			function getNoteDetail(id) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?action=getSchoolNotesInfo&type=Notes",
+					data: {
+						"id": id
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result.code) {
+							// 作者
+							$('.author').html(result.data.Creator);
+							// 时间
+							$('.time').html(result.data.NoteDate);
+							// 标题
+							$('.note-title').html(result.data.NoteTitle);
+							// 内容
+							$('.note-content').html(result.data.NoteContent);
+						}
+					},
+					error: function() {}
+				});
+			}
+			 
+		</script>
+	</body>
+
+</html>

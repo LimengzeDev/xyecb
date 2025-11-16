@@ -1,0 +1,161 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班级评比-详细</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			@media (max-width:768px){.head{padding-top:13%}
+			.head-bottom{margin-top:7%;padding-bottom:1%}
+			}
+			.middle{width:1793px;height:858px;border-radius:10px}
+			.middle-grade{height: 50px;margin: 20px;box-shadow: none;}
+			.middle-grade ul{background-color: #e9f1fe;line-height: 56px;border-radius: 28px;}
+			.middle-grade ul li{display: inline-block;}
+			.middle-grade ul li:last-child{ border-radius: 0px 28px 28px 0px;}
+			.middle-grade ul li:first-child{ border-radius: 28px 0px 0px 28px;}
+			.middle-grade span{padding:0px 20px;font-size: 30px;}
+			.middle-grade span.sel{  border-radius:2px; background: #fff;border: 1px solid #3D82F6;;border-radius: 28px;}
+			.statistics{text-align:center;font-size:14px;height:50px;line-height:40px}
+			#ddlGrade{width:200px;background-color: #fff;border-radius: 28px;border: 1px solid #3D82F6;color:#2393E3 ;height: 56px;line-height: 56px;background-position-x: 149px;
+    background-position-y: 20px;
+padding-left: 60px;}
+			option{background:#fff}
+			.middle-table{ height: 745px;width: 1790px; display: -webkit-box;overflow-x: scroll;-webkit-overflow-scrolling: touch;/* overflow: scroll; */}
+			.middle-table table{min-width: 1790px;;padding:0 1px}
+			.middle-table table tr{height:60px}
+			.middle-table table td{text-align:center; min-width: 100px;}
+			.even{background:#fff}
+			.no1{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;background-image:url(images/no1.png)}
+			.no2{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;background-image:url(images/no2.png)}
+			.no3{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;background-image:url(images/no3.png)}
+			.no{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;background:#fff;border-radius:50%}
+			.noDate{display:block;width: 100%;height: 680px; text-align: center;line-height: 680px; color: #2393E3;}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="title">
+					班级评比详情
+					<div class="middle-grade fr">
+						<div class="fl">
+							<select id="ddlGrade"></select>
+						</div>
+						<div class="fl" style="margin-left: 15px;">
+							<ul class="grade">
+								<li><span value='0' class="timeType sel">日</span></li>
+								<li><span value='1' class="timeType">周</span></li>
+								<li><span value='2' class="timeType">月</span></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="cb"></div>
+				<div class="middle-table">
+				</div>
+			</div>
+			<div class="btn-back">返回</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							 <script src="../js/layui/layui.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+			$(function(){
+				RedirectTimer(30000);
+				BindGrade();
+				bindData();
+				//日周月
+				$('.grade span.timeType').click(function() {
+					if (!$(this).hasClass("sel")) {
+						$('.grade span.timeType').removeClass("sel");
+						$(this).addClass("sel");
+						bindData();
+					}
+				});
+				//年级
+				$('#ddlGrade').change(function() {
+					bindData();
+				});
+			})
+			//绑定年级
+			function BindGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					async: false,
+					data: {
+						"action": "GetGradeInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(msg.data).each(function() {
+								$("#ddlGrade").append("<option value='" + this.ID + "'>" + this.GradeName + "</option>");
+							});
+						}
+					}
+				});
+			}
+			//绑定数据
+			function bindData() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					dataType: 'html',
+					data: {
+						"action": 'GetClassScords',
+						"timeType": $(".grade span.timeType.sel").attr("value"),
+						"gradeId": $("#ddlGrade").val()
+					},
+					success: function(msg) {
+						if (msg.length > 0) {
+							$('.middle-table').removeClass("noDate").html(msg);
+						} else {
+							$('.middle-table').addClass("noDate").html("暂无数据");
+						}
+					}
+				});
+
+			}
+			 
+		</script>
+
+	</body>
+
+</html>

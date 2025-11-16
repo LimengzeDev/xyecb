@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+
+		<title></title>
+		<style>
+			.content {
+				height: 800px;
+				background: none;
+			}
+
+			body {
+				background: #fff;
+				color: #17533F;
+				font-size: 26px;
+				width: 100%;
+				height: 100%;
+				min-height: 100%;
+			}
+
+			.line {
+				position: absolute;
+				z-index: 2;
+				left: 300px;
+				width: 450px;
+				top: 160px;
+				background: url(images/facescan.png) no-repeat left;
+				background-size: 100% 100%;
+				/*上下扫的线*/
+				-webkit-animation-timing-function: linear;
+				height: 610px;
+				/*动画效果*/
+				-webkit-animation: myScan 1.5s infinite;
+			}
+
+			@-webkit-keyframes myScan {
+				0% {
+					background-position-y: -470px;
+				}
+
+				/* 50%{opacity: 1;} */
+				100% {
+					background-position-y: 70px;
+					opacity: .4;
+				}
+			}
+
+			.tab {
+				position: absolute;
+				bottom:50px;
+				width: 100%;
+				display: flex;
+				justify-content: center;
+			}
+
+			.tab ul {
+				text-align: center;
+				font-size: 0;
+				display: flex;
+				justify-content: center;
+				width: 100%;
+			}
+
+			.tab ul li {
+				font-size: 26px;
+				float: left;
+				border-bottom: 1px solid rgba(23, 83, 63, 1);
+				border-top: 1px solid rgba(23, 83, 63, 1);
+				text-align: center;
+				width: 198px;
+				height: 56px;
+				line-height: 56px;
+				display: none;
+			}
+
+			.tab ul li:first-child {
+				border-left: 1px solid rgba(23, 83, 63, 1);
+				border-bottom-left-radius: 28px;
+				border-top-left-radius: 28px;
+			}
+
+			.tab ul li:last-child {
+				border-right: 1px solid rgba(23, 83, 63, 1);
+				border-bottom-right-radius: 28px;
+				border-top-right-radius: 28px
+			}
+
+			.tab ul li.sel {
+				color: #fff;
+				background: #17533F;
+			}
+
+			/*打卡+拍照*/
+
+			.card_photo,
+			.face {
+				padding-top: 60px;
+				/*padding-top: 40px;*/
+			}
+
+			.photo_area {
+				/*width: 600px;
+				height: 600px;
+border: 1px solid;
+				position: relative;
+				margin: auto;*/
+			}
+
+			#video,
+			#facevideo,
+			#canvas {
+				margin: 0px auto;
+				display: block;
+				margin-bottom: 20px;
+				width: 450px;
+				display: block;
+				border: none;
+				height: 610px;
+				/*top: 0;left: 0;
+								position: absolute;*/
+			}
+
+			#video,
+			#facevideo {
+				-webkit-transform: scaleX(-1);
+				transform: scaleX(-1);
+			}
+
+			.card_tips,
+			.scan_tips {
+				font-size: 34px;
+				text-align: center;
+				color: rgba(34, 34, 34, 1);
+			}
+
+			.card {
+				height: 100%;
+				background: url('images/card.png') no-repeat;
+				background-position: 300px 60px;
+			}
+
+			.card .card_tips {
+				padding-top: 400px;
+			}
+
+			/*扫码*/
+			.scan_area {
+				padding-top: 60px;
+			}
+
+			.scan_area ul {
+				margin-bottom: 5px;
+				padding-left: 40px;
+				*padding-left: 0;
+				width: 440px;
+			}
+
+			.scan_area ul li {
+				list-style: none;
+				padding: 6px 0;
+			}
+
+			#qrcode {
+				text-align: center;
+				margin-bottom: 50px;
+			}
+
+			#qrcode img {
+				display: block;
+				padding: 10px;
+				background-color: #fff;
+				border: none;
+				margin: auto;
+			}
+
+			.tips {
+				padding-top: 20px;
+				text-align: center;
+			}
+
+			/*.qrcode-success { display: none; }*/
+
+			.scan-success {
+				display: none;
+				text-align: center;
+				width: 440px;
+				margin: 0 auto;
+			}
+
+			.appLogin-scanSuc {
+				margin: 0 auto;
+				width: 230px;
+				height: 155px;
+				background: url("../images/applogin_scansuc.png") no-repeat;
+			}
+
+			.success {
+				color: #6ff737;
+				font-weight: bold;
+				padding: 20px 0 15px 0;
+			}
+
+			.return {
+				color: #17533f;
+				padding: 2px 0 10px 0;
+			}
+
+			.return span {
+				cursor: pointer;
+			}
+
+			/* 提示信息 */
+
+			.facemsg {
+				text-align: center;
+				margin-top: 20px;
+				color: #DC4E41;
+				position: absolute;
+				bottom: 150px;
+				width: 100%;
+				font-size: 26px;
+			}
+
+			.facemsg.success {
+				color: #17533F;
+			}
+
+			/* 考勤列表 */
+
+			.attence_list {
+				position: absolute;
+				width: 100%;
+				height: 320px;
+				color: #000000;
+				bottom: 0;
+			}
+
+			.attence_list .late {
+				color: #FDC20C;
+			}
+
+			.attence_list .normal {
+				color: green;
+			}
+
+			.attence_list .leave {
+				color: green;
+			}
+
+			.attence_list ul {
+				height: 250px;
+				font-size: 28px;
+				overflow: auto;
+			}
+
+			.attence_list li {
+				/*padding: 10px 0px;*/
+				padding-top: 17px;
+				float: left;
+				width: 50%;
+			}
+
+			.attence_list .name {
+				width: 170px;
+				text-align: left;
+				display: inline-block;
+				margin-left: 75px;
+			}
+
+			.attence_list .time {
+				width: 150px;
+				text-align: center;
+			}
+
+			.attence_list .status {
+				margin-left: 50px;
+			}
+
+			#input {
+				position: absolute;
+				top: -9999px;
+				pointer-events: none;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/qrcode.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script>
+			var aVideo; //摄像头对象
+			var aCanvas; //画布对象
+			var ctx; //画布context
+			var qrcode; //二维码对象
+			var sid; //二维码唯一标识
+			var expires; //二维码有幸有效时间(时间戳)
+			var seconds = 60000; //过期时间秒
+			var isExpire = true; //是否过期
+			var scanTimeout;
+			var scanInterval;
+			var isFacing = false;
+			var faceInterval;
+			var lastFaceId;
+			var SwipeTimeOut;
+			var AttendanceMode; //默认考勤方式
+			var EnableAttedanceMode; //启用考勤模式
+			var focusInterval;
+			var usbCardNo = "";
+			var attenType;
+			var _currentPage;
+			$(function() {
+				InitPage();
+				//模式选择
+				$('.tab li').click(function() {
+					if (!$(this).hasClass('sel')) {
+						$(this).siblings().removeClass('sel');
+						$(this).addClass('sel');
+					}
+					//切换
+					tapChange();
+				})
+				//返回重新扫码
+				$(".return span").click(function() {
+					ResetQRcode();
+				})
+				SwipeTimeOut = setTimeout(close, 90000);
+			})
+
+			function InitPage() {
+				_currentPage = parent.pageName();
+				//默认考勤模式
+				AttendanceMode = localStorage.getItem("AttendanceMode");
+				//启用的考勤模式
+				EnableAttedanceMode = localStorage.getItem("EnableAttedanceMode");
+				if (AttendanceMode && EnableAttedanceMode) {
+					var lstEnableAttedanceMode = EnableAttedanceMode.split('|');
+					$('.tab').find("li[type]").each(function() {
+						if ($.inArray($(this).attr("type"), lstEnableAttedanceMode) != -1) {
+							$(this).show();
+						} else {
+							$(this).remove();
+						}
+					})
+					var li = $('.tab').find("li[type='" + AttendanceMode + "']");
+					if (li.length > 0) {
+						li.addClass("sel").siblings().removeClass("sel");
+						tapChange();
+					}
+				}
+				//判断考勤功能类型
+				switch (_currentPage) {
+					case "exam.html":
+						attenType = 2;
+						break;
+					case "temp_kq.html":
+						attenType = 4;
+						break;
+					default:
+						attenType = 1;
+						$('.daike').show(); //显示代课
+						break
+				}
+			}
+
+			function ResetPage() {
+				CloseCamara();
+				$('.facemsg').removeClass('success').html('');
+				if (focusInterval) {
+					clearInterval(focusInterval);
+					focusInterval = null;
+				}
+			}
+
+			function ResetQRcode() {
+				clearInterval(scanInterval);
+				clearTimeout(scanTimeout);
+				$(".scan-success").hide();
+				$(".qrcode-success").show();
+				//清除垃圾数据
+				ClearScan();
+				//生成二维码
+				CreateQRcode();
+			}
+
+			function tapChange() {
+				ResetPage();
+				var type = $('.tab li.sel').attr("type");
+				//人脸
+				if (type == "4") {
+					plus.faceHelper.FaceRecognitionExtend(url, placeId, attenType, "", getUUID(), function() {
+						close();
+					}, function() {});
+					return;
+				}
+				//人脸刷卡||刷卡
+				else if (type == "1" || type == "3") {
+					if (plus) {
+						//刷卡事件
+						plus.serialport.ReadCardNo(function(result) {
+							SwipeCard(result);
+						}, function(result) {
+							$('.facemsg').removeClass('success').html('刷卡出现未知错误');
+						});
+					}
+				}
+				//扫码
+				else if (type == "2") {
+					CreateQRcode();
+				}
+				//USB刷卡
+				else if (type == "5") {
+					//展示方式和刷卡一只
+					type = "3";
+					$("#input").off("keydown").keydown(function(event) {
+						let keyCode = event.keyCode || event.which;
+						if (keyCode === 13) {
+							SwipeCard(usbCardNo);
+							usbCardNo = "";
+						} else if (event.key.length == 1) {
+							usbCardNo += event.key;
+						}
+					})
+					if (!focusInterval) {
+						//每50ms自动对焦
+						focusInterval = setInterval(() => {
+							$("#input").focus();
+						}, 50);
+					}
+					if (plus) {
+						//刷卡事件
+						plus.serialport.ReadCardNo(function(result) {
+							SwipeCard(result);
+						}, function(result) {
+							$('.facemsg').removeClass('success').html('刷卡出现未知错误');
+						});
+					}
+				}
+				$('.content>div').hide();
+				//人脸刷卡
+				if (type == "1") {
+					getCamara();
+					$(".card_photo .card_tips").hide(); //刷卡提示
+					$(".line").hide(); //扫码特效
+					$("div[type='4']").show(); //摄像头区域
+					$(".card_photo .card_tips").show();
+				} else {
+					$("div[type='" + type + "']").show();
+				}
+			}
+
+
+			//刷卡
+			function SwipeCard(no) {
+				$('.facemsg').removeClass('success').html('');
+				// 重置计时器
+				clearTimeout(SwipeTimeOut);
+				SwipeTimeOut = setTimeout(close, 90000);
+				//打卡模式
+				var type = $('.tab li.sel').attr("type");
+				var img;
+				//拍照
+				if (type == "1") {
+					TakePic();
+					img = aCanvas.toDataURL('image/jpeg', 0.5);
+				}
+				let url_ext=url + "/api/ecb/api.ashx?type=Attendance&action=submitKQ&attenType=" + attenType + "&no=" + no +
+						"&placeId=" + placeId + "&classId="+$.getUrlParam("classid")+"&isSubstitute=" + ($('.daike').hasClass('sel') ? "1" : "0");
+				$.ajax({
+					type: "post",
+					url: url_ext,
+					data: {
+						"img": img
+					},
+					success: function(msg) {
+						if (msg.msg) {
+							if (msg.code) {
+								swal({
+									title: "考勤成功！",
+									text: "",
+									type: "success",
+									timer: 1000
+								});
+								if ($('.facemsg').html() != msg.msg) {
+									$('.facemsg').addClass('success').html(msg.msg);
+								}
+								play('images/1.mp3');
+							} else {
+								if ($('.facemsg').html() != msg.msg) {
+									$('.facemsg').removeClass('success').html(msg.msg);
+								}
+							}
+						}
+					}
+				});
+				if (plus) {
+					plus.serialport.openZJ(no, placeId, getUUID(), "1,2,3,4", 5);
+				}
+			}
+
+			function getCamara() {
+				aVideo = document.getElementById('video');
+				aCanvas = document.getElementById('canvas');
+
+				ctx = aCanvas.getContext('2d');
+
+				navigator.getUserMedia = navigator.getUserMedia ||
+					navigator.webkitGetUserMedia ||
+					navigator.mozGetUserMedia ||
+					navigator.msGetUserMedia; //获取媒体对象（这里指摄像头）
+				navigator.getUserMedia({
+					video: true
+				}, gotStream, noStream); //参数1获取用户打开权限；参数二成功打开后调用，并传一个视频流对象，参数三打开失败后调用，传错误信息
+			}
+
+			var VideoStream;
+
+			function gotStream(stream) {
+				try {
+					VideoStream = stream;
+					video.src = window.URL.createObjectURL(stream);
+				} catch (error) {
+					video.srcObject = stream;
+				}
+				video.onerror = function() {
+					stream.stop();
+				};
+				stream.onended = noStream;
+				video.onloadedmetadata = function() {
+
+				};
+			}
+
+			function CloseCamara() {
+				if (VideoStream) {
+					if (typeof(VideoStream.stop) != 'undefined') {
+						VideoStream.stop();
+					} else {
+						VideoStream.getTracks()[0].stop();
+					}
+				}
+			}
+
+			function noStream(err) {}
+
+			function TakePic() {
+				ctx.drawImage(aVideo, 0, 0, aVideo.videoWidth, aVideo.videoHeight); //将获取视频绘制在画布上
+			};
+
+			function close() {
+				var index = parent.layer.getFrameIndex(window.name); //先得到当前iframe层的索引
+				if (index) {
+					parent.layer.close(index);
+				}
+			}
+			// 生成二维码
+			function CreateQRcode() {
+				isExpire = false;
+				sid = $.getGuid();
+				expires = (new Date()).getTime(); //获取当前时间戳
+				expires += seconds; //过期时间
+
+				if (qrcode == undefined) {
+					qrcode = new QRCode(document.getElementById("qrcode"), {
+						width: 280,
+						height: 280,
+						colorDark: '#000000',
+						colorLight: '#ffffff',
+						correctLevel: QRCode.CorrectLevel.L
+					});
+
+				}
+				qrcode.makeCode(webUrl + "/QRcodeCheck.html?type=attence&sid=" + sid + "&expires=" + expires);
+				//60秒二维码过期
+				scanTimeout = setTimeout(CreateQRcode, seconds);
+				//sid保存本地
+				//$.cookie('qr_sid', sid, { path: '/' });
+
+				//检测扫码情况，3秒一次
+				scanInterval = self.setInterval(ScanCheck, 3000);
+			}
+
+			//检测扫码情况
+			function ScanCheck() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/qrcodescan.ashx?action=GetScan",
+					data: datas,
+					dataType: "json",
+					async: true,
+					success: function(msg) {
+						if (msg.code == 201) {
+							//扫码成功
+							$(".scan-success").show();
+							$(".qrcode-success").hide();
+						} else if (msg.code == 202) {
+							//扫码登录
+							SwipeCard(msg.msg);
+							//确认成功
+							ResetQRcode();
+						} else {
+
+						}
+					},
+					error: function(msg) {}
+				});
+			}
+
+			//清除垃圾数据
+			function ClearScan() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "post",
+					url: url + "/api/ecb/qrcodescan.ashx?action=ClearScan",
+					data: datas,
+					dataType: "json",
+					success: function(msg) {},
+					error: function(msg) {}
+				});
+			}
+
+			function play(url) {
+				var audio = document.createElement('audio');
+				var source = document.createElement('source');
+				source.type = "audio/mpeg";
+				source.type = "audio/mpeg";
+				source.src = url;
+				audio.appendChild(source);
+				audio.play();
+			}
+		</script>
+	</head>
+
+	<body>
+		<div class="content">
+			<div type=4 class="card_photo" style="display: none;">
+				<div class="photo_area">
+					<video id="video" autoplay></video>
+					<div class="line"></div>
+					<canvas id="canvas" width="620px" height="465px" style="display:none;"></canvas>
+				</div>
+
+				<div class="card_tips">请在下方刷卡区域刷卡！</div>
+			</div>
+			<!--扫码登录-->
+			<div type=2 class="scan_area">
+				<div>
+					<div class="qrcode-success">
+						<div id="qrcode"></div>
+						<div class="scan_tips">请使用班牌APP扫码考勤！</div>
+					</div>
+					<div class="scan-success">
+						<div class="appLogin-scanSuc" id="appLoginScanSuc">
+							<img src="../images/applogin_scansuc.png" alt="Alternate Text" />
+						</div>
+						<div class="success">扫码成功，请在手机上确认考勤</div>
+						<div class="return"><span>返回重新扫码</span></div>
+					</div>
+				</div>
+
+			</div>
+			<div type=3 class="card" style="display: none;">
+				<input id="input" readonly />
+				<div class="card_tips">请在下方刷卡区域刷卡！</div>
+			</div>
+		</div>
+		<div class="facemsg"></div>
+
+		<div class="tab">
+			<ul>
+				<li type=4>人脸考勤</li>
+				<li type=1>刷卡+拍照</li>
+				<li type=2>扫码</li>
+				<li type=3 class="sel">刷卡</li>
+				<li type=5>刷卡(USB)</li>
+			</ul>
+		</div>
+	</body>
+
+</html>

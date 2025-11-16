@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+     
+    <style>
+        .duty-title {
+            text-align: center;
+            height: 90px;
+            position: relative;
+        }
+
+        .duty-title-bg {
+            background: rgba(255, 255, 255, 1);
+            opacity: 0.15;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .duty-title span {
+            line-height: 90px;
+            font-size: 30px;
+            font-family: MicrosoftYaHei-Bold;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .left-arrow {
+            display: inline-block;
+            position: relative;
+            width: 36px;
+            height: 36px;
+        }
+
+        .left-arrow::after {
+            display: inline-block;
+            content: " ";
+            height: 18px;
+            width: 18px;
+            border-width: 0 0 4px 4px;
+            border-color: #A4EFD6;
+            border-style: solid;
+            transform: matrix(0.71, 0.71, -0.71, 0.71, 0, 0);
+            position: absolute;
+            top: 40%;
+            right: 6px;
+        }
+
+        .right-arrow {
+            display: inline-block;
+            position: relative;
+            width: 36px;
+            height: 36px;
+        }
+
+        .right-arrow::after {
+            display: inline-block;
+            content: " ";
+            height: 18px;
+            width: 18px;
+            border-width: 4px 4px 0 0;
+            border-color: #A4EFD6;
+            border-style: solid;
+            transform: matrix(0.71, 0.71, -0.71, 0.71, 0, 0);
+            position: absolute;
+            top: 40%;
+            left: 6px;
+        }
+
+        .duty-content {
+            height: 738px;
+            overflow-y: auto;
+        }
+
+        .duty-content table {
+            text-align: center;
+            table-layout: fixed;
+            min-width: 100%;
+        }
+
+        .duty-content table tr:first-child th {
+            border-bottom: 1px solid #fff;
+            font-size: 24px;
+            font-weight: 400;
+            min-width: 130px;
+            white-space: inherit;
+        }
+
+        .duty-content table th,
+        .duty-content table td {
+            font-size: 28px;
+            padding: 36px 15px 32px 15px;
+            white-space: nowrap;
+        }
+
+        .duty-content table td {
+            font-size: 30px;
+        }
+
+        .duty-content table th:first-child {}
+
+        .mbsc-android-holo .dwwol {
+            width: 70%;
+            left: 15%;
+        }
+
+        .dwwr {
+            width: 400px !important;
+        }
+
+        .nodata {
+            text-align: center;
+        }
+
+        .nodata img {
+            margin-top: 177px;
+        }
+
+        .nodata div {
+            font-size: 24px;
+            color: #358B6E;
+            font-weight: 400;
+            margin-top: 60px;
+        }
+
+        .active {
+            position: relative;
+        }
+
+        .active-bg {
+            position: absolute;
+            width: 100%;
+            background-color: #fff;
+            opacity: 0.2;
+            height: 100%;
+            left: 0px;
+            top: 0px;
+        }
+    </style>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+						
+						<script src="../js/config.js"></script>
+						<script src="js/Common.js"></script>
+						<script src="../js/layer/layer.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+    <script type="text/javascript" charset="utf-8">
+ 
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				initTime();
+
+				$(".left-arrow").click(function() {
+					i++;
+					initTime();
+				});
+
+				$(".right-arrow").click(function() {
+					if(i == 0) {
+						layer.msg("不可超过当前周次");
+					} else {
+						i--;
+						initTime();
+					}
+				});
+			})
+
+			//班级评比
+			function getDutyScore(classid, start) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=Duty',
+					data: {
+						"action": "getDutyScore",
+						"classid": classid,
+						"start": start
+					},
+					dataType: "json",
+					cache: false,
+					success: function(msg) {
+						if(msg && msg.code) {
+							$(".duty").show();
+							$(".nodata").hide();
+							$(".duty-content").html("");
+							var table = $("<table border='0' cellpadding='0' cellspacing='0'></table>");
+							var th = '<tr><th>班级</th>';
+							var td = "";
+							$.each(msg.data, function(i) {
+								if(msg.data[i].Id == classid) {
+									td += "<tr><td class='active'><div class='active-bg'></div>" + msg.data[i]["班级"] + "</td>";
+									$.each(msg.data[i], function(j) {
+										//初始化进来遍历显示打分项目
+										if(i == 0 && j != "Id" && j != "班级") {
+											th += "<th>" + j + "</th>";
+										}
+										if(j != "Id" && j != "班级") {
+											var num = msg.data[i][j];
+											if(num == null) {
+												num = 0;
+											}
+											td += "<td class='active'><div class='active-bg'></div>" + num + "</td>";
+										}
+									});
+								} else {
+									td += "<tr><td>" + msg.data[i]["班级"] + "</td>";
+									$.each(msg.data[i], function(j) {
+										//初始化进来遍历显示打分项目
+										if(i == 0 && j != "Id" && j != "班级") {
+											th += "<th>" + j + "</th>";
+										}
+										if(j != "Id" && j != "班级") {
+											var num = msg.data[i][j];
+											if(num == null) {
+												num = 0;
+											}
+											td += "<td>" + num + "</td>";
+										}
+									});
+								}
+							});
+							th += "</tr>";
+							td += "</tr>";
+							table.append(th);
+							table.append(td);
+							$(".duty-content").append(table);
+						} else {
+							$(".duty").hide();
+							$(".nodata").show();
+						}
+					}
+				});
+			}
+
+			var i = 0;
+
+			function initTime() {
+				var day = new Date().getDay() || 7;
+				//上周开始
+				startWeek = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + (1 - day) - 7 * i);
+				//上周结束
+				endWeek = new Date(new Date(startWeek).getFullYear(), new Date(startWeek).getMonth(), new Date(startWeek).getDate() + 6);
+				$('.ico span').text(timeFormat(startWeek) + " 至 " + timeFormat(endWeek));
+				getDutyScore(classid, dateFormat(startWeek) + "," + dateFormat(endWeek));
+			}
+
+			//格式化日期
+			function timeFormat(date) {
+				//alert(date)
+				if(date != null) {
+					var date = new Date(Date.parse(date));
+					var y = date.getFullYear();
+					var m = date.getMonth() + 1;
+					var d = date.getDate();
+					m = m > 9 ? m : '0' + m;
+					d = d > 9 ? d : '0' + d;
+					return y + '-' + m + '-' + d;
+				}
+			}
+			//格式化日期
+			function dateFormat(date) {
+				//alert(date)
+				if(date != null) {
+					var date = new Date(Date.parse(date));
+					var y = date.getFullYear();
+					var m = date.getMonth() + 1;
+					var d = date.getDate();
+					m = m > 9 ? m : '0' + m;
+					d = d > 9 ? d : '0' + d;
+					return y + '-' + m + '-' + d;
+				}
+			}
+
+			 
+    </script>
+</head>
+
+<body class="plus">
+    <div class="content">
+        <div class="head bc">
+
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle">
+            <div class="duty-title ico">
+                <div class="duty-title-bg"></div>
+                <div class="left-arrow"></div>
+                <span></span>
+                <div class="right-arrow"></div>
+            </div>
+            <div class="duty pr" style="display: block;">
+                <div class="duty-content scrollbar">
+                </div>
+            </div>
+            <div class="nodata" style="display: none;">
+                <img src="images/nodata.png" />
+                <div>本周暂无班级评比内容</div>
+            </div>
+            <!--班级评比-->
+        </div>
+        <div class="btn-back"></div>
+    </div>
+</body>
+
+</html>

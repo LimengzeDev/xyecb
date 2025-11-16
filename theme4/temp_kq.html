@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	<link href="css/temp_kq.css" rel="stylesheet" />
+</head>
+<html>
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-class fl">
+					<span class="fl"></span>
+				</div>
+				<div class="head-right fr">
+					<span class=""></span>
+					<ul class="calendar ">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fl"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="images/weather/101.png" />
+					<ul class="fl">
+						<li class="weather-situation">多云转晴</li>
+						<li class="weather-temperature tr">19-25</li>
+					</ul>
+				</div>
+				<div id="RoomTitle"><span>第三考场</span></div>
+			</div>
+			<div class="middle">
+				<div class="middle-left">
+					<div class="tap">
+						<div class="tap-item sel">教师</div>
+						<div class="tap-item">学生</div>
+					</div>
+					<div class="users">
+						<div class="tea_info">
+							<ul>
+							</ul>
+						</div>
+						<div class="stu_info" style="display: none;">
+							<ul>
+							</ul>
+						</div>
+					</div>
+
+				</div>
+				<div class="exam_plan ">
+					<div>
+						<div class="attence_title">当前考勤统计</div>
+						<div class="all">应到人数：60人</div>
+						<div class="attence_info ">
+							<ul>
+								<li>
+									<div class="num actual">0</div>
+									<div class="desc">实到</div>
+								</li>
+								<li>
+									<div class="num lack">0</div>
+									<div class="desc">未到</div>
+								</li>
+							</ul>
+						</div>
+						<div class="attence_legend">
+							<div class="fang" style="background-color: #000;"></div>
+							实到
+							<div class="fang" style="background-color: #888;"></div>
+							未到
+						</div>
+					</div>
+					<div class="btn-attence-temp">
+						点击考勤
+					</div>
+				</div>
+			</div>
+			<a class="btn-eaxm" href="javascript:swiperCard('index.html');"></a>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var t;
+
+			$(function() {
+				$(".foot").hide();
+				$(".quitExam").hide();
+				GetWeather();
+				GetAttence();
+				setInterval(GetAttence,60000);
+				time();
+				//tap页选择
+				$(".tap-item").click(function() {
+					if (!$(this).hasClass('sel')) {
+						$(this).addClass('sel').siblings().removeClass('sel');
+						$('.users>div').eq($(this).index()).show().siblings().hide();
+					}
+				})
+
+				//考勤
+				$('.btn-attence-temp').click(function() {
+					var AttendanceMode = localStorage.getItem("AttendanceMode");
+					if (AttendanceMode != "4") {
+						var attence_url = "attence.html";
+						layer.open({
+							type: 2,
+							title: false,
+							shadeClose: true,
+							move: false,
+							shift: 2,
+							area: ['1050px', '1300px'],
+							content: attence_url,
+							end: function() {
+								if (typeof(GetAttence) == "function") {
+									GetAttence();
+								}
+							}
+						});
+					} else {
+						plus.faceHelper.FaceRecognition(url, placeId, 4, "", function() {
+							if (typeof(GetAttence) == "function") {
+								GetAttence();
+							}
+						}, function() {});
+					}
+				})
+			})
+
+			function time() {
+				if ($(".head-right").length > 0) {
+					if (t) {
+						clearTimeout(t); //清除定时器
+					}
+					dt = new Date();
+					var h = dt.getHours(); //获取时
+					var m = dt.getMinutes(); //获取分
+					var s = dt.getSeconds();
+					var y = dt.getFullYear();
+					var mon = dt.getMonth() + 1;
+					var d = dt.getDate();
+					var week = dt.getDay();
+					var WeekName = ["星期天", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+					if (m.toString().length == 1) {
+						m = "0" + m;
+					}
+					if (s.toString().length == 1) {
+						s = "0" + s;
+					}
+					if (mon.toString().length == 1) {
+						mon = "0" + mon;
+					}
+					$(".head-right span").html(h + ":" + m);
+					$(".head-right .calendar li").eq(0).html(mon + "月" + d + "日 ");
+					$(".head-right .calendar li").eq(1).html(WeekName[week]);
+					t = setTimeout(time, 1000); //设定定时器，循环运行     
+				}
+			}
+
+			function GetAttence() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getKqTemp",
+						"id": placeId,
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.obj) {
+								$("#RoomTitle").html(msg.obj);
+							}
+							$(".all").html('应到人数：' + msg.data.All + '人');
+							$(".attence_info ul .actual").html(msg.data.Actual);
+							$(".attence_info ul .late").html(msg.data.Late);
+							$(".attence_info ul .lack").html(msg.data.Lack);
+							//考勤信息
+							if (msg.data.lstUser != null) {
+								$.each(msg.data.lstUser, function() {
+									var li = $(".users").find("li[uid='" + this.UserId + "']");
+									if (li.length > 0) {
+										li.attr("status", this.Status);
+									} else {
+										//默认图片
+										var photo = "images/index/student_photo.png";
+										if (this.Photo && this.Photo.length > 0) {
+											photo = webUrl + this.Photo
+										}
+										li = $("<li><div class='photo'></div><div class='Name'></div></li>");
+										li.attr('uid', this.UserId).attr("status", this.Status).find(
+												'.photo')
+											.css("background-image", "url('" + photo + "')");
+										li.find('.Name').html(this.CName);
+										if (this.UserType == 2) {
+											$(".tea_info ul").append(li);
+										} else if (this.UserType == 1) {
+											$(".stu_info ul").append(li);
+										}
+									}
+								});
+								//教师没数据则默认学生tap
+								if ($(".tea_info ul li").length == 0 && $(".stu_info ul li").length > 0) {
+									$(".tap-item").eq(1).click();
+								}
+							}
+						}
+						if (msg.obj1) {
+							$(".head-left-class span").html(msg.obj1);
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

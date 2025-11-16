@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/repair.css" rel="stylesheet" />
+		<style>
+			.repair-content {
+				height: 100%;
+				border-top: 1px solid #7BB29F;
+			}
+
+			.repair-top {
+				height: 35%;
+				position: relative;
+			}
+
+			.repair-top .nav-tabs {
+				border-bottom: 1px solid #7BB29F;
+			}
+
+			.repair-bottom {
+				height: 65%;
+			}
+
+			.repair-bottom .repair-record-list {
+				height: 810px;
+			}
+
+			#btnAdd {
+				position: absolute;
+				right: 0;
+			}
+
+			.type_content {
+				height: 300px;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var flow;
+
+			$(function() {
+				lazyimg("images/backimg.jpg");
+				RedirectTimer(30000);
+				layui.use(['flow', 'layer'], function() {
+					var layer = layui.layer;
+					flow = layui.flow;
+					repair();
+				})
+
+				//报修按钮
+				$('#btnAdd').click(function() {
+					var _selectedType = $('.repair-goods-list .repair-valueList li.active');
+					if (_selectedType.length <= 0) {
+						layer.msg("请选择要报修的物品！");
+						return;
+					}
+					var _url = "repair_edit.html?typeId=" + _selectedType.attr("typeid") +
+						"&typeName=" + _selectedType.html() +
+						"&className=" + $(".head-class span").html();
+					layer.open({
+						type: 2,
+						title: false,
+						shadeClose: false,
+						move: false,
+						shift: 2,
+						area: ['1050px', '750px'],
+						content: _url,
+						success: function() {
+							CleanRedirectTimer();
+						},
+						end: function() {
+							RedirectTimer(30000);
+						}
+					});
+				});
+			})
+			//物品报修
+			function repair() {
+				//物品报修tabs点击
+				tabs_active(1);
+				$(".repair-goods-list .nav-tabs li").click(function() {
+					$(this).addClass("active").siblings().removeClass("active");
+					tabs_active(1);
+				});
+				LoadRepairList();
+				//班级信息
+				//getClassInfo();
+
+				//获取报修物品
+				getGoodsRepairType();
+
+			}
+
+			function LoadRepairList() {
+				$(".repair-record-list tr:gt(0)").remove();
+				flow.load({
+					elem: '.repair-record-list', //物品报修-流加载容器
+					scrollElem: '.repair-record-list', //滚动条所在元素，一般不用填，此处只是演示需要。
+					end: ' ',
+					done: function(page, next) { //执行下一页的回调
+						getRepairList(page, next); //获取报修列表
+					}
+				});
+			}
+			//获取报修物品
+			function getGoodsRepairType() {
+				$('.repair-valueList').empty();
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx" + '?action=getGoodsRepairType&type=Repair',
+					data: {
+						id: columnId,
+						pageCount: 7
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code) {
+							$.each(result.data, function(i, n) {
+								var _li = "<li typeid='" + n.TypeID + "'>" + n.TypeName + "</li>";
+								$('.repair-goods-list .type' + n.StyleID + " ul").append(_li);
+							});
+							//点击报修物品
+							$('.repair-goods-list div ul li').click(function() {
+								$(this).addClass("active").siblings().removeClass("active").parent().parent()
+									.siblings().find("li").removeClass("active");
+							});
+						}
+					}
+				});
+			};
+
+			//选中tabs type 1表示报修物品tab  2表示物品申购tab 3表示满意度调查tab
+			function tabs_active(type) {
+				switch ($(".repair-top .nav-tabs li.active a").text()) {
+					case "总务":
+						$(".repair-top .type1").css({
+							"display": "block"
+						}).siblings().css({
+							"display": "none"
+						});
+						break;
+					case "电教":
+						$(".repair-top .type2").css({
+							"display": "block"
+						}).siblings().css({
+							"display": "none"
+						});
+						break;
+					default:
+						break;
+				}
+			}
+
+			//获取报修列表
+			function getRepairList(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getMaintenanceInfo&type=Repair',
+					data: {
+						show: "my",
+						id: userId,
+						pageSize: 10,
+						currentPageIndex: page
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code) {
+							$.each(result.data, function(i, n) {
+								var _li = $('<tr></tr>').click(function() {
+									GetRepairDetail(n.RepairID);
+									layer.open({
+										type: 1,
+										content: $('.repair-info'),
+										area: ['979px'],
+										shadeClose: true,
+										anim: 2,
+										title: false,
+										closeBtn: 0,
+										move: true
+									});
+								});
+								_li.append('<td >' + n.RepairNo + '</td>');
+								_li.append('<td >' + n.TypeName + '</td>');
+								if (n.CreateTime.length > 10) {
+									_li.append('<td >' + n.CreateTime.substring(0, 10) + '</td>');
+								} else {
+									_li.append('<td ></td>');
+								}
+								_li.append('<td >' + n.Status + '</td>');
+								$('.repair-record-list table').append(_li);
+							});
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < result.pageCount);
+							if (page < result.pageCount) {
+								$(".layui-flow-more a cite").addClass("active");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			};
+
+			//获取报修详情
+			function GetRepairDetail(id) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx" + '?action=getRepairFinish&type=Repair',
+					data: {
+						"id": id
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.repair-info .repairNo').html(msg.data.repairNo);
+							$('.repair-info .typeName').html(msg.data.typeName);
+							$('.repair-info .baoxiuName').html(msg.data.baoxiuName);
+							$('.repair-info .createTime').html(msg.data.createTime);
+							$('.repair-info .jiHuaTime').html(msg.data.jiHuaTime);
+							$('.repair-info .wxResult').html(msg.data.wxResult);
+							$('.repair-info .maintenance').html(msg.data.maintenance);
+							$('.repair-info .phone').html(msg.data.phone);
+							$('.repair-info .RepairName').html(msg.data.RepairName);
+							$('.repair-info .summary').text(msg.data.summary);
+						} else {
+							layer.msg("非法的参数！", {
+								time: 1000,
+								end: function() {
+									closeWindow();
+								}
+							});
+						}
+					}
+				})
+			}
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="repair-content">
+					<div class="repair-top">
+						<input type="hidden" name="name" value="" id="classname" />
+						<p>
+							<b style="font-size: 36px;">报修物品</b>
+							<button id="btnAdd" class="btn">报修</button>
+						</p>
+						<!--报修物品选项卡-->
+						<div class="repair-goods-list">
+							<ul class="nav-tabs">
+								<li role="presentation" class="active">
+									<a href="#">总务</a>
+								</li>
+								<li role="presentation">
+									<a href="#">电教</a>
+								</li>
+							</ul>
+							<div class="type_content">
+								<div class="type1">
+									<ul class="repair-valueList"></ul>
+								</div>
+								<div class="type2">
+									<ul class="repair-valueList"></ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="repair-bottom">
+						<p>
+							<b style="font-size: 36px;">报修列表</b>
+						</p>
+
+						<div class="repair-record-list">
+							<table>
+								<tr>
+									<th>编号</th>
+									<th>报修物品</th>
+									<th>报修时间</th>
+									<th>状态</th>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--点击报修列表显示报修说明-->
+			<div class="repair-info">
+				<p class="RepairName"></p>
+				<div>
+					<table>
+						<tr>
+							<td>报修编号</td>
+							<td class="repairNo"></td>
+							<td>报修物品</td>
+							<td class="typeName"></td>
+						</tr>
+						<tr>
+							<td>报修人</td>
+							<td class="baoxiuName"></td>
+							<td>报修日期</td>
+							<td class="createTime"></td>
+						</tr>
+						<tr>
+							<td>期望日期</td>
+							<td class="jiHuaTime"></td>
+							<td>状态</td>
+							<td class="wxResult"></td>
+						</tr>
+						<tr>
+							<td>维修员</td>
+							<td class="maintenance"></td>
+							<td>联系电话</td>
+							<td class="phone"></td>
+						</tr>
+						<tr>
+							<td>报修原因</td>
+							<td colspan="3"></td>
+						</tr>
+					</table>
+					<textarea class="summary" readonly="readonly"></textarea>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+	</body>
+
+</html>

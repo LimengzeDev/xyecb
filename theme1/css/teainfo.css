@@ -1,0 +1,610 @@
+.content { height: 1080px; }
+
+p { margin: 0; }
+
+i { font-style: normal; }
+#btnFilter{display: none;}
+/*中部 begin*/
+.middle { width: 1800px; height: 960px; padding-top: 40px; }
+
+    .middle img {  height: 350px; }
+
+
+.middle-left { height: inherit; width: 505px; }
+
+/*简略信息 begin*/
+.middle-left-top { width: inherit; height: 490px; padding-top: 30px; }
+
+    .middle-left-top .teaname { margin-top: 20px; font-size: 24px; }
+
+        .middle-left-top .teaname b { font-size: 36px; }
+
+    .middle-left-top ul { width: 392px; border-top: 1px solid #ffffff; margin-top: 30px; overflow: hidden; font-size: 24px; }
+
+        .middle-left-top ul li { float: left; width: 100px; margin-top: 20px; }
+
+            .middle-left-top ul li.teanum, .middle-left-top ul li.teaclass { width: 292px; text-align: right; height: 27px; overflow: hidden; }
+/*简略信息 end*/
+
+/*任教科目 begin*/
+.middle-left-middle { width: inherit; height: 180px; margin-top: 20px; }
+
+    .middle-left-middle p { padding: 30px 30px 20px 30px; font-size: 30px; }
+
+    .middle-left-middle .tea-subject { overflow-y: auto; height: 60px; }
+
+        .middle-left-middle .tea-subject::-webkit-scrollbar { display: none; }
+
+        .middle-left-middle .tea-subject li { font-size: 48px; float: left; padding: 0px 30px; }
+
+/*任教科目 end*/
+
+/*任教班级 begin*/
+.middle-left-bottom { width: inherit; height: 220px; margin-top: 20px; }
+
+    .middle-left-bottom p { padding: 30px 30px 21px 30px; font-size: 30px; }
+
+    .middle-left-bottom .tea-class { height: 120px; overflow-y: auto; margin-left: 23px; }
+
+        .middle-left-bottom .tea-class::-webkit-scrollbar { display: none; }
+
+        .middle-left-bottom .tea-class li { float: left; font-size: 36px; width: 205px; padding: 9px 10px 9px 10px; }
+            /*根据任课数量改变样式*/
+            .middle-left-bottom .tea-class li.li1 { padding: 35px 25%; }
+
+            .middle-left-bottom .tea-class li.li2 { padding: 35px 10px 35px 10px; }
+
+            .middle-left-bottom .tea-class li.li3 { }
+
+            .middle-left-bottom .tea-class li.li4 { font-size: 26px; padding: 0px 10px 9px 10px; }
+
+            .middle-left-bottom .tea-class li.li5 { font-size: 22px; padding: 0px 10px 8px 10px; }
+/*任教班级 end*/
+
+/*分类 begin*/
+.middle .sort { width: inherit; height: 420px; margin-top: 20px; }
+
+    .middle .sort li { line-height: 70px; font-size: 30px; }
+
+    .middle .sort > ul > li > span { display: inline-block; width: 100%; }
+
+        .middle .sort > ul > li > span > b { margin-left: 30px; display: inline-block; width: 420px; }
+
+    .middle .sort ul.submenu { overflow: hidden; }
+
+        .middle .sort ul.submenu li { border-top: 1px dashed #D2D2D2; background-color: rgba(0,0,0,0.2); line-height: 70px; }
+
+    .middle .sort ul.common li {}
+
+    .middle .sort ul.submenu li:first-child { border-top: 0px; }
+
+/*分类的三角形*/
+.triangle-bottom { width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 26px solid #fff; display: inline-block; }
+
+.triangle-right { width: 0; height: 0; border-top: 13px solid transparent; border-left: 26px solid #fff; border-bottom: 13px solid transparent; display: inline-block; }
+/*分类 end*/
+
+.middle-right { height: inherit; width: 1275px; margin-left: 20px; position: relative; }
+
+    /*我的信息 begin*/
+    .middle-right .info { height: 963px; }
+
+.middle-right-title { line-height: 80px; font-size: 30px; border-radius: 5px 5px 0 0; }
+
+    .middle-right-title .works-icon { display: inline-block; width: 25px; height: 30px; background: url('../images/pic_icon.png') -52px -272px no-repeat; margin-top: 27px; vertical-align: top; }
+
+.middle-right .profile { width: 95.3%; height: 300px; margin: 29px 30px 30px 30px; overflow-x: auto; font-size: 20px; line-height: 35px; text-indent: 2em; }
+
+.middle-right .photo2 { margin: 16px 28px 15px 0; }
+
+.middle-right .dashed { letter-spacing: 14px; padding-left: 35px; display: inline-block; margin-bottom: 10px; }
+
+.middle-right .interest { margin: 0 0 15px 30px; }
+
+    .middle-right .interest li.space { margin: 20px 0 55px 0; }
+
+    .middle-right .interest label { display: inline-block; width: 30px; height: 30px; -webkit-border-radius: 30px; vertical-align: top; margin-right: 10px; }
+
+.middle-right .works { margin-bottom: 20px; }
+
+.middle-right .works, .middle-right .works2 { margin-left: 65px; display: -webkit-box; overflow-y: hidden; width: 90%; height: 180px; }
+
+.middle-right .slide-left-works { width: 26px; height: 42px; position: absolute; top: 450px; left: 20px; background: url(../images/pic_icon.png) 0px -443px no-repeat; }
+.middle-right .slide-right-works { width: 26px; height: 42px; position: absolute; top: 450px; right: 20px; background: url(../images/pic_icon.png) -48px -443px no-repeat; }
+
+.middle-right .works2 { height: 350px; }
+
+.middle-right .slide-left-works2 { width: 26px; height: 42px; position: absolute; top: 770px; left: 20px; background: url(../images/pic_icon.png) 0px -443px no-repeat; }
+.middle-right .slide-right-works2 { width: 26px; height: 42px; position: absolute; top: 770px; right: 20px; background: url(../images/pic_icon.png) -48px -443px no-repeat; }
+
+    .middle-right .works::-webkit-scrollbar, .middle-right .works2::-webkit-scrollbar { display: none; }
+
+    .middle-right .works li, .middle-right .works2 li { margin: 0; margin-left: 30px; }
+
+        .middle-right .works li a, .middle-right .works2 li a { display: block; background: no-repeat; background-size: 100% 100%; }
+
+    /*.middle-right .works img, .middle-right .works2 img {
+        width: 232px;
+        height: 174px;
+    }*/
+
+    .middle-right .works p, .middle-right .works2 p { display: block; width: 260px; height: 52px; line-height: 26px; font-size: 20px; margin-top: 10px; text-align: left; word-wrap: break-word; overflow: hidden; }
+/*我的信息 end*/
+
+/*课表 begin*/
+.middle-timetable { border-radius: 5px 5px 0 0; height: 963px; }
+
+/*.middle-timetable-title {
+    width: 100%;
+    height: 80px;
+    border-radius: 5px 5px 0 0;
+}*/
+/*竖线*/
+.vertical { width: 2px; height: 883px; left: 100px; background-color: #ffffff; }
+
+/*.middle-timetable-title ul {
+    overflow: hidden;
+}*/
+
+
+/*.middle-timetable-title ul li {
+        float: left;
+        font-size: 30px;
+        padding: 23px 36px;
+        border-radius: 5px;
+    }*/
+/*闹钟logo*/
+/*.middle-timetable-title ul li.icon-clock {
+            width: 26px;
+            height: 26px;
+            background: url('../images/pic_icon.png') 0px -272px no-repeat;
+            padding: 0;
+            margin: 26px 43px 0 45px;
+        }*/
+
+.middle-timetable-content { height: 825px; padding-top: 25px; overflow-y: auto; }
+
+    .middle-timetable-content > ul { overflow: hidden; margin-top: 5px; }
+
+    .middle-timetable-content ul li { float: left; }
+
+        .middle-timetable-content ul li div { white-space: nowrap; overflow: hidden; }
+
+    .middle-timetable-content li.duration { font-size: 20px; padding: 10px 11px 10px 11px; margin-left: 19px; text-align: center; width: 52px; border-radius: 5px; }
+
+    .middle-timetable-content li.special { font-size: 16px; line-height: 46px; }
+
+    .middle-timetable-content ul li.timetable-submenu { padding: 0px 0 0 9px; }
+
+        .middle-timetable-content ul li.timetable-submenu > ul { width: 1130px; height: 70px; background-color: #ffffff; color: #000000; border-radius: 5px; text-align: center; }
+
+            .middle-timetable-content ul li.timetable-submenu > ul li { width: 96px; height: 54px; padding: 9px 32.7px 7px 31.7px; border-radius: 5px; }
+
+                /*.middle-timetable-content ul li.timetable-submenu > ul li.active {
+                    color: #ffffff;
+                    background: linear-gradient(to right, #ffd700, #ffb004);
+                }*/
+
+                .middle-timetable-content ul li.timetable-submenu > ul li.noclass { line-height: 54px; }
+
+            .middle-timetable-content ul li.timetable-submenu > ul i { font-size: 18px; }
+/*小圆点*/
+.dot { width: 16px; height: 16px; -webkit-border-radius: 30px; background-color: #ffffff; margin: 25px 0 0 0; }
+/*课表 end*/
+
+/*考勤 begin*/
+.middle-right .attendance { height: 963px; }
+
+.middle-timetable-title-attendance { width: 100%; height: 80px; border-radius: 5px 5px 0 0; }
+
+    .middle-timetable-title-attendance ul { overflow: hidden; }
+
+        .middle-timetable-title-attendance ul li { float: left; font-size: 16px; padding: 26.3px 29.8px; border-radius: 5px; }
+            /*闹钟logo*/
+            .middle-timetable-title-attendance ul li.icon-clock { width: 104px; height: 80px; padding: 0; line-height: 90px; text-align: center; }
+
+                .middle-timetable-title-attendance ul li.icon-clock i { width: 26px; height: 26px; background: url('../images/pic_icon.png') 0px -272px no-repeat; display: inline-block; }
+
+            .middle-timetable-title-attendance ul li.date { font-size: 18px; text-align: center; padding: 15px 38.43px; line-height: 25px; }
+
+.attendance .middle-timetable-title-attendance ul li.date { padding: 15px 0; width: 144.5px; }
+
+.timetable ul li.icon-clock { margin-right: 11px; margin-left: 4px; }
+
+.timetable ul li.date { padding: 15px 43px; }
+
+.attendance i.i-blue { color: blue; }
+
+.attendance i.i-red { color: red; }
+
+.attendance i.i-green { color: green; }
+
+#back-btn, #next-btn { background-color: rgba(255,255,255,0.4); font-size: 24px; }
+
+.attendance .middle-timetable-content ul li.timetable-submenu > ul li { padding: 9px 18.7px 7px 31.7px; }
+/*考勤 end*/
+
+/*物品报修 begin*/
+.repair { height: 963px; border-radius: 5px; }
+
+    .repair p { font-size: 36px; padding: 30px 0px 30px 40px; }
+
+.repair-bottom, .repair-top { width: 100%; height: 49%; }
+
+    /*报修记录*/
+    .repair-bottom .repair-record-list { height: 70%; overflow-y: auto; overflow-x: hidden; margin-left: 2%; }
+
+        .repair-bottom .repair-record-list::-webkit-scrollbar { display: none; }
+
+    .repair-bottom table { margin: 10px; margin-top: 0; border-collapse: collapse; border: none; width: 100%; }
+
+        .repair-bottom table th { border-collapse: collapse; border: none; text-align: left; border-bottom: none; padding: 10px; padding-top: 0; }
+
+        .repair-bottom table tr { cursor: pointer; }
+
+        .repair-bottom table td { border-collapse: collapse; border: none; border-bottom: none; padding: 10px; text-align: left; }
+
+.repair-bottom { margin-top: 1.4%; }
+
+/*报修物品*/
+.repair-top .repair-goods-list { height: 85%; overflow-y: auto; overflow-x: hidden; padding: 0 2%; }
+
+/*报修按钮or查找按钮or物品申领按钮or保存打分按钮or周报表or打分详情*/
+#btnAdd, #btnFilter, #btnApply, #btnGrade, #btnweeklyReport, #btngradeDetails { float: right; margin-right: 3%; margin-top: -3px; line-height: 30px; padding: 10px 52px; border-radius: 5px; border: none; font-size: 24px; color: #ffffff; background-color: rgba(0,0,0,0.3); }
+
+/*tabs*/
+.repair-top .nav-tabs { border-bottom: 1px solid #fff; height: 51px; margin: 0px 15px; }
+
+    .repair-top .nav-tabs > li { float: left; margin-bottom: -1px; }
+
+        .repair-top .nav-tabs > li > a { position: relative; display: block; padding: 12px 25px; }
+
+        .repair-top .nav-tabs > li.active > a, .repair-top .nav-tabs > li.active > a:hover { cursor: default; background-color: #fff; /*border: 1px solid #fff;*/ border-bottom-color: transparent; color: #000000; }
+
+.repair-valueList { overflow: hidden; padding-top: 10px; margin-bottom: 10px; }
+
+    .repair-valueList li { float: left; _display: inline;  height: 50px; line-height: 50px; padding: 0 10px; border: 1px solid #fff; margin: 10px 20px 0 15px; text-align: center; z-index: 1; cursor: pointer; }
+
+        .repair-valueList li:hover, .repair-valueList li.active { border: 1px solid #ffb004; }
+
+        .repair-valueList li span { display: block; border: 1px solid #FFF; height: 38px; line-height: 38px; width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; zoom: 1; color: inherit; }
+
+        .repair-valueList li:hover span, .repair-valueList li.current span { border-color: #84D945; }
+
+/*报修信息详情*/
+.repair-info { height: 550px; overflow-y: auto; display: none; background-color: rgba(0,0,0,0.7); padding: 10px 3%; border-radius: 5px; }
+
+    .repair-info p { font-size: 36px; padding: 20px 0px 20px 0px; word-wrap: break-word; }
+
+    .repair-info table { width: 100%; }
+
+        .repair-info table td { padding: 10px 10px; line-height: 38px; }
+
+    .repair-info .summary { width: 900px; height: 150px; margin-left: 10px; margin-top: 10px; color: #ffffff; background-color: transparent; resize: none; }
+
+/*物品报修 end*/
+
+/*物品申领 begin*/
+.goodsApply { height: 963px; border-radius: 5px; }
+
+    .goodsApply p { font-size: 36px; padding: 30px 0px 30px 40px; }
+
+.goodsApply-top{ width: 49%; height: 49%;display: inline-block; vertical-align: top;}
+ .goodsApply-bottom { width: 100%; height: 49%; }
+
+/*查找物品列表*/
+.goodsApply-record-selector { position: absolute; z-index: 999; height: 0px; top: 0px; width: 95%; border-radius: 5px; margin: 0 2.5%; overflow: hidden; background-color: rgba(0,0,0,0.8); }
+
+    .goodsApply-record-selector .sl-wrap { position: relative; line-height: 60px; }
+
+    .goodsApply-record-selector .s-type .sl-wrap { border-bottom: 1px solid #fff; }
+
+    .goodsApply-record-selector .sl-title { float: left; width: 100px; padding-left: 30px; white-space: nowrap; overflow: hidden; }
+
+    .goodsApply-record-selector .sl-list { overflow: hidden; padding-left: 10px; padding-right: 110px; }
+
+    .goodsApply-record-selector .confirm { position: absolute; bottom: 15px; right: 25px; background: transparent; padding: 4px 24px; border-radius: 3px; color: #ffffff; border: 1px solid #fff; }
+    /*导航nav*/
+    .goodsApply-record-selector .navbar { line-height: 24px; padding-top: 10px; display: none; margin: 0; overflow: hidden; }
+
+    .goodsApply-record-selector .nav-select-item { position: relative; float: left; height: 30px; line-height: 30px; border: 1px solid #fff; font-size: 14px; vertical-align: top; margin: 0 5px 5px 0; padding: 0 26px 0 4px; cursor: pointer; border-radius: 3px; box-sizing: content-box; }
+
+        .goodsApply-record-selector .nav-select-item b { float: left; }
+
+        .goodsApply-record-selector .nav-select-item em { display: block; max-width: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: normal; }
+
+        .goodsApply-record-selector .nav-select-item i { background: url(images/i-cancel.png) no-repeat 5px; height: 22px; width: 25px; display: block; position: absolute; top: 0; right: 0; }
+    /*通用搜索*/
+    .goodsApply-record-selector .g-valueList { overflow: hidden; padding-top: 10px; margin-bottom: 10px; height: 41px; }
+
+        .goodsApply-record-selector .g-valueList li { float: left; _display: inline; width: 140px; height: 40px; padding: 0; border: 1px solid #fff; margin: -1px 10px 10px 0; background-color: rgba(0,0,0,0.3); text-align: center; z-index: 1; }
+
+            .goodsApply-record-selector .g-valueList li:hover, .goodsApply-record-selector .g-valueList li.current { position: relative; border-color: #f60; z-index: 5; }
+
+            .goodsApply-record-selector .g-valueList li a { display: block; height: 38px; line-height: 38px; width: 138px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; zoom: 1; font-size: 20px; }
+
+            .goodsApply-record-selector .g-valueList li:hover a, .goodsApply-record-selector .g-valueList li.current a { border-color: #f60; }
+    /*类型*/
+    .goodsApply-record-selector .s-type .extend .sl-list .g-valueList { overflow-x: hidden; overflow-y: auto; height: 92px; }
+    /*品牌*/
+    .goodsApply-record-selector .s-brand .extend .sl-list .g-valueList { overflow-x: hidden; overflow-y: auto; height: 92px; }
+    /*更多*/
+    .goodsApply-record-selector .sl-ext { position: absolute; width: 70px; top: 10px; right: 36px; }
+
+        .goodsApply-record-selector .sl-ext .sl-ext-more { display: block; text-align: center; width: 54px; height: 28px; line-height: 26px; padding: 6px 16px; border: 1px solid #fff; box-sizing: content-box; border-radius: 3px; }
+
+
+/*物品列表or申领记录*/
+.goodsApply_title{font-size: 36px;padding: 30px 0px 30px 40px;text-align: left;}
+.goodsApply-top .goodsApply-record-list,.goodsApply-valueList { height: 330px; overflow-y: auto; overflow-x: hidden; }
+
+.goodsApply-top table, .goodsApply-bottom table { margin: 10px; margin-top: 0; border-collapse: collapse; border: none; width: 100%; }
+
+.goodsApply-top table { margin-left: 0; }
+
+    .goodsApply-top table th, .goodsApply-bottom table th { border-collapse: collapse; border: none; text-align: left; border-bottom: none; padding: 10px; }
+
+    .goodsApply-top table th { padding-left: 45px; }
+
+    .goodsApply-top table tr, .goodsApply-bottom table tr { cursor: pointer; }
+
+    .goodsApply-top table td, .goodsApply-bottom table td { border-collapse: collapse; border: none; border-bottom: none; padding: 10px; text-align: left; word-wrap: break-word; }
+.goodsApply-bottom table td {white-space: nowrap;}
+    
+
+.goodsApply-bottom { margin-top: 1.4%; }
+
+    .goodsApply-bottom .nav-tabs { border-bottom: 1px solid #fff; height: 51px; margin: 0px 30px; }
+
+        .goodsApply-bottom .nav-tabs > li { float: left; margin-bottom: -1px; }
+
+            .goodsApply-bottom .nav-tabs > li > a { position: relative; display: block; padding: 12px 25px; }
+
+            .goodsApply-bottom .nav-tabs > li.active > a, .goodsApply-bottom .nav-tabs > li.active > a:hover { cursor: default; background-color: #fff; /*border: 1px solid #fff;*/ border-bottom-color: transparent; color: #000000; }
+
+    /*申领记录*/
+   .type1 .goodsApply-valueList { height: 400px; border-left: 1px solid #fff; }
+	.type2 .goodsApply-valueList { height: 330px;}
+
+/*申领记录详情or申购记录详情*/
+.goodsApply-info, .goodsPurchase-info { height: 700px; overflow-y: auto; display: none; background-color: rgba(0,0,0,0.7); border-radius: 5px; padding: 0 3%; }
+
+    .goodsApply-info p, .goodsPurchase-info p { font-size: 36px; padding: 30px 0px 30px 0px; word-wrap: break-word; }
+
+    .goodsApply-info .data-show-content, .goodsPurchase-info .data-show-content { /*height: 580px;
+        overflow-y: auto;*/ }
+
+    .goodsApply-info .apply-content .apply-ful, .goodsPurchase-info .apply-content .apply-ful { margin-right: 3%; border-top: 1px solid #fff; padding: 16px 0; }
+
+        .goodsApply-info .apply-content .apply-ful:nth-of-type(1), .goodsPurchase-info .apply-content .apply-ful:nth-of-type(1) { padding-top: 0; border: none; }
+
+            .goodsApply-info .apply-content .apply-ful:nth-of-type(1) label, .goodsPurchase-info .apply-content .apply-ful:nth-of-type(1) label { margin-top: 0; }
+
+    .goodsApply-info table, .goodsPurchase-info table { width: 100%; }
+
+        .goodsApply-info table td, .goodsApply-info table th, .goodsPurchase-info table td, .goodsPurchase-info table th { text-align: left; padding: 10px; }
+
+            .goodsApply-info table td span { max-width: 720px; }
+
+    .goodsApply-info label, .goodsPurchase-info label { display: inline-block; font-weight: 700; margin: 10px 0 10px 6px; }
+
+/*物品申领信息*/
+/*物品申领 end*/
+
+/*校务日志 begin*/
+.general-log { height: 963px; border-radius: 5px; }
+
+    .general-log p { font-size: 36px; padding: 30px 0px 30px 40px; }
+
+/*班级日志详情*/
+#ClassInfo ul { overflow: hidden; }
+
+    #ClassInfo ul li { padding: 27px 45px; width: 500px; float: left; }
+
+#ClassInfo .name { display: inline-block; width: 180px; }
+/*日志打分详情*/
+#ScoreInfo ul { overflow: hidden; }
+
+#ScoreInfo .notdata { padding-left: 45px; }
+
+#ScoreInfo ul li { padding: 27px 45px; width: 500px; float: left; height: 46px; }
+
+    #ScoreInfo ul li div { display: inline-block; }
+
+#ScoreInfo input { width: 100px; text-align: center; margin: 0px; padding: 5px 2px; background: none; color: #ffffff; border: none; }
+
+#ScoreInfo .up, #ScoreInfo .down { cursor: pointer; display: inline-block; width: 45px; height: 45px; text-align: center; line-height: 43px; border: 1px solid #fff; }
+
+#ScoreInfo .error { border: 1px solid #dc0d0d; }
+
+#ScoreInfo .Other { margin: 0px 25px; }
+
+    #ScoreInfo .Other span { display: inline-block; width: 45px; border: 1px solid #C2C2C2; margin-right: -1px; padding: 6px 7px; cursor: pointer; text-align: center; }
+
+    #ScoreInfo .Other .checked { background-color: #5FB878; border: 1px solid #5FB878; color: #fff; }
+
+#ScoreInfo .name { display: inline-block; width: 250px; line-height: 45px; }
+/*校务日志 end*/
+
+/*满意度调查 begin*/
+.jssurvey_teacher { height: 963px; border-radius: 5px; }
+
+    .jssurvey_teacher p { font-size: 36px; padding: 30px 0px 30px 40px; }
+
+    /*列表*/
+    .jssurvey_teacher .jssurvey-list { overflow-y: auto; height: 21%; }
+
+        .jssurvey_teacher .jssurvey-list li { padding: 12px; margin: 0 0 16px 0; overflow: hidden; }
+
+            .jssurvey_teacher .jssurvey-list li span { float: left; white-space: nowrap; text-overflow: ellipsis; width: 850px; overflow: hidden; margin-left: 30px; }
+
+            .jssurvey_teacher .jssurvey-list li i { float: right; }
+    /*图表*/
+    .jssurvey_teacher .jssurvey-view { padding-left: 45px; color: #ffffff; height: 600px; }
+
+/*图表大小*/
+#divPieChart, #divPieChart1 { width: 50%; height: 90%; }
+
+/*tabs*/
+.jssurvey_teacher .jssurvey-view .nav-tabs { border-bottom: 1px solid #fff; height: 51px; margin: 5px 15px 20px 0; }
+
+    .jssurvey_teacher .jssurvey-view .nav-tabs > li { float: left; margin-bottom: -1px; }
+
+        .jssurvey_teacher .jssurvey-view .nav-tabs > li > a { position: relative; display: block; padding: 12px 25px; }
+
+        .jssurvey_teacher .jssurvey-view .nav-tabs > li.active > a, .repair-top .nav-tabs > li.active > a:hover { cursor: default; background-color: #fff; /*border: 1px solid #fff;*/ border-bottom-color: transparent; color: #000000; }
+
+/*满意度调查 end*/
+/*中部 end*/
+
+/*退出登录*/
+
+.logout { position: fixed; width: 200px; height: 50px; line-height: 50px; border-radius: 5px; bottom: 10px; right: 60px; z-index: 999; }
+
+.back { bottom: 20px; right: 60px; }
+/*作业管理*/
+			.homework-tea{height: 963px;}
+			.homework-list {
+				overflow-x: auto;
+				height: 220px;
+				width: 100%;
+			}
+			
+			.homework-list ul {
+				width: 100%;
+				overflow: auto;
+				height: 500px;
+			}
+			
+			.homework-list li {
+				padding: 0px 20px;
+				overflow: hidden;
+				line-height: 70px;
+			}
+			
+			.homework-list li * {
+				line-height: 70px;
+				display: inline-block;
+				vertical-align: top;
+			}
+			
+			
+			.homework-list li .date {
+				margin-right: 50px;
+				display: inline-block;
+				text-align: right;
+				width: 150px;
+			}
+			
+			.homework-list li .clock {
+				margin-right: 15px;
+				vertical-align: middle;
+			}
+			
+			.homework-list li .subject {
+				font-size: 30px;
+				width: 100px;
+				padding-right: 50px;
+				text-align: right;
+			}
+			
+			.homework-list li .time {
+				width: 70px;
+			}
+			
+			.homework-list li .handle {
+				float: right;
+				margin-right: 20px;
+			}
+			
+			.homework-list li .del {
+				color: #FF5961;
+			}
+			
+			.homework-list li:nth-last-of-type(1) {
+				margin: 0;
+			}
+			
+			.homework-list li span {
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+			}
+			
+			.homework-list li i {
+				float: right;
+			}
+			
+			.submit {
+				padding: 14px 44px;
+				background-color: #fff;
+				color: #17533F;
+				border-radius: 10px;
+				line-height: 1;
+				margin: 50px auto 0;
+				width: 200px;
+				text-align: center;
+				font-size: 32px;
+			}
+			
+			p.title {
+				line-height: 90px;
+				font-size: 36px;
+				text-align: left;
+				margin: 0;
+				padding: 0 40px;
+				background: background: rgba(0, 0, 0, .1);
+				text-align: center;
+			}
+			
+			.homework-stu {
+				height: 560px;
+				padding: 0 40px;
+				overflow: auto;
+			}
+			
+			.homework-stu ul {}
+			
+			.homework-stu li {
+				margin-top: 32px;
+				display: inline-block;
+				width: 145px;
+				text-align: center;
+				position: relative;
+			}
+			
+			.stu-name {
+				margin-top: 15px;
+				display: block;
+			}
+			
+			.stu-photo {
+				width: 108px;
+				margin: auto;
+				height: 108px;
+				border-radius: 50%;
+				background-size: cover;
+				background-repeat: no-repeat;
+				background-position: center center;
+			}
+			
+			.stu-statu {
+				position: absolute;
+				top: 0;
+				right: 0;
+				display: inline-block;
+				width: 58px;
+				height: 26px;
+				text-align: center;
+				font-size: 18px;
+				line-height: 26px;
+			}
+			
+			.stu-statu.pass {
+				background-color: #19B8E0;
+			}
+			
+			.stu-statu.nopass {
+				background-color: #EF3B3F;
+			}
+			.homework img.clock{height: 30px;width: 30px;}

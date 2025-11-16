@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<title></title>
+		<style>
+			body{background-color: #fff;}
+			#video,
+			#canvas {
+				margin: 70px auto 30px;
+				display: block;
+				width: 620px;
+				height: 590px;
+				display: block;
+				border: none;
+			}
+
+			#video {
+				-webkit-transform: scaleX(-1);
+				transform: scaleX(-1);
+			}
+
+			.card_tips {
+				font-size: 34px;
+				text-align: center;
+				color: rgba(34, 34, 34, 1);
+			}
+		</style>
+		<script>
+			var aVideo; //摄像头对象
+			var aCanvas; //画布对象
+			var ctx; //画布context
+			$(function(){
+				getCamara();
+				//刷卡事件
+				plus.serialport.ReadCardNo(function(result) {
+					TakePic();
+					var img = aCanvas.toDataURL('image/jpeg', 0.5);
+					parent.SwipeCard(result,img);
+				}, function(result) {
+					layer.msg('刷卡出现未知错误!')
+				});
+			})
+			function getCamara() {
+				aVideo = document.getElementById('video');
+				aCanvas = document.getElementById('canvas');
+
+				ctx = aCanvas.getContext('2d');
+
+				navigator.getUserMedia = navigator.getUserMedia ||
+					navigator.webkitGetUserMedia ||
+					navigator.mozGetUserMedia ||
+					navigator.msGetUserMedia; //获取媒体对象（这里指摄像头）
+				navigator.getUserMedia({
+					video: true
+				}, gotStream, noStream); //参数1获取用户打开权限；参数二成功打开后调用，并传一个视频流对象，参数三打开失败后调用，传错误信息
+			}
+
+			function gotStream(stream) {
+				try {
+					video.src = window.URL.createObjectURL(stream);
+				} catch (error) {
+					video.srcObject = stream;
+				}
+				video.onerror = function() {
+					stream.stop();
+				};
+				stream.onended = noStream;
+				video.onloadedmetadata = function() {
+
+				};
+			}
+
+			function noStream(err) {}
+
+			function TakePic() {
+				ctx.drawImage(aVideo, 0, 0, aVideo.videoWidth, aVideo.videoHeight); //将获取视频绘制在画布上
+			};
+		</script>
+	</head>
+	<body>
+		<video id="video" autoplay width="620px" height="465px"></video>
+		<canvas id="canvas" width="620px" height="465px" style="display: none;"></canvas>
+		<div class="card_tips">请在下方刷卡区域刷卡！</div>
+	</body>
+</html>

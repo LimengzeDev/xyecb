@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	 
+	<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>-->
+	<style>
+		body {
+			background: url(../images/welcome.jpg) no-repeat !important;
+			color: #FFF100 !important;
+			overflow: hidden;
+		}
+		
+		.content {
+			height: 100%;
+			float: left;
+			padding: 40px;
+			width: 100%;
+			position: relative;
+			text-align: center;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow-y: auto;
+			font-weight: bold;
+			line-height: 160px;
+			font-size: 110px;
+			font-family: 宋体, SimSun;
+			background: none;
+			overflow-y: auto;
+			word-wrap: break-word;
+			word-break: break-all;
+		}
+		
+		.quitExam {
+			width: 500px;
+			margin: 0 auto;
+			position: absolute;
+			left: 700px;
+			top: 392px;
+			height: 300px;
+			background-color: rgba(0, 0, 0, 0.7);
+			text-align: center;
+			line-height: 300px;
+			color: white;
+			font-size: 55px;
+		}
+		
+		.foot .btn-navbar {
+			display: block;
+			width: 120px;
+			height: 62px;
+			margin: auto;
+			background-color: #000000;
+			background-color: rgba(0, 0, 0, 0.4);
+			-webkit-border-radius: 60px 60px 0 0;
+			color: #ffffff;
+			text-align: center;
+			line-height: 86px;
+			font-size: 20px;
+			cursor: pointer;
+		}
+		
+		.foot {
+			height: 62px;
+			position: fixed;
+			bottom: 0;
+			width: 100%;
+			z-index: 997;
+		}
+		
+		.btn-index {
+			background: url('images/index.png') no-repeat;
+			position: absolute;
+			right: 32px;
+			bottom: 18px;
+			width: 106px;
+			height: 113px;
+		}
+	</style>
+</head>
+<html>
+
+<body>
+	<div class="content">
+
+	</div>
+	<div class="btn-index"></div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="../js/layer/layer.js"></script>
+	<script type="text/javascript" charset="utf-8">
+		$(function(){
+			InitPage();
+		})
+		function InitPage() {
+			$.ajax({
+				type: "get",
+				url: url + '/api/ecb/api.ashx?action=getEcbMode&type=EcbInfo',
+				data: {
+					"id": placeId
+				},
+				success: function(msg) {
+					if(msg.code) {
+						$(".content ").empty();
+						$(".content ").html(msg.data);
+						if(msg.data) {
+							$.each($(".content ").find('img'), function(i, n) {
+								var src = $(n).attr("src");
+								if(src.indexOf("http") == -1) {
+									src = webUrl + src;
+									$(n).attr("src", src);
+								}
+							});
+							if($(".content")[0].scrollHeight > $(".content")[0].clientHeight){
+								$(".content").css("align-items","flex-start");
+							}
+						}
+						if(msg.obj){
+							$('.btn-index').hide();
+						}
+					}
+				},
+					error:function(){
+						setTimeout(InitPage, 10000);
+					}
+			});
+		}
+	</script>
+</body>
+
+</html>

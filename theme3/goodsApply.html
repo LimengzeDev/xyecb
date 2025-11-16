@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>我的满意度</title>
+    <link href="../js/layui/css/layui.css" rel="stylesheet" />
+    <link href="css/default.css" rel="stylesheet" />
+     
+    <style>
+        /*物品申领 begin*/
+
+        .btn {
+            font-size: 24px;
+        }
+
+        .goodsApply {}
+
+        .goodsApply .blg2 {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white !important;
+        }
+
+        .goodsApply p {
+            font-size: 36px;
+            padding: 30px 0px 30px 40px;
+        }
+
+        .goodsApply-top,
+        .goodsApply-bottom {
+            width: 100%;
+            height: 49%;
+        }
+        /*查找物品列表*/
+
+        .goodsApply-record-selector {
+            position: absolute;
+            z-index: 999;
+            height: 0px;
+            top: 0px;
+            width: 95%;
+            border-radius: 5px;
+            margin: 0 2.5%;
+            overflow: hidden;
+            background-color: white;
+            color: #310B0B;
+        }
+
+        .goodsApply-record-selector .sl-wrap {
+            position: relative;
+            line-height: 60px;
+        }
+
+        .goodsApply-record-selector .s-type .sl-wrap {
+            border-bottom: 1px solid #F98A7A;
+        }
+
+        .goodsApply-record-selector .sl-title {
+            float: left;
+            width: 100px;
+            padding-left: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .goodsApply-record-selector .sl-list {
+            overflow: hidden;
+            padding-left: 10px;
+            padding-right: 110px;
+        }
+
+        .goodsApply-record-selector .confirm {
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            background: transparent;
+            padding: 4px 24px;
+            border-radius: 5px;
+            color: white;
+            border: 1px solid #F98A7A;
+            background-color: #F98A7A;
+        }
+        /*导航nav*/
+
+        .goodsApply-record-selector .navbar {
+            line-height: 24px;
+            padding-top: 10px;
+            display: none;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .goodsApply-record-selector .nav-select-item {
+            position: relative;
+            float: left;
+            height: 30px;
+            line-height: 30px;
+            border: 1px solid #5FB878;
+            background-color: #5FB878;
+            font-size: 14px;
+            vertical-align: top;
+            margin: 0 5px 5px 0;
+            padding: 0 26px 0 4px;
+            cursor: pointer;
+            border-radius: 5px;
+            box-sizing: content-box;
+            color: white;
+        }
+
+        .goodsApply-record-selector .nav-select-item b {
+            float: left;
+        }
+
+        .goodsApply-record-selector .nav-select-item em {
+            display: block;
+            max-width: 70px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-style: normal;
+        }
+
+        .goodsApply-record-selector .nav-select-item i {
+            background: url(images/i-cancel.png) no-repeat 5px;
+            height: 22px;
+            width: 25px;
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        /*通用搜索*/
+
+        .goodsApply-record-selector .g-valueList {
+            overflow: hidden;
+            padding-top: 10px;
+            margin-bottom: 10px;
+            height: 50px;
+        }
+
+        .goodsApply-record-selector .g-valueList li {
+            float: left;
+            _display: inline;
+            width: 140px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid #99E7F1;
+            margin: -1px 10px 10px 0;
+            background-color: #99E7F1;
+            text-align: center;
+            z-index: 1;
+            border-radius: 10px;
+        }
+
+        .goodsApply-record-selector .g-valueList li:hover,
+        .goodsApply-record-selector .g-valueList li.current {
+            position: relative;
+            background-color: #F98A7A;
+            border-color: #F98A7A;
+            color: white;
+            z-index: 5;
+        }
+
+        .goodsApply-record-selector .g-valueList li a {
+            display: block;
+            height: 38px;
+            line-height: 38px;
+            width: 138px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            zoom: 1;
+            font-size: 20px;
+            color: #310B0B;
+        }
+
+        .goodsApply-record-selector .g-valueList li:hover a,
+        .goodsApply-record-selector .g-valueList li.current a {
+            /*border-color: #f60;*/
+            color: white;
+        }
+        /*类型*/
+
+        .goodsApply-record-selector .s-type .extend .sl-list .g-valueList {
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 100px;
+        }
+        /*品牌*/
+
+        .goodsApply-record-selector .s-brand .extend .sl-list .g-valueList {
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 100px;
+        }
+        /*更多*/
+
+        .goodsApply-record-selector .sl-ext {
+            position: absolute;
+            width: 70px;
+            top: 10px;
+            right: 36px;
+        }
+
+        .goodsApply-record-selector .sl-ext .sl-ext-more {
+            display: block;
+            text-align: center;
+            width: 54px;
+            height: 28px;
+            line-height: 26px;
+            padding: 6px 16px;
+            border: 1px solid #F98A7A;
+            background-color: #F98A7A;
+            box-sizing: content-box;
+            border-radius: 5px;
+            color: white;
+        }
+        /*物品列表or申领记录*/
+
+        .goodsApply-top .goodsApply-record-list,
+        .goodsApply-bottom .goodsApply-valueList {
+            height: 335px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .goodsApply-top .goodsApply-record-list::-webkit-scrollbar,
+        .goodsApply-bottom .goodsApply-valueList::-webkit-scrollbar {
+            display: none;
+        }
+
+        .goodsApply-top table,
+        .goodsApply-bottom table {
+            margin: 10px;
+            margin-top: 0;
+            border-collapse: collapse;
+            border: none;
+            width: 100%;
+        }
+
+        .goodsApply-top table {
+            margin-left: 0;
+        }
+
+        .goodsApply-top table th,
+        .goodsApply-bottom table th {
+            border-collapse: collapse;
+            border: none;
+            text-align: left;
+            border-bottom: none;
+            padding: 10px;
+        }
+
+        .goodsApply-top table th {
+            padding-left: 45px;
+        }
+
+        .goodsApply-top table tr,
+        .goodsApply-bottom table tr {
+            cursor: pointer;
+        }
+
+        .goodsApply-top table td,
+        .goodsApply-bottom table td {
+            border-collapse: collapse;
+            border: none;
+            border-bottom: none;
+            padding: 10px;
+            text-align: left;
+            max-width: 1px;
+            word-wrap: break-word;
+        }
+
+        .goodsApply-top table td {
+            padding-left: 45px;
+        }
+
+        .goodsApply-bottom {
+            margin-top: 1.4%;
+        }
+
+        .goodsApply-bottom .nav-tabs {
+            border-bottom: 1px solid #F98A7A;
+            height: 53px;
+            margin: 0px 30px;
+        }
+
+        .goodsApply-bottom .nav-tabs>li {
+            float: left;
+            margin-bottom: -1px;
+        }
+
+        .goodsApply-bottom .nav-tabs>li>a {
+            position: relative;
+            display: block;
+            padding: 12px 25px;
+        }
+
+        .goodsApply-bottom .nav-tabs>li.active>a,
+        .goodsApply-bottom .nav-tabs>li.active>a:hover {
+            cursor: default;
+            background-color: #F98A7A;
+            border-bottom-color: transparent;
+            color: white;
+        }
+        /*申领记录*/
+
+        .goodsApply-bottom .goodsApply-valueList {
+            height: 235px;
+            margin-top: 30px;
+            margin-left: 2%;
+        }
+        /*申领记录详情or申购记录详情*/
+
+        .goodsApply-info,
+        .goodsPurchase-info {
+            height: 700px;
+            overflow-y: auto;
+            display: none;
+            padding: 0 3%;
+            background-color: white;
+            color: #000;
+        }
+
+        .goodsApply-info p,
+        .goodsPurchase-info p {
+            font-size: 36px;
+            padding: 30px 0px 30px 0px;
+            word-wrap: break-word;
+            color: #000000;
+        }
+
+        .goodsApply-info .apply-content .apply-ful,
+        .goodsPurchase-info .apply-content .apply-ful {
+            margin-right: 3%;
+            border-top: 1px solid #7BB29F;
+            padding: 16px 0;
+        }
+
+        .goodsApply-info .apply-content .apply-ful:nth-of-type(1),
+        .goodsPurchase-info .apply-content .apply-ful:nth-of-type(1) {
+            padding-top: 0;
+            border: none;
+        }
+
+        .goodsApply-info .apply-content .apply-ful:nth-of-type(1) label,
+        .goodsPurchase-info .apply-content .apply-ful:nth-of-type(1) label {
+            margin-top: 0;
+        }
+
+        .goodsApply-info table,
+        .goodsPurchase-info table {
+            width: 100%;
+        }
+
+        .goodsApply-info table td,
+        .goodsApply-info table th,
+        .goodsPurchase-info table td,
+        .goodsPurchase-info table th {
+            text-align: left;
+            padding: 10px;
+        }
+
+        .goodsApply-info table td span {
+            max-width: 720px;
+        }
+
+        .goodsApply-info label,
+        .goodsPurchase-info label {
+            display: inline-block;
+            font-weight: 700;
+            margin: 10px 0 10px 6px;
+        }
+        /*物品申领信息*/
+        /*物品申领 end*/
+
+
+    </style>
+</head>
+
+<body class="plus">
+    <div class="content">
+        <div class="head bc">
+
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle bc">
+            <div class="goodsApply">
+                <div class="goodsApply-top">
+                    <p>
+                        物品列表
+                        <button id="btnApply" class="btn">申领物品</button>
+                        <button id="btnFilter" class="btn">查找</button>
+                    </p>
+                    <div class="pr" style="position:relative;">
+                        <div class="goodsApply-record-selector ps">
+                            <div class="g-selectorLine s-type">
+                                <div class="sl-wrap">
+                                    <div class="sl-title">
+                                        <strong>类型：</strong>
+                                    </div>
+                                    <div class="sl-list">
+                                        <div class="navbar clearfix"></div>
+                                    </div>
+                                    <div class="sl-ext">
+                                        <a href="javascript:;" class="sl-ext-more">更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="g-selectorLine s-brand">
+                                <div class="sl-wrap">
+                                    <div class="sl-title">
+                                        <strong>品牌：</strong>
+                                    </div>
+                                    <div class="sl-list">
+                                        <div class="navbar clearfix"></div>
+                                    </div>
+                                    <div class="sl-ext">
+                                        <a href="javascript:;" class="sl-ext-more">更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="g-selectorLine">
+                                <div>
+                                    <button id="btnConfirm" class="button bg confirm">确认</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="goodsApply-record-list">
+                            <table>
+                                <tr>
+                                    <th>物品名称</th>
+                                    <th>类型</th>
+                                    <th>型号</th>
+                                    <th>单位</th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="goodsApply-bottom">
+                    <ul class="nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#">申领记录</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#">申购记录</a>
+                        </li>
+                    </ul>
+                    <div>
+                        <div class="type1">
+                            <div class="goodsApply-valueList">
+                                <table>
+                                    <tr>
+                                        <th>申领单号</th>
+                                        <th>标题</th>
+                                        <th>申领时间</th>
+                                        <th>状态</th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="type2">
+                            <div class="goodsApply-valueList">
+                                <table>
+                                    <tr>
+                                        <th>申购单号</th>
+                                        <th>标题</th>
+                                        <th>申购时间</th>
+                                        <th>状态</th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--物品申领-->
+        </div>
+        <div class="btn-back"></div>
+    </div>
+    <!--点击申领记录显示申领说明-->
+    <div class="goodsApply-info">
+        <p class="title"></p>
+        <div class="data-show-content">
+            <div class="apply-content">
+                <div class="apply-ful">
+                    <label>基本信息：</label>
+                    <div class="apply-text apply-basic"></div>
+                </div>
+
+                <div class="apply-ful">
+                    <label>	申领明细单：</label>
+                    <div class="apply-text apply-detail"></div>
+                </div>
+
+                <div class="apply-ful">
+                    <label>出库明细单：</label>
+                    <div class="apply-text apply-out"></div>
+                </div>
+
+                <div class="apply-ful">
+                    <label>	流程图：</label>
+                    <div class="apply-text apply-flow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--点击申购记录显示申领说明-->
+    <div class="goodsPurchase-info">
+        <p class="title"></p>
+        <div class="data-show-content">
+            <div class="apply-content">
+                <div class="apply-ful">
+                    <label>基本信息：</label>
+                    <div class="apply-text apply-basic"></div>
+                </div>
+
+                <div class="apply-ful">
+                    <label>	申领明细单：</label>
+                    <div class="apply-text apply-detail"></div>
+                </div>
+
+                <div class="apply-ful">
+                    <label>	流程图：</label>
+                    <div class="apply-text apply-flow"></div>
+                </div>
+            </div>
+        </div>
+</body>
+            <script src="../js/jquery-1.11.3.min.js"></script>
+             <script src="../js/layui/layui.js"></script>
+            
+            <script src="../js/config.js"></script>
+            <script src="js/Common.js"></script>
+            <script src="../js/highcharts.js"></script>
+<script type="text/javascript" charset="utf-8">
+    var flow;
+
+    $(function(){
+        lazyimg("images/backimg1.png");
+        RedirectTimer(60000);
+        //注意：选项卡 依赖 element 模块，否则无法进行功能性操作
+        layui.use(['flow', 'element', 'layer'], function () {
+            var element = layui.element;
+            var layer = layui.layer;
+            flow = layui.flow;
+            LoadApplyList();
+            flow.load({
+                elem: '.goodsApply-record-list', //物品申领-物品列表-流加载容器
+                scrollElem: '.goodsApply-record-list', //滚动条所在元素，一般不用填，此处只是演示需要。
+                end: ' ',
+                done: function (page, next) { //执行下一页的回调
+                    getGoods(page, next); //获取物品列表
+                }
+            });
+            flow.load({
+                elem: '.goodsApply-bottom .type2 .goodsApply-valueList', //物品申领-申购记录-流加载容器
+                scrollElem: '.goodsApply-bottom .type2 .goodsApply-valueList', //滚动条所在元素，一般不用填，此处只是演示需要。
+                end: ' ',
+                done: function (page, next) { //执行下一页的回调
+                    getPurchaseList(page, next); //获取物品列表
+                }
+            });
+            //物品申领
+            goodsApply();
+        })
+        //物品申领-确认查找
+        $('#btnConfirm').click(function () {
+            _singleMode = false;
+            _goodSelected = {};
+            _selectedNum = 0;
+            $('.goodsApply-record-list table tr:not(:first)').remove();
+            flow.load({
+                elem: '.goodsApply-record-list', //物品申领-物品列表-流加载容器
+                scrollElem: '.goodsApply-record-list', //滚动条所在元素，一般不用填，此处只是演示需要。
+                end: ' ',
+                done: function (page, next) { //执行下一页的回调
+                    getGoods(page, next); //获取物品列表
+                }
+            });
+            $('#btnFilter').click();
+        });
+
+        //物品申领-申领物品按钮
+        $('#btnApply').click(function () {
+            if (_selectedNum > 0) {
+                var _url = "goodsApply_edit.html?teaname=" + $(".teaname").text() +
+                    "&userId=" + userId;
+                layer.open({
+                    type: 2,
+                    title: false,
+                    shadeClose: false,
+                    move: false,
+                    shift: 2,
+                    area: ['1050px', '730px'],
+                    content: _url,
+                    success: function () {
+                        CleanRedirectTimer();
+                    },
+                    end: function () {
+                        RedirectTimer(60000);
+                    }
+                });
+            } else {
+                layer.msg("请选择要申领的物品！");
+            }
+        });
+
+    })
+    //物品申领-初始化常用变量-点击选中的存值
+    var _singleMode = false;
+    var _goodSelected = {};
+    var _selectedNum = 0;
+
+    //物品申领-初始化常用变量-点击查找后里面选项的存值
+    var _typeSelected = {};
+    var _typeSelectedDepth = 0;
+    var _brandSelected = {};
+    var _brandSelecedDepth = 0;
+
+    //物品申领-点击事件
+    function goodsApply() {
+        //物品报修tabs点击
+        tabs_active(2);
+        $(".goodsApply-bottom .nav-tabs li").click(function () {
+            $(this).addClass("active").siblings().removeClass("active");
+            tabs_active(2);
+        });
+
+        getTypes(); //物品申领-获取类型
+        getBrands(); //物品申领-获取品牌
+
+        //查找按钮
+        $('#btnFilter').click(function () {
+            var filter = $('.goodsApply-record-selector');
+            if (filter.hasClass("exspand")) {
+                filter.removeClass("exspand").stop(true, true).animate({
+                    height: '-00px'
+                }, 300);
+            } else {
+                filter.addClass("exspand").stop(true, true).animate({
+                    height: '380px'
+                }, 300);
+            }
+        });
+
+        //点击查找按钮显示内容里的更多按钮
+        $('.goodsApply-record-selector .sl-ext .sl-ext-more').click(function () {
+            var _obj = $(this).parent().parent();
+            if ($(this).html() == "收起") {
+                _obj.removeClass("extend");
+                $(this).html("更多");
+            } else {
+                //点击更多按钮 判断类型是否少于6个  小于不拉大高度  大于拉大高度
+                var list = _obj.find("div[class='sl-list']").find("ul[depth='1']").find("li").length;
+                if (list > 6) {
+                    _obj.addClass("extend");
+                }
+                $(this).html("收起");
+            }
+        });
+    }
+
+    //物品申领-获取物品列表
+    function getGoods(page, next) {
+        var _data = {
+            "id": columnId,
+            "typeId": _typeSelected[_typeSelectedDepth] ? _typeSelected[_typeSelectedDepth].val() : 0,
+            "brandId": _brandSelected[_brandSelecedDepth] ? _brandSelected[_brandSelecedDepth].val() : 0,
+            "keyword": $('#txtKeywrod').val(),
+            "pageSize": 9,
+            "currentPageIndex": page
+        };
+        $.ajax({
+            url: url + '/api/ecb/api.ashx?action=getGoods&type=WPSL',
+            dataType: "json",
+            data: _data,
+            type: "get",
+            cache: false,
+            success: function (msg) {
+                if (msg && msg.code) {
+                    var checked = true;
+                    $.each(msg.data, function (i, n) {
+                        var _li = $('<tr></tr>').click(function () {
+                            // 判断是否选中
+                            if ($(this).hasClass("blg2")) {
+                                $(this).removeClass("blg2");
+                            } else {
+                                $(this).addClass("blg2");
+                            }
+                            AddOrRemoveSelected(this);
+                        });
+                        var _checkbox = _li.attr("SerialNo", n.SerialNo).attr("GoodName", n.Name).attr("Unit", n.Unit);
+                        _li.append('<td >' + n.Name + '</td>');
+                        _li.append('<td >' + n.TypeName + '</td>');
+                        _li.append('<td >' + n.BrandName + '</td>');
+                        _li.append('<td >' + n.Unit + '</td>');
+                        $('.goodsApply-record-list table').append(_li);
+
+                    });
+                    //执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+                    //pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+                    next("", false);
+                    if (page < msg.pageCount) {
+                        $(".layui-flow-more a cite").addClass("active");
+                        next("", page < msg.pageCount);
+                    }
+                } else {
+                    next("", false);
+                }
+            },
+            error: function () {
+                next("", false);
+            }
+        });
+    };
+
+    //物品申领-点击列表信息初始化常用变量
+    function AddOrRemoveSelected(obj) {
+        var $o = $(obj);
+        // 物品编号
+        var SerialNo = $o.attr("SerialNo")
+        // 物品名称
+        var GoodName = $o.attr("GoodName")
+        // 单位
+        var Unit = $o.attr("Unit");
+
+        // 当前选中，点击后移除
+        if ($o.hasClass("blg2")) {
+            if (_singleMode) {
+                _goodSelected = {};
+                _selectedNum = 0;
+            }
+            // 添加
+            _goodSelected[SerialNo] = {
+                "SerialNo": SerialNo,
+                "GoodName": GoodName,
+                "Unit": Unit
+            }
+            _selectedNum++;
+        } else {
+            if (_singleMode) {
+                _goodSelected = {};
+                _selectedNum = 0;
+            } else {
+                delete _goodSelected[SerialNo];
+                _selectedNum--;
+            }
+        }
+    };
+
+    //物品申领-获取申领记录
+    function getApplyList(page, next) {
+        $.ajax({
+            type: "get",
+            url: url + '/api/ecb/api.ashx?action=getApply&type=WPSL',
+            data: {
+                id: userId,
+                pageSize: 9,
+                currentPageIndex: page
+            },
+            dataType: "json",
+            cache: false,
+            success: function (result) {
+                if (result && result.code) {
+                    $.each(result.data, function (i, n) {
+                        var _li = $('<tr></tr>').click(function () {
+                            GetgoodsApplyDetail(n.ApplyNo)
+                            layer.open({
+                                type: 1,
+                                content: $('.goodsApply-info'),
+                                area: ['1000px', '700px'],
+                                shadeClose: true,
+                                anim: 2,
+                                title: false,
+                                closeBtn: 0,
+                                move: true
+                            });
+                        });
+                        _li.append('<td>' + n.ApplyNo + '</td>');
+                        _li.append('<td>' + n.Title + '</td>');
+                        _li.append('<td>' + new Date(n.ApplyTime).Format("yyyy年MM月dd日") + '</td>');
+                        _li.append('<td>' + n.Status + '</td>');
+                        $('.goodsApply-bottom .type1 .goodsApply-valueList table').append(_li);
+                    });
+                    //执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+                    //pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+                    next("", page < result.pageCount);
+                    if (page < result.pageCount) {
+                        $(".layui-flow-more a cite").addClass("active");
+                    }
+                } else {
+                    next("", false);
+                }
+            },
+            error: function () {
+                next("", false);
+            }
+        });
+    };
+
+    //物品申领-获取申领详情
+    function GetgoodsApplyDetail(id) {
+        $.ajax({
+            type: "get",
+            url: url + '/api/ecb/api.ashx?action=getApplyShow&type=WPSL',
+            data: {
+                "id": id
+            },
+            dataType: "json",
+            success: function (msg) {
+                if (msg) {
+                    $('.goodsApply-info .title').html(msg.title);
+                    $('.goodsApply-info .apply-basic').html(msg.basic);
+                    $('.goodsApply-info .apply-detail').html(msg.detailed);
+                    $('.goodsApply-info .apply-out').html(msg.output);
+                    $('.goodsApply-info .apply-flow').html(msg.flow);
+                } else {
+                    layer.msg("非法的参数！", {
+                        time: 1000,
+                        end: function () {
+                            closeWindow();
+                        }
+                    });
+                }
+            }
+        });
+    };
+
+    //物品申领-获取申购记录
+    function getPurchaseList(page, next) {
+        $.ajax({
+            type: "get",
+            url: url + '/api/ecb/api.ashx?action=getPurchase&type=WPSL',
+            data: {
+                id: userId,
+                pageSize: 9,
+                currentPageIndex: page
+            },
+            dataType: "json",
+            cache: false,
+            success: function (result) {
+                if (result && result.code) {
+                    $.each(result.data, function (i, n) {
+                        var _li = $('<tr></tr>').click(function () {
+                            GetgoodsPurchaseDetail(n.PurchaseNo)
+                            layer.open({
+                                type: 1,
+                                content: $('.goodsPurchase-info'),
+                                area: ['1000px', '700px'],
+                                shadeClose: true,
+                                anim: 2,
+                                title: false,
+                                closeBtn: 0,
+                                move: true
+                            });
+                        });
+                        _li.append('<td>' + n.PurchaseNo + '</td>');
+                        _li.append('<td>' + n.Title + '</td>');
+                        _li.append('<td>' + new Date(n.CreateTime).Format("yyyy年MM月dd日") + '</td>');
+                        _li.append('<td>' + n.Status + '</td>');
+                        $('.goodsApply-bottom .type2 .goodsApply-valueList table').append(_li);
+                    });
+                    //执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+                    //pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+                    next("", page < result.pageCount);
+                    if (page < result.pageCount) {
+                        $(".layui-flow-more a cite").addClass("active");
+                    }
+                } else {
+                    next("", false);
+                }
+            },
+            error: function () {
+                next("", false);
+            }
+        });
+    };
+
+    //物品申领-获取申购详情
+    function GetgoodsPurchaseDetail(id) {
+        $.ajax({
+            type: "get",
+            url: url + '/api/ecb/api.ashx?action=getPurchaseShow&type=WPSL',
+            data: {
+                "id": id
+            },
+            dataType: "json",
+            success: function (msg) {
+                if (msg) {
+                    $('.goodsPurchase-info .title').html(msg.title);
+                    $('.goodsPurchase-info .apply-basic').html(msg.basic);
+                    $('.goodsPurchase-info .apply-detail').html(msg.detailed);
+                    $('.goodsPurchase-info .apply-flow').html(msg.flow);
+                } else {
+                    layer.msg("非法的参数！", {
+                        time: 1000,
+                        end: function () {
+                            closeWindow();
+                        }
+                    });
+                }
+            }
+        });
+    };
+
+    //物品申领-创建筛选项容器
+    function createSearchItemCotainer(depth) {
+        return $('<ul></ul>').addClass("g-valueList").attr("depth", depth);
+    };
+
+    function createSearchItem(pId) {
+        return $('<li></li>').attr("pId", pId);
+    };
+
+    function createTypeItemA(id, name, depth) {
+        return $('<a href="javascript:void(0);" title="' + name + '"></a>').attr("depth", depth).val(id).html(name).click(function () {
+            var _selectedType = $(this);
+            var _exists = false;
+            if (_typeSelected[depth]) {
+                if (_typeSelected[depth].val() == id) {
+                    _exists = true;
+                }
+                _typeSelected[depth].remove();
+            }
+            _typeSelected[depth] = createTypeSelectedItem(id, name, depth).appendTo('.goodsApply-record-selector .s-type .navbar');
+            _typeSelectedDepth = depth;
+            $('.goodsApply-record-selector .s-type .navbar').show();
+            // 找下一级
+            var _ul_next = $('.goodsApply-record-selector .s-type .g-valueList[depth="' + (depth + 1) + '"]');
+            var _li_next = _ul_next.find('li').hide().end().find('li[pid="' + id + '"]');
+            if (_li_next && _li_next.length > 0) {
+                _selectedType.parent().siblings('li').removeClass("current").end().parent().hide();
+                _ul_next.show();
+                _li_next.show();
+            } else {
+                _selectedType.parent().siblings('li').removeClass("current").end().addClass("current");
+            }
+        });
+    };
+
+    function createBrandItemA(id, name, depth) {
+        return $('<a href="javascript:void(0);" title="' + name + '"></a>').val(id).html(name).click(function () {
+            var _selectedBrand = $(this);
+            var _exists = false;
+            if (_brandSelected[depth]) {
+                if (_brandSelected[depth].val() == id) {
+                    _exists = true;
+                }
+                _brandSelected[depth].remove();
+            }
+            _brandSelected[depth] = createBrandSelectedItem(id, name, depth).appendTo('.goodsApply-record-selector .s-brand .navbar');
+            _brandSelecedDepth = depth;
+            $('.goodsApply-record-selector .s-brand .navbar').show();
+            // 找下一级
+            var _ul_next = $('.goodsApply-record-selector .s-brand .g-valueList[depth="' + (depth + 1) + '"]');
+            var _li_next = _ul_next.find('li').hide().end().find('li[pid="' + id + '"]');
+            if (_li_next && _li_next.length > 0) {
+                _selectedBrand.parent().siblings('li').removeClass("current").end().parent().hide();
+                _ul_next.show();
+                _li_next.show();
+            } else {
+                // 子节点为空
+                _selectedBrand.parent().siblings('li').removeClass("current").end().addClass("current");
+            }
+        });
+    };
+
+    function createTypeSelectedItem(id, name, depth) {
+        return $('<a href="javascript:void(0);" title="' + name + '"><b>类型：</b><em>' + name + '</em><i></i></a>').attr("depth", depth).val(id).addClass("nav-select-item").click(function () {
+            // 移除下级
+            $.each(_typeSelected, function (i, n) {
+                if (i >= depth) {
+                    n.remove();
+                    delete _typeSelected[i];
+                }
+            });
+            $('.goodsApply-record-selector .s-type .g-valueList').hide();
+            depth = depth - 1;
+            if (depth > 0) {
+                _typeSelectedDepth = depth;
+                var _ul_next = $('.goodsApply-record-selector .s-type .g-valueList[depth="' + (depth + 1) + '"]');
+                var _li_next = _ul_next.find('li').removeClass("current").hide().end().find('li[pid="' + _typeSelected[depth].val() + '"]');
+                _ul_next.show();
+                _li_next.show();
+            } else {
+                _typeSelectedDepth = 0;
+                $('.goodsApply-record-selector .s-type .navbar').hide();
+                $('.goodsApply-record-selector .s-type .g-valueList[depth="1"]').show().find('li').removeClass("current").show();
+            }
+        });
+    };
+
+    function createBrandSelectedItem(id, name, depth) {
+        return $('<a href="javascript:void(0);" title="' + name + '"><b>品牌：</b><em>' + name + '</em><i></i></a>').attr("depth", depth).val(id).addClass("nav-select-item").click(function () {
+            // 移除下级
+            $.each(_brandSelected, function (i, n) {
+                $('.goodsApply-record-selector .s-brand .g-valueList[depth="' + i + '"]').hide();
+                if (i >= depth) {
+                    n.remove();
+                    delete _brandSelected[i];
+                }
+            });
+            $('.goodsApply-record-selector .s-brand .g-valueList').hide();
+            depth = depth - 1;
+            if (depth > 0) {
+                _brandSelecedDepth = depth;
+                var _ul_next = $('.goodsApply-record-selector .s-brand .g-valueList[depth="' + (depth + 1) + '"]');
+                var _li_next = _ul_next.find('li').removeClass("current").hide().end().find('li[pid="' + _brandSelected[depth].val() + '"]');
+                _ul_next.show();
+                _li_next.show();
+            } else {
+                _brandSelecedDepth = 0;
+                $('.goodsApply-record-selector .s-brand .navbar').hide();
+                $('.goodsApply-record-selector .s-brand .g-valueList[depth="1"]').show().find('li').removeClass("current").show();
+            }
+        });
+    };
+
+    //物品申领-获取类型
+    function getTypes() {
+        $.ajax({
+            url: url + '/api/ecb/api.ashx?action=getGoodTypes&type=WPSL',
+            dataType: "json",
+            data: {
+                "id": columnId
+            },
+            type: "get",
+            cache: false,
+            success: function (msg) {
+                if (msg && msg.code) {
+                    var _container = {};
+                    $.each(msg.data, function (i, n) {
+                        if (!_container[n.TypeDepth]) {
+                            _container[n.TypeDepth] = createSearchItemCotainer(n.TypeDepth).appendTo('.goodsApply-record-selector .s-type .sl-wrap .sl-list').hide();
+                        }
+                        createSearchItem(n.ParentId).append(createTypeItemA(n.Id, n.TypeName, n.TypeDepth)).appendTo(_container[n.TypeDepth]).hide();
+                    });
+                    // 显示一级列表
+                    _container[1].show().find('li').show();
+                }
+            }
+        });
+    };
+
+    //物品申领-获取品牌
+    function getBrands() {
+        $.ajax({
+            url: url + '/api/ecb/api.ashx?action=getGoodBrands&type=WPSL',
+            dataType: "json",
+            data: {
+                "id": columnId
+            },
+            type: "get",
+            cache: false,
+            success: function (msg) {
+                if (msg && msg.code) {
+                    var _container = {};
+                    $.each(msg.data, function (i, n) {
+                        if (!_container[n.BrandDepth]) {
+                            _container[n.BrandDepth] = createSearchItemCotainer(n.BrandDepth).appendTo('.goodsApply-record-selector .s-brand .sl-wrap .sl-list').hide();
+                        }
+                        createSearchItem(n.ParentId).append(createBrandItemA(n.Id, n.BrandName, n.BrandDepth)).appendTo(_container[n.BrandDepth]).hide();
+                    });
+                    // 显示一级列表
+                    _container[1].show().find('li').show();
+                }
+            }
+        });
+    };
+
+    function LoadApplyList() {
+        $(".goodsApply-bottom .type1 .goodsApply-valueList tr:gt(0)").remove();
+        flow.load({
+            elem: '.goodsApply-bottom .type1 .goodsApply-valueList', //物品申领-申领记录-流加载容器
+            scrollElem: '.goodsApply-bottom .type1 .goodsApply-valueList', //滚动条所在元素，一般不用填，此处只是演示需要。
+            end: ' ',
+            done: function (page, next) { //执行下一页的回调
+                getApplyList(page, next); //获取物品列表
+            }
+        });
+    }
+
+    function tabs_active(type) {
+        switch ($(".goodsApply-bottom .nav-tabs li.active a").text()) {
+            case "申领记录":
+                $(".goodsApply-bottom .type1").css({
+                    "display": "block"
+                }).siblings().css({
+                    "display": "none"
+                });
+                break;
+            case "申购记录":
+                $(".goodsApply-bottom .type2").css({
+                    "display": "block"
+                }).siblings().css({
+                    "display": "none"
+                });
+                break;
+            default:
+                break;
+        }
+
+    }
+     
+</script>
+
+</html>

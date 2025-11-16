@@ -1,0 +1,376 @@
+/*中部样式 begin*/
+
+
+/*新闻*/
+
+.middle-news {
+	width: 100%;
+	height: 530px;
+	overflow: hidden;
+}
+
+.middle-news .swiper-slide {
+	text-align: center;
+	width: 100%;
+	background-color: #000;
+}
+
+.middle-news .swiper-slide img {
+	height: 100%;
+	width: 100%;
+}
+
+.middle-news .mask {
+	height: 60px;
+	width: 100%;
+	position: absolute;
+	bottom: 0;
+	overflow: hidden;
+	background: rgba(0, 0, 0, 0.7);
+}
+
+.mask li {
+	line-height: 60px;
+	font-size: 24px;
+}
+
+.mask li:nth-of-type(1) {
+	float: left;
+	overflow: hidden;
+	white-space: nowrap;
+	word-break: break-all;
+	text-overflow: ellipsis;
+	margin-left: 10px;
+}
+
+.mask li:nth-of-type(2) {
+	float: right;
+	margin-right: 10px;
+}
+
+.redflag {
+	background: url(../images/redflag.png) no-repeat left top;
+	background-size: 100% 100%;
+	width: 230px;
+	height: 230px;
+	position: absolute;
+	z-index: 2;
+	top: 0;
+}
+
+.middle-middle {
+	overflow: hidden;
+}
+
+.middle-middle-left,
+.middle-middle-right {
+	width: 50%;
+	float: left;
+	height: 315px;
+	border-bottom: 1px solid #7BB29F;
+}
+
+.middle-middle-left {
+	border-right: 1px solid #7BB29F;
+	padding: 40px 0 0 25px;
+}
+
+
+/* 考勤 */
+
+.attence {}
+
+.attence ul {
+	overflow: auto;
+}
+
+.attence li {
+	float: left;
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	color: #276852;
+	text-align: center;
+	margin-right: 30px;
+	background-color: #fff;
+}
+
+.attence li:last-child {
+	margin: 0;
+}
+
+.attence li .num {
+	font-size: 40px;
+	font-weight: bold;
+	margin-top: 15px;
+}
+
+.attence li .desc {
+	font-size: 19px;
+}
+
+.attence li .warning {
+	color: red;
+}
+
+
+/*班主任 班长 班训*/
+
+.teacherAndMonitor {
+	font-size: 26px;
+	margin-top: 36px;
+}
+
+.teacherAndMonitor .classHeader {
+	display: inline-block;
+	margin-right: 30px;
+}
+
+.teacherAndMonitor .classMonitor {
+	display: inline-block;
+}
+
+.classDesc {
+	color: #00CFA1;
+	font-size: 30px;
+	margin-top: 24px;
+	font-weight: bold;
+}
+
+.middle-top-middle {
+	width: 610px;
+	height: 358px;
+}
+
+.middle-top-right {
+	padding-left: 10px;
+	padding-top: 20px;
+}
+
+
+/*上下课程*/
+
+.subject {
+	list-style: inherit;
+	padding: 17px 60px;
+}
+
+.subject li {
+	list-style-type: disc;
+	font-size: 28px;
+	padding: 17px 0;
+}
+
+.subject li.nowSubject,
+.subject li.finishClass {
+	color: #00CFA1;
+}
+
+
+/*校务日志*/
+
+.classCompare {
+	padding-top: 26px;
+}
+
+.classCompare .title {
+	text-align: center;
+	font-size: 40px;
+	color: #C3F8E6;
+	margin-bottom: 46px;
+}
+
+.scrollbar {
+	width: auto;
+	height: 200px;
+	overflow-y: auto;
+	margin-top: -25px;
+	margin-bottom: 40px;
+}
+
+.tab-schoollog {
+	margin: auto;
+	border-collapse: collapse;
+	color: #BBEFDE;
+	font-size: 28px;
+	width: 950px;
+}
+
+.tab-schoollog tr {
+	width: 100%;
+	height: 1px;
+	background-image: linear-gradient(to right, #7D7D7D 0%, #7D7D7D 50%, transparent 50%);
+	background-position: 0 100%;
+	background-size: 15px 1px;
+	background-repeat: repeat-x;
+}
+
+.tab-schoollog td {
+	width: 33.333%;
+	padding: 25px 0 10px 0;
+}
+
+.tab-schoollog td.align-center {
+	text-align: center;
+}
+
+.tab-schoollog td.align-right {
+	text-align: right;
+}
+
+.tab-schoollog span {
+	color: #FDC20C;
+	margin-left: 5px;
+}
+
+
+/*值日生,留言板,表扬*/
+
+.middle-bottom-right-content {
+	overflow: hidden;
+}
+
+.taps {
+	margin: auto;
+	font-size: 40px;
+	color: #C3F8E6;
+	overflow: hidden;
+	text-align: center;
+	border-top: 1px solid #7BB29F;
+	padding-top: 20px;
+}
+
+.taps div {
+	display: inline-block;
+	text-align: center;
+	padding: 0 25px;
+}
+
+.taps div.sel {
+	color: #F6FF00;
+}
+
+
+/* 值日 */
+
+.onduty {
+	width: 450px;
+	margin: auto;
+	margin-top: 30px;
+}
+
+.onduty li {
+	display: inline-block;
+	width: 33.333%;
+	font-size: 30px;
+	color: rgba(187, 239, 222, 1);
+	padding: 20px 0;
+	text-align: center;
+}
+
+.no-weisheng {
+	width: 190px;
+	height: 177px;
+	margin: auto;
+	background-image: url(../images/weisheng.png);
+	background-repeat: no-repeat;
+	margin-top: 40px;
+	text-align: center;
+	font-size: 26px;
+	color: #BBEFDE;
+	padding-top: 130px;
+}
+
+
+/* 留言板 */
+
+.msgs {
+	padding: 0;
+}
+
+.msgs li {
+	margin-top: 40px;
+	position: relative;
+}
+
+.msgs li .photo {
+	width: 130px;
+	height: 130px;
+	border-radius: 50%;
+	position: relative;
+	margin: 0 43px;
+	overflow: hidden;
+}
+
+.msgs li .stuName {
+	text-align: center;
+	margin-top: 10px;
+}
+
+.msgs li .Count {
+	position: absolute;
+	top: -5px;
+	left: 130px;
+	display: inline-block;
+	background: rgba(246, 126, 13, 1);
+	padding: 3px 10px;
+	border-radius: 17px;
+	font-size: 26px;
+}
+
+.no-liuyan {
+	width: 224px;
+	height: 171px;
+	margin: auto;
+	background-image: url(../images/liuyan.png);
+	margin-top: 40px;
+	text-align: center;
+	font-size: 26px;
+	color: #BBEFDE;
+	padding-top: 130px;
+}
+
+
+/* 表扬 */
+
+.praise {
+	margin-top: 40px;
+}
+
+.praise li {
+	float: left;
+}
+
+.praise li .photo {
+	width: 130px;
+	height: 130px;
+	border-radius: 50%;
+	position: relative;
+	margin: 0 42px;
+	overflow: hidden;
+}
+
+.praise .stuName {
+	color: #fff;
+	line-height: 150%;
+	text-align: center;
+}
+
+.praise .praiseName {
+	text-align: center;
+	color: #FDC20C;
+	font-size: 26px;
+}
+
+.no-praise {
+	width: 300px;
+	height: 175px;
+	margin: auto;
+	background-image: url(../images/biaoyang.png);
+	background-size: 100% 100%;
+	background-position: center;
+	text-align: center;
+	font-size: 26px;
+	color: #BBEFDE;
+	padding-top: 130px;
+}

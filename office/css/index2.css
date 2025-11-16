@@ -1,0 +1,78 @@
+/*中部样式 begin*/
+.middle {
+	padding: 40px 70px;
+		background: rgba(255, 255, 255, .7)!important;
+}
+.tea-list{height: 650px;overflow: auto;margin-right: -60px;}
+.tea-list li{width: 500px; float: left;padding: 25px 20px;background-color: #1290F7;margin-right: 60px;margin-bottom: 35px;}
+.tea-left {
+	width: 180px;
+	height: 240px;
+	text-align: center;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+}
+
+.tea-left img {
+	height: 100%;
+}
+
+.tea-right {
+	width: 250px;
+	height: 180px;
+	padding-top: 20px;
+	font-size: 26px;
+	line-height: 1.5em;
+}
+
+.tea-right .row {
+	height:75px;
+	display: flex;
+	align-items: flex-start
+}
+
+.tea-right .row:last-child {
+	line-height: 45px;
+}
+
+.tea-right .row .row-title {
+	vertical-align: top;
+	margin-right: 25px;
+	white-space: nowrap;
+}
+
+.name {
+	font-size: 28px;
+	font-weight: bold;
+}
+
+.status {
+	width: 140px;
+	height: 45px;
+	border-radius: 10px;
+	text-align: center;
+	line-height: 45px;
+}
+
+.tea-bottom {
+	display: flex;
+	justify-content: space-between;
+}
+
+.tea-bottom .item {
+	width:500px;
+	height:100px;
+	line-height: 100px;
+	color: #fff;
+	font-size: 32px;
+	background-color: #2DC18F;
+	border-radius: 15px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.tea-bottom .item img {
+	margin-right: 20px;
+}

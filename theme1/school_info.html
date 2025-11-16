@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<link href="css/default.css" rel="stylesheet" />
+	<style>
+		.middle {
+			background: linear-gradient(0deg, #2075de 0%, #17afe1 100%);
+			;
+			border-radius: 12px;
+			padding: 80px 80px 0 80px;
+		}
+
+		.title {
+			line-height: 100px;
+			font-size: 60px;
+			text-align: center;
+		}
+
+		.school-motto-title {
+			color: rgba(253, 194, 12, 1);
+			font-size: 32px;
+			text-align: center;
+			padding:75px 15px;
+			color: #000000;
+		}
+
+		.school-desc {
+			overflow-y: auto;
+			line-height: 1.5;
+			letter-spacing: 2.4px;
+			font-size: 24px;
+			font-family: Microsoft YaHei, Microsoft YaHei-Regular;
+			overflow-x: hidden;
+			    height: 490px;
+				color: #000000;
+		}
+
+		.school-desc pre {
+			white-space: normal;
+		}
+	</style>
+</head>
+<html>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school fl"></div>
+					<div class="head-right fr">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-place"></div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="title school-name">学校简介</div>
+				<div class="school-motto-title">
+
+				</div>
+				<div class="school-desc">
+
+				</div>
+			</div>
+			<div class="back tc">
+				返回上一级
+				<div class="back-img"></div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script>
+			$(function() {
+				GetSchoolInfo()
+			})
+			//获取学校信息
+			function GetSchoolInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.school-name').html(msg.obj+'&nbsp;&nbsp;学校简介');
+							$('.school-desc').html(msg.obj1.stripHTML());
+							$('.school-motto-title').html(msg.obj2);
+						}
+					}
+				});
+			}
+			//获取视频
+		</script>
+	</body>
+</html>

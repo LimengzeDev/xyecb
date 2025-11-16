@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班级评比</title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			/*透明背景*/
+			
+			.bbcr1 {
+				background-color: rgba(0, 0, 0, 0.2);
+			}
+			
+			i {
+				font-style: normal;
+			}
+			
+			.general-log {
+				border-radius: 5px;
+				overflow: auto;
+			}
+			
+			.general-log p {
+				font-size: 36px;
+				padding: 30px 0px 30px 40px;
+			}
+			
+			p.title .submit {
+				padding: 11px 62px;
+				background-color: #fff;
+				color: #17533F;
+				float: right;
+				border-radius: 10px;
+				line-height: 1;
+				margin-right: 3%;
+			}
+			
+			.duty-list {
+				height: 1340pxpx;
+				overflow: hidden;
+				overflow-y: auto;
+				margin: 42px 52px 0 58px;
+			}
+			
+			.duty-list ul {
+				overflow: hidden;
+				-webkit-user-select: none;
+			}
+			
+			.duty-list ul li {
+				float: left;
+				display: flex;
+				width: 100%;
+			}
+			/*奇数行*/
+			
+			.duty-list ul li:nth-child(odd) {
+				background: #2F6553;
+			}
+			/*偶数行*/
+			
+			.duty-list ul li:nth-child(even) {
+				background: #3A6D5C;
+			}
+			
+			.duty-date {
+				width: 248px;
+				padding: 28px 0;
+				border-right: 1px solid #FFFFFF;
+				text-align: center;
+			}
+			
+			.duty-user {
+				padding: 28px 0;
+				padding-left: 54px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="general-log">
+					<p class="title">
+						值日列表
+						<span id="btnAdd" class="submit" style="display: none;">新增</span>
+					</p>
+					<div class="duty-list">
+						<ul></ul>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+					<script src="../js/jquery-1.11.3.min.js"></script>
+					
+					<script src="../js/config.js"></script>
+					<script src="js/Common.js"></script>
+					<script src="../js/layui/layui.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+			var flow;
+			var _classId;
+			$(function(){
+				//教师
+				if(localStorage.getItem("userId") && localStorage.getItem("userType") == "tea") {
+					_classId=classid;
+				} else if(localStorage.getItem("userId") && localStorage.getItem("userType") == "stu") {
+					_classId=classId_stu;
+				}
+				lazyimg("images/backimg.jpg");
+				RedirectTimer(60000);
+				canAdd();
+				$("body").on("click", function(e) {
+					//刷新登陆时间
+					var loginTime = localStorage.getItem("loginTime");
+					if(loginTime) {
+						localStorage.setItem("loginTime", new Date());
+					}
+				})
+				layui.use(['flow', 'element', 'layer'], function() {
+					flow = layui.flow;
+					$(".duty-list ul").empty();
+					flow.load({
+						elem: '.duty-list', //物品报修-流加载容器
+						scrollElem: '.duty-list', //滚动条所在元素，一般不用填，此处只是演示需要。
+						end: ' ',
+						done: function(page, next) { //执行下一页的回调
+							getDutyList(page, next); //获取报修列表
+						}
+					});
+				});
+
+			})
+
+			function getDutyList(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=Duty',
+					data: {
+						action: "getDutyList",
+						classId: _classId,
+						pageSize: 10,
+						currentPageIndex: page
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result && result.code) {
+							$.each(result.data, function(i, n) {
+								var _li = $('<li></li>');
+								_li.append('<div class="duty-date">' + n.DutyTime + '</div>');
+								_li.append('<td class="duty-user">' + n.DutyUsers + '</td>');
+								$('.duty-list ul').append(_li);
+							});
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < result.pageCount);
+							if(page < result.pageCount) {
+								$(".layui-flow-more a cite").addClass("active");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			};
+
+			function canAdd() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=Duty',
+					data: {
+						action: "CanAdd",
+						classId: _classId,
+						userId: userId,
+					},
+					dataType: "json",
+					success: function(result) {
+						if(result && result.code) {
+							$('#btnAdd').show();
+							$('#btnAdd').click(function() {
+								location.href = "duty-edit.html";
+							})
+						}
+					}
+				})
+			}
+			 
+		</script>
+	</body>
+
+</html>

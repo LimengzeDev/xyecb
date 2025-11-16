@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>流动红旗</title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			ul.redflag-content {
+				overflow-y: auto;
+				margin: 13px 14px;
+				margin-bottom: 0;
+				height: 830px;
+			}
+			
+			ul.redflag-content li {
+				height: 199px;
+				margin: 15px 0;
+				float: left;
+				position: relative;
+				text-align: center;
+			}
+			
+			.redflag_bg {
+				background: url(images/redflag-bg.png) no-repeat;
+				background-size: 100% 100%;
+				width: 100%;
+				height: 100%;
+			}
+			
+			.className {
+				font-size: 24px;
+				width: 45px;
+				margin-top: 30px;
+				color: #F0FF00;
+				height: auto;
+				word-wrap: break-word;
+				word-break: break-all;
+				overflow: hidden;
+				display: inline-block;
+				text-align: center;
+				line-height: 140%;
+			}
+			
+			.className b {
+				font-weight: 400;
+				margin-left: -7px;
+				display: inline-block;
+				width: 60px;
+				font-size: 18px;
+			}
+			
+			.ident {
+				position: absolute;
+				color: #FFBA00;
+				width: 19px;
+				font-size: 16px;
+				top: 65px;
+				right: 50px;
+			}
+			
+			@media (min-width: 1200px) {
+				ul.redflag-content {
+					/*height: 538px;*/
+					height: 48.61vh;
+				}
+				ul.redflag-content li {
+					height: 20.139vh;
+					padding: 0 13px;
+				}
+				.className {
+					/*font-size: 34px;*/
+					font-size: 1.40625vw;
+					/*width: 65px;*/
+					width: 2.734375vw;
+					/*margin-top: 36px;*/
+					margin-top: 3.333vh;
+				}
+				.className b {
+					width: 3.828125vw;
+					font-size: 1.09375vw;
+				}
+				.ident {
+					/*font-size: 20px;*/
+					font-size: 0.9375vw;
+					/*top: 90px;*/
+					top: 7.333vh;
+					/*right: 65px;*/
+					right: 3.5vw;
+				}
+			}
+			/*@media (min-width: 1200px) {
+				ul.redflag-content {
+					height: 538px;
+				}
+				ul.redflag-content li {
+					height: 258px;
+				}
+				.className {
+					font-size: 34px;
+					width: 65px;
+					margin-top: 36px;
+				}
+				.className b {
+					width: 77px;
+					width: 4.01vw;
+					font-size: 24px;
+				}
+				.ident {
+					font-size: 20px;
+					top: 90px;
+					right: 65px;
+				}
+			}*/
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+						<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+				
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>流动红旗</span>
+				</div>
+				<ul class="redflag-content middle-content">
+					<!--<li>
+						<span class="className">三（1）班</span>
+						<span class="ident">流动红旗</span>
+					</li>-->
+				</ul>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+
+			$(function(){
+				lazyimg("images/backimg.png");
+
+				GetRedFlag_Grade();
+
+				RedirectTimer(30000);
+			})
+
+			function GetRedFlag_Grade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					data: {
+						"action": "GetRedFlag_Grade",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if(msg.code) {
+							$(".tea-content").html("");
+
+							$.each(msg.obj, function(i) {
+								$.each(msg.obj[i].childs, function(j) {
+									var li = $("<li class='col-lg-2 col-xs-4'></li>");
+									//例如：（1）班，拆分出（1） 重新赋予样式保证对齐
+									var b = msg.obj[i].childs[j].name.substring(msg.obj[i].childs[j].name.indexOf('（'), msg.obj[i].childs[j].name.indexOf('）') + 1);
+									var split = msg.obj[i].childs[j].name.split(b);
+									li.append('<div class="redflag_bg"></div>');
+									li.find('.redflag_bg').append('<div class="className">' + split[0] + "<b>" + b + "</b>" + split[1] + '</div>');
+									li.append('<div class="ident">流动红旗</div>');
+									$(".redflag-content").append(li);
+								});
+							});
+						}
+					}
+				});
+			}
+
+			 
+		</script>
+	</body>
+
+</html>

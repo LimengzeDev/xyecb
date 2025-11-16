@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<title>首页</title>
+		<style>
+			.middle {
+				height: 734px;
+			}
+
+			.sweet-alert h2 {
+				line-height: 1.5;
+			}
+
+			.sweet-alert {
+				margin-left: -170px;
+			}
+
+			.middle {
+				display: flex;
+				justify-content: space-between;
+			}
+
+			.news-container {
+				width: 864px;
+				height: 646px;
+				margin: 70px 55px 0 55px;
+				overflow: hidden;
+				position: relative;
+			}
+
+			.swiper-slide img {
+				height: 485px;
+				width: 100%;
+			}
+
+			.swiper-slide .mask {
+				margin-top: 30px;
+				text-align: left;
+				color: #000000;
+				letter-spacing: 1px;
+				font-size: 26px;
+				line-height: 1.4em;
+			}
+
+			.swiper-container-horizontal>.swiper-pagination-bullets {
+				bottom: 180px;
+				width: auto;
+				right: 20px;
+				left: auto;
+			}
+
+			.swiper-pagination-bullet {
+				width: 20px;
+				height: 20px;
+				opacity: .2;
+			}
+
+			.swiper-pagination-bullet-active {
+				opacity: 0.2;
+			}
+
+			.content {
+				margin-top: 20px;
+				color: #888888;
+			}
+
+			.area {
+				width: 720px;
+				height: 354px;
+				display: flex;
+				justify-content: space-around;
+				align-items: center;
+				flex-wrap: wrap;
+				position: relative;
+				letter-spacing: 2px;
+			}
+
+			.daoxiao {
+				background: url(images/daoxiao.jpg) no-repeat;
+			}
+
+			.lixiao {
+				margin-top: 25px;
+				background: url(images/lixiao.jpg) no-repeat;
+			}
+
+			.record {
+				position: absolute;
+				padding: 20px;
+				right: 0px;
+				bottom: 0px;
+				color: rgb(28 95 140);
+			}
+
+			.attence {
+				width: 300px;
+				height: 100px;
+				line-height: 100px;
+				font-size: 40px;
+				background-color: rgba(151, 222, 250, .55);
+				border: 2px solid #fff;
+				color: #25306c;
+				text-align: center;
+				border-radius: 65PX;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/mui.min.js"></script>
+				<script src="../js/readCardNo.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/Update.js"></script>
+		<script>
+			var timeout;
+			$(function() {
+				mui.init({
+					gestureConfig: {
+						longtap: true,
+						hold: true,
+						release: true,
+						drag: true,
+					}
+				});
+				document.querySelector('body').addEventListener('hold', function(event) {
+					if (event.target == this) {
+						clearTimeout(timeout);
+						timeout = setTimeout(function() {
+							redirect("system.html");
+						}, 5000);
+					}
+				}, false);
+				document.querySelector('body').addEventListener('release', function(event) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}, false);
+				document.querySelector('body').addEventListener('drag', function(event) {
+					if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+						if (timeout) {
+							clearTimeout(timeout);
+						}
+					}
+				}, false);
+				//请假离校
+				$('.lixiao .attence').click(function() {
+					var AttendanceMode = localStorage.getItem("AttendanceMode");
+					if (AttendanceMode != "4") {
+						var attence_url = "attence.html?type=lixiao";
+						layer.open({
+							type: 2,
+							title: false,
+							shadeClose: true,
+							move: false,
+							shift: 2,
+							area: ['1650px', '900px'],
+							content: attence_url,
+						});
+					} else {
+						plus.faceHelper.FaceLogin(url, placeId, function(id) {
+							SwipeCard_lixiao(id);
+						})
+					}
+				})
+				//迟到到校
+				$('.daoxiao .attence').click(function() {
+					var AttendanceMode = localStorage.getItem("AttendanceMode");
+					if (AttendanceMode != "4") {
+						var attence_url = "attence.html?type=daoxiao";
+						layer.open({
+							type: 2,
+							title: false,
+							shadeClose: true,
+							move: false,
+							shift: 2,
+							area: ['1650px', '900px'],
+							content: attence_url,
+						});
+					} else {
+						plus.faceHelper.FaceRecognitionExtend(url, placeId, 1, "", getUUID(), function() {});
+					}
+				})
+				//置顶新闻
+				GetTopNew();
+			})
+			//刷卡
+			function SwipeCard_lixiao(no) {
+				$.ajax({
+					type: "post",
+					url: url + "/api/ecb/api.ashx?action=addJanitorLeave&type=Leave",
+					data: {
+						"no": no,
+						"submitType": '4'
+					},
+					success: function(msg) {
+						//询问框
+						swal({
+								title: msg.msg,
+								text: "",
+								type: "",
+								showCancelButton: false,
+								confirmButtonText: "确定",
+								confirmButtonColor: "#FF8383"
+							},
+							function() {
+								plus.serialport.openZJ(no, localStorage.getItem("placeId"), getUUID(), "1,2,3,4", 5);
+							});
+					}
+				});
+			}
+		</script>
+	</head>
+	<body>
+		<div class="head bc">
+			<div class="head-class fl"></div>
+			<div class="head-right fr">
+				<span class=""></span>
+				<ul class="calendar ">
+					<li class="calendar-date fl"></li>
+					<li class="calendar-week fl"></li>
+				</ul>
+			</div>
+			<div class="head-middle-weather fr">
+				<img class="img-weather fl" src="images/weather/101.png" />
+				<ul class="fl">
+					<li class="weather-situation">多云转晴</li>
+					<li class="weather-temperature tr">19-25</li>
+				</ul>
+			</div>
+			<div class="head-left-message fl" style="display:block;">
+				<img class="img-sound" src="images/pic_sound.png" />
+				<div class="note-scroll">
+					<div class="notecontent-scroll"><span></span><span></span></div>
+				</div>
+			</div>
+		</div>
+		<div class="middle">
+			<div style="background: #ffffff;">
+				<div class="news-container">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide">
+							<img src="images/new-nodata.jpg" />
+							<ul class="mask bbcr1">
+								<li>学校暂未发布校园动态</li>
+								<li class="content">还没有发布内容哦！</li>
+							</ul>
+						</div>
+					</div>
+					<div class="swiper-pagination"></div>
+				</div>
+			</div>
+			<div>
+				<div class="daoxiao area">
+					<div class="attence ">
+						考勤/门禁
+					</div>
+					<div class="record " onclick="redirect('record-attence.html')">
+						考勤记录
+					</div>
+				</div>
+				<div class="lixiao area">
+					<div class="attence ">
+						请假离校
+					</div>
+					<div class="record " onclick="redirect('record.html')">
+						请假记录
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+
+</html>

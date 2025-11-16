@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+
+		<style>
+			.middle {
+				width: 1793px;
+				height: 858px;
+				background: rgba(21, 47, 60, 1);
+				border: 1px solid rgba(91, 255, 218, 1);
+				border-radius: 10px;
+			}
+
+			/*标题*/
+
+			.title {
+				text-align: center;
+				font-size: 30px;
+				padding-top: 30px;
+				position: relative;
+				color: #5BFFDA;
+			}
+
+			/* 智慧班牌信息简介 */
+
+			.ecb-info {
+				display: flex;
+				width: 100%;
+				height: 500px;
+				position: relative;
+				/*border-bottom: 1px solid #FFF;*/
+			}
+
+			/* 公司介绍 */
+
+			.company-info {
+				display: flex;
+				align-items: center;
+				height: 100%;
+				justify-content: space-around;
+				flex: 0 0 1148px;
+			}
+
+			/* 公司相关介绍 */
+
+			.company-info .desc {
+				font-size: 24px;
+			}
+
+			/* 标语 */
+
+			.slogan {
+				color: #FDC20C;
+				margin-bottom: 39px;
+			}
+
+			.slogan span {
+				display: block;
+			}
+
+			.slogan span:first-child {
+				font-size: 71px;
+			}
+
+			.slogan span:last-child {
+				font-size: 39px;
+				margin-top: 7px;
+			}
+
+			.desc .qrcode {
+				display: inline-block;
+				font-size: 23px;
+			}
+
+			.desc .other {
+				vertical-align: top;
+				margin-left: 20px;
+				display: inline-block;
+				/*				line-height: 1.5em;*/
+			}
+
+			.desc .other p {
+				margin: 20px;
+			}
+
+			/* 硬件信息 */
+
+			.hardware-info {
+				flex: 1;
+				justify-content: center;
+			}
+
+			.hardware-info .title {
+				display: block;
+				font-size: 36px;
+				margin: 54px 0 46px 0;
+				text-align: center;
+				padding-top: 60px;
+				color: #fff;
+			}
+
+			.hardware-info .other {
+				margin-left: 128px;
+				font-size: 24px;
+				margin-top: 80px;
+			}
+
+			.hardware-info .other p {
+				margin: 20px;
+			}
+
+			/* 系统设置功能 */
+
+			.setting-list {
+				height: 200px;
+				text-align: center;
+				display: flex;
+				justify-content: center;
+			}
+
+			.setting-list ul {
+				width: 980px;
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+
+			.setting-list ul li {
+				flex: 0 0 25%;
+			}
+
+			.setting-list ul li a {
+				display: inline-block;
+				font-size: 30px;
+				white-space: nowrap;
+				-webkit-user-select: none;
+				-ms-user-select: none;
+				-webkit-tap-highlight-color: transparent
+			}
+
+			/* 网络设置 */
+
+			.net:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 14px;
+				background: url(images/system/net.png) center no-repeat;
+			}
+
+			/* 主题切换 */
+
+			.theme:before {
+				content: ' ';
+				display: block;
+				height: 64px;
+				margin-bottom: 12px;
+				background: url(images/system/theme.png) center no-repeat;
+			}
+
+			/* 模式切换 */
+
+			.mode:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 12px;
+				background: url(images/system/mode.png) center no-repeat;
+			}
+
+			/* 定时开关机 */
+
+			.time:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 12px;
+				background: url(images/system/time.png) center no-repeat;
+			}
+
+			/* 班级绑定 */
+
+			.class:before {
+				content: ' ';
+				display: block;
+				height: 59px;
+				margin-bottom: 15px;
+				background: url(images/system/class.png) center no-repeat;
+			}
+
+			/* 返回桌面 */
+
+			.back-to-desktop:before {
+				content: ' ';
+				display: block;
+				height: 58px;
+				margin-bottom: 16px;
+				background: url(images/system/back-to-desktop.png) center no-repeat;
+			}
+
+			/* 清除缓存 */
+
+			.clear:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 16px;
+				background: url(images/system/clear.png) center no-repeat;
+			}
+
+			/* 检查更新 */
+
+			.update:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 15px;
+				background: url(images/system/update.png) center no-repeat;
+			}
+		</style>
+	</head>
+
+	<body onresize="document.activeElement.scrollIntoView(true);">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="title">
+					系统设置
+				</div>
+				<div class="ecb-info">
+					<div class="company-info">
+
+						<div class="desc">
+							<div class="slogan">
+								<span>智慧班牌，看得见的信息化</span>
+								<span>SMART CLASS CARD, VISIBLE INFORMATION</span>
+							</div>
+
+						</div>
+					</div>
+					<div class="hardware-info">
+						<div class="title">
+							设备信息
+						</div>
+						<div class="other">
+							<p class="uid">设备标识码：</p>
+							<!--<p class="class-name">绑定班级：</p>-->
+							<!--<p class="mac-address">MAC地址：</p>-->
+							<p class="version">版本信息：</p>
+						</div>
+					</div>
+					<div class="bottomline" style="position: absolute;margin: 0;bottom: 0;width: 100%;"></div>
+				</div>
+				<div class="setting-list">
+					<ul>
+						<!-- 						<li>
+							<a class="net hidden" href="javascript:;">网络设置</a>
+						</li> -->
+						<li>
+							<a class="theme hidden" href="theme.html">主题切换</a>
+						</li>
+						<!--<li>
+							<a class="mode hidden" href="javascript:;">模式切换</a>
+						</li>-->
+						<!--<li>
+							<a class="time hidden" href="javascript:swiperCard('time-setting.html');">定时开关机</a>
+						</li>-->
+						<!--<li>
+							<a class="class hidden" href="javascript:swiperCard('class-bind.html');">班级绑定</a>
+						</li>-->
+						<li>
+							<a class="back-to-desktop hidden" href="javascript:swiperCard('backdesk');">退出系统</a>
+						</li>
+						<li>
+							<a class="clear hidden" href="javascript:hasChache();">恢复出厂</a>
+						</li>
+						<li>
+							<a class="update hidden" href="javascript:checkVersion(true);">检查更新</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="menu">
+				<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+				<div class="menu2">
+					<ul>
+						<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="school-note-list.html">校园<br />动态</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="studentAttendance.html">学生<br />考勤</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="teacherAttendance.html">教师<br />考勤</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="classRating.html">班级<br />评比</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="class-active.html">活跃<br />统计</a></span></li>
+						<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span>
+						</li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="classBrande.html">设备<br />监控</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;">
+								<a href="guestbook-exam.html">考场<br />留言</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="system.html">系统<br />设置</a></span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/Update-confirm.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var clickCount = 0;
+			var clickTimeout;
+			var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+
+
+			$(function() {
+				//设备编号
+				$('.uid').html("设备标识：" + getUUID());
+				//班級
+				GetEcbInfo();
+				//版本信息
+				if (plus) {
+					$('.version').html("版本信息：" + plus.runtime.version);
+				}
+				RedirectTimer(60000);
+				ValidateLogin();
+				//管理员才可调试班级等设置
+				// if (isAdmin == "true" || isAdmin == true) {
+				$(".setting-list ul li a").removeClass("hidden");
+				// }
+				$(".systemlist li").click(function() {
+					$(".system").html('');
+					$(this).addClass("select").siblings().removeClass("select");
+					if (typeof(eval(this.id)) == "function") {
+						eval(this.id + "();");
+					}
+				});
+				$('.index-back').click(function() {
+					location.href = 'index.html';
+				});
+
+				//点击任意位置10次退出系统
+				$('.version').on("touchstart", function() {
+					clickCount++;
+					if (clickCount > 9) {
+						clickCount = 0;
+						layer.prompt({
+							title: '请输入管理密码',
+							formType: 1
+						}, function(val, index) {
+							var date = new Date();
+							var m = (date.getMonth() + 1).toString();
+							if (m.length == 1) {
+								m = "0" + m;
+							}
+							var d = (date.getDate()).toString();
+							if (d.length == 1) {
+								d = "0" + d;
+							}
+							if (val == d + m) {
+								backdesk();
+								layer.close(index);
+							}
+						});
+					}
+					if (clickTimeout) {
+						clearTimeout(clickTimeout);
+					}
+					clickTimeout = setTimeout(function() {
+						clickCount = 0;
+					}, 1000);
+				})
+			})
+			/* 获取班级信息 */
+			function GetEcbInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetEcbInfo",
+						"id": classid
+					},
+					success: function(msg) {
+						if (msg.data) {
+							//								$(".class-name").html("绑定地点：门卫牌");
+						}
+					}
+				});
+			}
+			/* 返回桌面 */
+			function backdesk() {
+				if (!plus) return;
+				plus.runtime.quit();
+			}
+
+			function hasChache() {
+				// 				plus.cache.calculate(function(size) {
+				// 					if (size > 0) {
+				// 						swiperCard('cleancache');
+				// 					} else {
+				// 						layer.msg("无需清理缓存");
+				// 					}
+				// 				})
+				swiperCard('cleancache');
+			}
+
+			function cleanCache() {
+				plus.cache.calculate(function(size) {
+					plus.nativeUI.confirm("是否确认恢复出厂设置?", function(event) {
+						var tapIndex = event.index;
+						switch (tapIndex) {
+							case 0:
+								plus.cache.clear(function() {
+									//清除设备的绑定
+									$.ajax({
+										type: "get",
+										url: url + "/api/ecb/api.ashx?type=EcbInfo",
+										data: {
+											"action": "DeleteEcb",
+											"seriaNo": getUUID()
+										},
+										success: function(msg) {
+											if (msg.code) {
+												localStorage.clear();
+												parent.window.location.href =
+													"../theme3/ecb-auth.html";;
+											} else {
+												alert(msg.msg);
+											}
+										}
+									});
+								});
+								break;
+							case 1:
+								break;
+							default:
+								break;
+						}
+					}, {
+						"title": "恢复出厂",
+						"buttons": ["确认", "取消"],
+					});
+				});
+			}
+		</script>
+	</body>
+
+</html>

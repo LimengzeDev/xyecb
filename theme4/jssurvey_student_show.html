@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+    <title></title>
+    <link href="../js/layui/css/layui.css" rel="stylesheet" />
+    <link href="css/default.css" rel="stylesheet" />
+     
+    <!--<script src="../js/jquery-1.11.3.min.js"></script>
+    <script src="../js/layui/layui.js"></script>
+    <script src="../js/config.js"></script>    
+    <script src="js/Common.js"></script>
+    -->
+    <style>
+        body { background-image: none !important; width: 1050px !important; min-height: 685px !important; background-color: #fff; color: #000;}
+
+        .table { width: 100%; }
+
+        .repair { width: 1050px; height: 685px; }
+
+            .repair p { font-size: 30px; padding: 24px; margin-bottom: 15px; margin-top: 15px; }
+
+                .repair p .title { padding-left: 30px; }
+
+        .school-note-content { width: 950px; margin: 0 auto; height: 550px; overflow-y: auto; }
+
+        table td { padding: 16px; /*border: 1px solid #fff;*/ }
+
+        .surveyTitle { font-size: 20px; }
+
+        /*保存按钮*/
+        #btnSubmit { float: right; margin-right: 5%; line-height: 30px; padding: 4px 24px; border-radius: 5px; border: none; font-size: 20px; color: #fff; background-color: #0d2e23; border: 1px solid #0d2e23; }
+    </style>
+</head>
+<body>
+    <div class="repair">
+        <p>
+            <b class="title"></b>
+            <button id="btnSubmit" onclick="Submit();">立即提交</button>
+        </p>
+        <div class="school-note-content">
+            <div class="jssuery-items"></div>
+        </div>
+    </div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	 <script src="../js/layui/layui.js"></script>
+    <script type="text/javascript" charset="utf-8">
+        
+ 
+        var layer;
+        var id, subjectcode, teacherNo, act;
+        
+        $(function(){
+            layui.use('layer', function () {
+                layer = layui.layer;
+                id = getUrlParam("id");
+                subjectcode = getUrlParam("subjectcode");
+                teacherNo = getUrlParam("teacherNo");
+                act = getUrlParam("act");
+                if (act == "view") {
+                    $('#btnSubmit').hide();
+                }
+                if (id && id != null) {
+                    $.ajax({
+                        type: "get",
+                        url: url + '/api/ecb/api.ashx' + '?action=GetSurveyItems&type=WJDC',
+                        data: { "id": id, "studentId": userId, "teacherNo": teacherNo, "subjectcode": subjectcode },
+                        dataType: "html",
+                        success: function (msg) {
+                            if (msg && msg != "") {
+                                $(msg).appendTo('.jssuery-items');
+                                $('.jssuery-items table').addClass("table table-bordered");
+                                $('.surveyMemo').remove();
+                                $('.surveyTitle').appendTo('.top-title .title');
+                                $('.jssuery-items table img').each(function (i, n) {
+                                    var src = $(n).attr("src");
+                                    $(n).attr("src", webUrl + src);
+                                });
+                                $(".repair .title").text($(".surveyTitle").text());
+                                $(".surveyTitle").css({ "display": "none" });
+                            }
+                            else {
+                                layer.msg("非法的参数！", {
+                                    time: 1000,
+                                    end: function () {
+                                        closeWindow();
+                                    }
+                                });
+                            }
+                        },
+                        error: function () {
+                            layer.msg("非法的参数！", {
+                                time: 1000,
+                                end: function () {
+                                    closeWindow();
+                                }
+                            });
+                        }
+                    });
+                }
+                else {
+                    layer.msg("非法的参数！", {
+                        time: 1000,
+                        end: function () {
+                            closeWindow();
+                        }
+                    });
+                }
+            });
+        })
+        function selectimg(obj) {
+            if (act == "edit") {
+                $(obj).parent().parent().find("img").attr("src", webUrl + "/JSSurvey/images/Status1.png");
+                $(obj).parent().parent().find("img").attr("class", "1");
+                $(obj).find("img").attr("src", webUrl + "/JSSurvey/images/Status2.png");
+                $(obj).find("img").attr("class", "select");
+            }
+        };
+        function Submit() {
+            setAjaxLoading();
+            $('#btnSubmit').attr("disabled", "disabled");
+            //总行数
+            var _sum = 0;
+            //勾选行数
+            var _countSelect = 0;
+            $("td.center").each(function () {
+                _sum++;
+            });
+            var _value = "";
+            var _itemId = "";
+            $("img.select").each(function () {
+                _countSelect++;
+                _value += $(this).attr("value") + ",";
+                _itemId += $(this).attr("itemid") + ",";
+            });
+            _value = _value.substring(0, _value.length - 1);
+            _itemId = _itemId.substring(0, _itemId.length - 1);
+            if (_sum != _countSelect) {
+                $('#btnSubmit').removeAttr("disabled");
+                layer.msg("有未完成选项！请检查");
+            } else {
+                $.ajax({
+                    type: 'post',
+                    url: url + '/api/ecb/api.ashx' + "?action=submitSurveyItems&type=WJDC",
+                    data: { SurveyId: id, userId: userId, subjectcode: subjectcode, teacherNo: teacherNo, _value: _value, _itemId: _itemId },
+                    dataType: 'html',
+                    async: false,
+                    cache: false,
+                    success: function (data) {
+                        if (data != "false") {
+                            layer.msg(data, {
+                                time: 1000,
+                                end: function () {
+                                    parent.getSurveyDetailList(id);
+                                    closeWindow();
+                                }
+                            });
+                        } else {
+                            $('#btnSubmit').removeAttr("disabled");
+                            layer.msg("提交失败,请稍后重试");
+                        }
+                    },
+                    error: function () {
+                        $('#btnSubmit').removeAttr("disabled");
+                        layer.msg("提交失败,请稍后重试");
+                    }
+                });
+            }
+        };
+        function closeWindow() {
+            var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+            parent.layer.close(index);//关闭
+        };
+
+        //解决中文乱码
+        function getUrlParam(name) {
+            //构造一个含有目标参数的正则表达式对象
+            var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+            //匹配目标参数
+            var r = window.location.search.substr(1).match(reg);
+            //alert(r);
+            //返回参数值
+            if (r != null) return decodeURI(r[2]);
+            return null;
+        }
+         
+    </script>
+</body>
+</html>

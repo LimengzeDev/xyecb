@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content" style="min-height: 1080px;">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/tongzhi.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="fl hera-title">
+					<span></span>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<!--左边的内容-->
+			<div class="content-left">
+				<div class="equipment">
+					<a href="device.html">
+						<div class="count sum">
+							<div class="logo"></div>
+							<div class="shebei">
+								<div class="BrandeCount">0</div>
+								<div class="text">设备总数</div>
+							</div>
+						</div>
+					</a>
+					<a href="device.html">
+						<div class="count on">
+							<div class="logo"></div>
+							<div class="shebei">
+								<div class="BrandeCount">0</div>
+								<div class="text">在线</div>
+							</div>
+						</div>
+					</a>
+					<a href="device.html">
+						<div class="count off">
+							<div class="logo"></div>
+							<div class="shebei">
+								<div class="BrandeCount">0</div>
+								<div class="text">离线</div>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="visitors">
+					<a class="link" href="studentSign.html">
+						<div class="visitors-top">
+							<div class="title">来访者情况</div>
+							<div class="number">学期总人次 <span class="sumsSgn">0</span></div>
+							<div class="number">今日人次 <span class="todaySign">0</span></div>
+						</div>
+						<div id="visitors-highcharts">
+
+						</div>
+					</a>
+				</div>
+				<div class="container">
+					<a class="link" href="ecb_Active_School.html">
+						<div class="container-top">
+							<div class="title">内容情况</div>
+							<div class="type"><span style="color:#29b537 ;" class="dian">●</span>新闻 </div>
+							<div class="type"><span style="color:#32d796 ;" class="dian">●</span>心理相关 </div>
+							<div class="type"><span style="color:#ffd659 ;" class="dian">●</span>名人故事 </div>
+						</div>
+						<div id="container-highcharts">
+
+						</div>
+					</a>
+				</div>
+			</div>
+			<!--左边的内容 END-->
+			<!--右边的内容-->
+			<div class="content-right">
+				<div class="reservation">
+					<a class="link" href="reservation.html">
+						<div class="reservation-top">
+							<div class="title">预约情况</div>
+						</div>
+						<div id="reservation-highcharts">
+
+						</div>
+					</a>
+				</div>
+				<div class="timeTable">
+					<a class="link" href="teacherSign.html">
+						<div class="timeTable-top">
+							<div class="title">排班教师</div>
+							<div>
+								<div class="paikecount term">
+									<div class="logo"></div>
+									<div class="paike">
+										<div class="termCount">0</div>
+										<div class="text">学期总次数</div>
+									</div>
+								</div>
+								<div class="paikecount today">
+									<div class="logo"></div>
+									<div class="paike">
+										<div class="todayCount">0</div>
+										<div class="text">今日次数</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="timeTable-highcharts">
+
+						</div>
+					</a>
+				</div>
+
+			</div>
+			<!--右边的内容 END-->
+			<div class="cb"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/mui.zoom.js"></script>
+		<script src="../js/mui.previewimage.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var timeout;
+
+
+			$(function() {
+				mui.init({
+					gestureConfig: {
+						longtap: true,
+						hold: true,
+						release: true,
+						drag: true,
+					}
+				});
+				document.querySelector('.content').addEventListener('hold', function(event) {
+					if (event.target == this) {
+						clearTimeout(timeout);
+						timeout = setTimeout(function() {
+							redirect("system.html");
+						}, 5000);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('release', function(event) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('drag', function(event) {
+					if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+						if (timeout) {
+							clearTimeout(timeout);
+						}
+					}
+				}, false);
+			})
+		</script>
+	</body>
+
+</html>

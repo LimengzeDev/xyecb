@@ -1,0 +1,101 @@
+.head-left-RoomTitle{
+	width: 900px;
+	text-align: center;
+	font-size: 66px;
+	font-family: Microsoft YaHei Bold, Microsoft YaHei Bold-Bold;
+	font-weight: 700;
+	color: #ffffff;
+}
+.middle-top{
+	width: 1796px;
+	height: 177px;
+	background: rgba(0,0,0,0.45);
+	
+}
+.middle-top .TestTitle{
+	font-size: 70px;
+	color: #ffffff;
+	font-family: Microsoft YaHei Bold, Microsoft YaHei Bold-Bold;
+	font-weight: 700;
+	text-align: center;
+	padding: 47px 0px;
+	letter-spacing:50px
+}
+.middle-bottom{
+	margin-top: 20px;
+}
+.middle-bottom-left{
+	width: 1311px;
+	height: 670px;
+	background: rgba(0,0,0,0.45);
+}
+.mask{
+	margin: 0px auto;
+	width: 400px;
+	height: 0px;
+	border-top: 81px solid #c3c3c3;
+	border-right: 37px solid transparent;
+	border-left:37px solid transparent;
+	text-align: center;
+}
+.student-div{
+	margin: 20px 30px;
+	overflow: auto;
+	height: 460px;
+}
+.exam-kaoqin{
+	width: 100%;
+	margin: 20px 0px;
+	text-align: center;
+	line-height: 70px;
+	color: #ffffff;
+}
+.exam-kaoqin label{
+	padding: 0px 15px;
+}
+.middle-left-stu li{
+	float: left;
+	font-size: 24px;
+	font-family: Microsoft YaHei Regular, Microsoft YaHei Regular-Regular;
+	font-weight: 400;
+	text-align: left;
+	color: #ffffff;
+	width: 180px;
+	margin: 25px 28px;
+}
+.SeatNumber{
+	padding-right: 10px;
+}
+.middle-bottom-right{
+	width: 471px;
+	height: 670px;
+	background: rgba(0,0,0,0.45);
+	margin-left: 15px;
+}
+.kcap{
+	width: 100%;
+	font-size: 50px;
+	font-family: Microsoft YaHei Regular, Microsoft YaHei Regular-Regular;
+	font-weight: bold;
+	text-align: left;
+	color: #ffffff;
+	text-align: center;
+	margin-top: 50px;
+	margin-bottom: 30px;
+}
+.middle-bottom-right .test{
+	margin: 40px 30px;
+	font-size: 22px;
+}
+.middle-bottom-right .test div{
+	margin: 20px 0px;
+	line-height: 40px;
+}
+.TestInstruction{
+	font-size: 20px;
+	margin: 40px 30px;
+	font-family: Microsoft YaHei Regular, Microsoft YaHei Regular-Regular;
+	font-weight: 400;
+	text-align: left;
+	color: #b1b1b1;
+}

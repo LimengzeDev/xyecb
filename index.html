@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<style>
+		</style>
+	</head>
+	<body>
+		<script>
+			var randomNum = Math.floor(Math.random() * 3000) + 1000;
+			setTimeout(function() {
+				//获取配置信息
+				if (!localStorage.getItem("url")) {
+					console.log("url不存在,重新初始化");
+					location.href = "theme3/ecb-auth.html";
+				} else {
+					//班牌类型
+					SelBrandType()
+				}
+			}, randomNum)
+
+
+			function SelBrandType() {
+				var brandsType = localStorage.getItem("brandsType");
+				ChangeType(brandsType);
+			}
+			//切换设备类型
+			function ChangeType(brandsType) {
+				console.log("brandsType" + brandsType);
+				if (brandsType == "12") {
+					location.href = "office/main.html";
+				} else
+				if (brandsType == "11") {
+					location.href = "xinlikanban/main.html";
+				} else if (brandsType == "10") {
+					var width = window.screen.width;
+					var height = window.screen.height;
+					if (width < height) {
+						location.href = "xinli_s/main.html";
+					} else {
+						location.href = "xinli/main.html";
+					}
+				} else if (brandsType == "9") {
+					location.href = "xinlizhongxin/main.html";
+				} else if (brandsType == "8") {
+					location.href = "xuanchuan/main.html";
+				} else if (brandsType == "6") {
+					location.href = "xiaoqing.html";
+				} else if (brandsType == "5") {
+					location.href = "menwei/main.html";
+				} else if (brandsType == "7") {
+					location.href = "suguan/main.html";
+				} else if (brandsType == "4") {
+					var columnPath = localStorage.getItem('columnPath');
+					if (columnPath && columnPath.split('|').length > 3) {
+						location.href = "kanban/main.html";
+					} else {
+						location.href = "xiankanban/main.html";
+					}
+				} else if (brandsType == "3") {
+					location.href = "loupai/main.html";
+				} else if (brandsType == "2") {
+					location.href = "functionroom/main.html";
+				} else {
+					var width = window.screen.width;
+					var height = window.screen.height;
+					if (width < height) {
+						location.href = "theme4/main.html";
+					} else {
+						location.href = "theme3/main.html";
+					}
+				}
+			}
+		</script>
+	</body>
+</html>

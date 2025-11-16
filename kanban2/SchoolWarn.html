@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>预警</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+
+		<style>
+			.frame {
+				margin: 0px auto;
+				width: 1790px;
+				height: 945px;
+				border: 2px solid rgba(91, 255, 218, 1);
+			}
+
+			.title {
+				height: 90px;
+			}
+
+			.title li {
+				margin-top: 30px;
+				width: 48%;
+				height: 60px;
+				line-height: 60px;
+				font-size: 28px;
+			}
+
+			.title .tea {
+				text-align: right;
+				background-image: url(images/tea.png);
+				background-repeat: no-repeat;
+				background-position: 620px 10px;
+			}
+
+			.title .tea span {
+				padding: 0px 10px 5px 58px;
+			}
+
+			.title .tea.sel {
+				background-image: url(images/teaSel.png);
+			}
+
+			.title .stu {
+				text-align: left;
+				background-image: url(images/stu.png);
+				background-repeat: no-repeat;
+				background-position: 10px 10px;
+			}
+
+			.title .stu span {
+				padding: 0px 10px 5px 58px;
+			}
+
+			.title .stu.sel {
+				background-image: url(images/stuSel.png);
+			}
+
+			.title .stu.sel span,
+			.title .tea.sel span {
+				color: #5BFFDA;
+				border-bottom: 1px solid #40BBA5;
+			}
+
+			#container {
+				clear: both;
+			}
+
+			.loading {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				display: none;
+			}
+
+			#container_stu,
+			#container_tea {
+				width: 90%;
+				height: 745px;
+				margin: 0 auto;
+				margin-top: 60px;
+				overflow-x: auto;
+				overflow-y: auto;
+			}
+
+			#container_stu ul li,
+			#container_tea ul li {
+				float: left;
+				width: 45%;
+				text-align: left;
+				line-height: 90px;
+				margin-left: 80px;
+				border-bottom: 1px dashed rgba(38, 132, 167, 1);
+			}
+
+			#container_stu ul li span,
+			#container_tea ul li span {
+				padding-left: 50px;
+				color: #93C2DA;
+			}
+
+			#container_stu {
+				display: none;
+			}
+
+			.nowData {
+				text-align: center;
+				line-height: 650px;
+				color: #93C2DA;
+			}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div style="height: 75px;"></div>
+		<div class="frame">
+			<div class="title">
+				<ul>
+					<li class="tea sel fl"><span>教师异常通知</span></li>
+					<li class="stu fr"><span>学生异常通知</span></li>
+				</ul>
+			</div>
+
+			<div id="container_tea">
+				<ul></ul>
+			</div>
+			<div id="container_stu">
+				<ul></ul>
+			</div>
+			<div class="loading"><img src="images/index/loading.gif" /></div>
+		</div>
+		<div class="menu">
+			<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+			<div class="menu2">
+				<ul>
+					<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+								href="school-note-list.html">校园<br />动态</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+								href="studentAttendance.html">学生<br />考勤</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+								href="teacherAttendance.html">教师<br />考勤</a></span></li>
+					<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+								href="classRating.html">班级<br />评比</a></span></li>
+					<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+								href="class-active.html">活跃<br />统计</a></span></li>
+					<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+								href="classBrande.html">设备<br />监控</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+								href="system.html">系统<br />设置</a></span></li>
+				</ul>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var dblclick = false;
+			var result;
+			var drilldowndata;
+			$(function() {
+				$(".title li").click(function() {
+					if (!$(this).hasClass("sel")) {
+						$(".title li").removeClass("sel");
+						$(this).addClass("sel");
+
+					}
+					if ($(this).hasClass("tea")) {
+						$("#container_tea").show();
+						$("#container_stu").hide();
+					} else {
+						$("#container_stu").show();
+						$("#container_tea").hide();
+					}
+				})
+				getSchoolWarn();
+			})
+
+			//考勤异常信息
+			function getSchoolWarn() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					dataType: 'json',
+					data: {
+						"action": "getWarnInfo",
+						"ColumnId": columnId
+					},
+					success: function(msg) {
+						if (msg && msg != null) {
+							//教师
+							if (msg.obj.length > 0) {
+								$("#container_tea ul").append(msg.obj);
+							}
+							//学生
+							if (msg.data.length > 0) {
+								$("#container_stu ul").append(msg.data);
+							} else {
+								$("#container_stu").addClass("nowData").html("暂无数据");
+							}
+						}
+					}
+				});
+			}
+		</script>
+
+	</body>
+</html>

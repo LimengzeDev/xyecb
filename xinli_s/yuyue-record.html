@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<style>
+			.layui-layer-TipsT {
+				display: none;
+			}
+
+			.middle {
+				color: #000000;
+			}
+
+			.list {
+				border-radius: 16px 16px 0px 0px;
+				overflow: auto;
+				margin: 0 30px;
+				height: 1300px;
+			}
+
+			table {
+				color: #000;
+				width: 100%;
+				border: none;
+				border-collapse: collapse;
+			}
+
+			table td {
+				height: 60px;
+				width: 16.6%;
+				text-align: center;
+			}
+
+			tr:nth-child(1) {
+				background: #F9A00B;
+				color: #fff;
+			}
+
+			.list tr:nth-of-type(even) {
+				background: #dffafe;
+			}
+
+			.ing {
+				color: #44aafc;
+			}
+
+			.pass,
+			.sign {
+				color: #26ae63;
+			}
+
+			.nopass {
+				color: #FF4040;
+			}
+
+			.userinfo {
+				margin: 30px;
+			}
+
+			.Name {
+				margin-right: 100px;
+				font-size: 26px;
+				line-height: 26px;
+			}
+
+			.btn-cancel {
+				width: 120px;
+				text-align: center;
+				border-radius: 30px;
+				border: none;
+				line-height: 40px;
+				font-size: 20px;
+				color: #fff;
+				background: linear-gradient(75deg, #4facfe 0%, #0a9ef2 100%);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="title">预约记录<div class="btn-title-index">返回</div>
+				</div>
+				<div class="userinfo">
+					姓名：<span class="Name"></span>班级：<span class="ClassName"></span>
+				</div>
+				<div class="list">
+					<table>
+						<tr>
+							<td>编号</td>
+							<td>预约时间</td>
+							<td>预约老师</td>
+							<td>状态</td>
+							<td>操作时间</td>
+							<td>操作</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script>
+			InitPage();
+			function InitPage() {
+				$('table tr').eq(0).siblings().remove();
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					data: {
+						"action": "getReservation",
+						"columnId": columnId,
+						"userId": userId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.data.length > 0) {
+								$(msg.data).each(function(i, n) {
+									var tr = $("<tr></tr>");
+									tr.append("<td>" + this.ReservationNo + "</td>");
+									tr.append("<td>" + new Date(this.StartTime).Format(
+										"yyyy.MM.dd HH:mm") + "~" + new Date(this.EndTime).Format(
+										"HH:mm") + "</td>");
+									tr.append("<td>" + this.CName + "</td>");
+									var status_class = "";
+									switch (this.StatusText) {
+										case "审核中":
+											status_class = 'ing';
+											break;
+										case "签到成功":
+										case "审核通过":
+											status_class = 'pass';
+											break;
+										case "审核未通过":
+										case "取消预约":
+											status_class = 'nopass';
+											break;
+									}
+									tr.append("<td class='" + status_class + "'>" + this.StatusText + "</td>")
+									tr.append("<td>" + new Date(this.CreateTime).Format(
+										"yyyy.MM.dd HH:mm") + "</td>");
+									if (this.Status == "1"||this.Status == "4") {
+										tr.append("<td><input type='button' value='取消预约' sid='" + this.Id +
+											"' class='btn-cancel' /></td>")
+									} else {
+										tr.append("<td></td>")
+									}
+									$(".list table").append(tr);
+								});
+							}
+							if (msg.obj) {
+								$('.Name').html(msg.obj1);
+							}
+							if (msg.obj1) {
+								$('.ClassName').html(msg.obj);
+							}
+							//取消预约
+							$(".btn-cancel").click(function() {
+								var id = $(this).attr("sid");
+								if (!id) {
+									return
+								}
+								swal({
+										title: "是否确认取消预约？",
+										text: "",
+										type: 'warning',
+										showCancelButton: true,
+										confirmButtonColor: "#DD6B55",
+										confirmButtonText: "确认",
+										cancelButtonText: "取消",
+										closeOnConfirm: false
+									},
+									function(isConfirm) {
+										if (isConfirm) {
+											$.ajax({
+												type: "get",
+												url: url + "/api/ecb/api.ashx?type=XinLi",
+												data: {
+													"action": "CancelReservation",
+													"id": id
+												},
+												success: function(msg) {
+													if (msg.code) {
+														swal({
+															title: "取消成功！",
+															text: "",
+															type: "success",
+															timer: 2500
+														});
+														InitPage();
+													} else {
+														layer.msg(msg.msg);
+													}
+												}
+											})
+										}
+									});
+							})
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

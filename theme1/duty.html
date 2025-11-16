@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			/*考勤 begin*/
+			
+			html {
+				color: #FDFDFD;
+			}
+			.sel{background-color: rgba(255, 255, 255, 0.2);}
+			.attendance {}
+			/*标题*/
+			
+			.attendance-title {
+				text-align: center;
+				height: 90px;
+				position: relative;
+				background: rgba(255, 255, 255, .15);
+			}
+			
+			
+			.attendance-content-bg {
+				opacity: 0.1;
+				display: none;
+			}
+			
+			.attendance-title span {
+				line-height: 90px;
+				font-size: 36px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				color: rgba(255, 255, 255, 1);
+			}
+			/*内容*/
+
+			.attendance-date td {
+				font-size: 26px;
+				width: 194.5px;
+				height: 90px;
+				
+			}
+			.attendance-date td.date {
+				font-size: 20px;
+				line-height: 40px;
+				text-align: center;
+			}
+			
+			.attendance-date td.date .week {
+				font-size: 26px;
+				line-height: 45px;
+				color: #FDC20C;
+				display: block;
+			}
+			
+			.timetable td.date {
+				padding: 15px 43px;
+			}
+			
+			/*上下周*/
+			
+			#back-btn,
+			#next-btn {
+				line-height: 90px;
+				width: 215px;
+				text-align: center;
+			}
+			
+			#next-btn {
+				border-right: 0px solid #b1b1b1;
+			}
+			
+			#back-btn span,
+			#next-btn span {
+				padding: 16px 20px;
+				color: #2F6553;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 5px;
+			}
+			/*考勤 end*/
+			/*课表 begin*/
+			
+			.attendance-scroll {
+				height:724px;
+				overflow-y: auto;
+				font-weight: 400;
+			}
+			
+			.attendance-content  tr{
+				overflow: hidden;
+				/*height: 91px;*/
+				border-bottom: 1px solid #b1b1b1;
+				border-right: 1px solid #b1b1b1;
+			}
+
+			.attendance-content  td div {
+				white-space: nowrap;
+				overflow: hidden;
+			}
+			
+			.attendance-content td.duration {
+				font-size: 24px;
+				text-align: center;
+				width: 215px;
+			}
+			
+			.attendance-content td {
+				width: 194.5px;
+				overflow: auto;
+				text-align: left;
+				box-sizing: border-box;
+				padding: 10px;
+				line-height: 34px;
+				position: relative;
+				border-bottom: 1px solid #b1b1b1;
+				border-right: 1px solid #b1b1b1;
+			}
+			
+			.attendance-content td .item {align-self: center;position: relative;padding: 17px;
+    width: 100%;}
+			.attendance-content  td .item .replace{ display:none;position: absolute;right: 50px;top:23px;background: url(images/replace.png) no-repeat;width: 25px;height: 25px;}
+			/*课表 end*/
+			
+			.btn-redo{margin: 20px 20px 0;display: none;}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							<script src="../js/layer/layer.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var tableMsg = "";
+			var start;
+			var end;
+			var seldate;
+ 
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(60000);
+				_classId = classid;
+				//教师
+				if (localStorage.getItem("userId") && localStorage.getItem("userType") == "tea") {
+					_classId = classid;
+				} else if (localStorage.getItem("userId") && localStorage.getItem("userType") == "stu") {
+					_classId = classId_stu;
+				}
+				$("body").on("click", function(e) {
+					//刷新登陆时间
+					var loginTime = localStorage.getItem("loginTime");
+					if (loginTime) {
+						localStorage.setItem("loginTime", new Date());
+					}
+				})
+				Duty();
+			})
+			var now = new Date();
+			//值日
+			function Duty() {
+				seldate = now.Format("yyyy-MM-dd");
+				getWeek(now, 0);
+				getDutyList(start);
+				$("#back-btn").click(function() {
+					var li = $(".attendance-date").find("td[week='1']");
+					getWeek(new Date(li.attr("date")), -7);
+					getDutyList(start);
+				});
+				$("#next-btn").click(function() {
+					var li = $(".attendance-date").find("td[week='1']");
+					getWeek(new Date(li.attr("date")), 7);
+					getDutyList(start);
+				});
+				$(".attendance-date ").find("td[week]").click(function() {
+					seldate = $(this).attr("date");
+					$(this).siblings().removeClass('sel');
+					$(this).addClass('sel');
+				});
+			}
+
+			//获取每周日期
+			function getWeek(date, num) {
+				$(".attendance-content-bg").hide();
+				var nowDayOfWeek = date.getDay() || 7; //本周的第几天
+				var nowDay = date.getDate(); //当前日
+				var nowMonth = date.getMonth();
+				var nowYear = date.getYear(); //当前年
+				nowYear += (nowYear < 2000) ? 1900 : 0; //
+				//本周开始时间
+				var weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + num);
+				//是否当天
+				var isNow = false;
+				for (var i = 0; i < 7; i++) {
+					var day = new Date(weekStartDate.setDate(weekStartDate.getDate() + 1));
+					var td = $(".attendance-date ").find("td[week='" + day.getDay() + "']");
+					td.find("div").html(day.Format("yyyy-MM-dd"));
+					td.attr("date", day.Format("yyyy-MM-dd"));
+					if (now.Format("yyyy-MM-dd") == td.attr("date")) {
+						//getTeaTimetable();
+						isNow = true;
+					}
+					if (seldate == td.attr("date")) {
+						td.siblings().removeClass('sel');
+						td.addClass('sel');
+					}else{
+						td.removeClass('sel');
+					}
+				}
+				//获取每周第一天和最后一天
+				start = $(".attendance-date").find("td[week='1']").attr("date");
+				end = $(".attendance-date").find("td[week='0']").attr("date");
+			}
+
+			function getDutyList(date) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=Duty',
+					data: {
+						action: "getDutyList",
+						classId: _classId,
+						date: date,
+						userId: userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code) {
+							$(".attendance-date").siblings().remove();
+							var tr = "";
+							for (var i = 0; i < result.listTimes.length; i++) {
+								var item = result.listTimes[i];
+								tr += "<tr><td class='duration'>" + item + "</td>";
+								for (var j = 1; j <= 7; j++) {
+									tr += "<td date='" + $('.attendance-date').find("td[week='" + j + "']").attr("date") + "' item='" + item +
+										"'></td>";
+								}
+								tr += "</tr>";
+							}
+							$(".attendance-content").append(tr);
+							//填充数据
+							$.each(result.data, function(i) {
+								var li = $(".attendance").find("td[date='" + result.data[i].DutyDate + "'][item='" +
+									result.data[i].ItemName + "']");
+								if (li) {
+									li.append("<div class='item' date='" + result.data[i].DutyDate + "' stuId='" + result.data[i].StudentId +
+										"'>" + result.data[i].StudentName +
+										"<div class='replace'></div></div>");
+								}
+							});
+							//是否有操作权限
+							if (result.obj) {
+								//重新值日
+								$('.btn-redo').show();
+								$('.btn-redo').click(function() {
+									if (new Date(seldate) >= new Date(new Date().Format("yyyy-MM-dd"))) {
+										layer.msg('请选择今天之前的日期');
+										return;
+									}
+									
+									swal({
+											title: seldate+"将于今日重新值日",
+											text: "",
+											type: "warning",
+											confirmButtonText: "确定",
+											cancelButtonText: "取消",
+											showCancelButton: true,
+											confirmButtonColor: "#FF8383"
+										},
+										function() {
+											$.ajax({
+												url: url + "/api/ecb/api.ashx?action=reDoDuty&type=Duty",
+												data: {
+													"classId": _classId,
+													"date": seldate
+												},
+												dataType: "json",
+												cache: false,
+												success: function(result) {
+													if (result.code) {
+														swal({
+															title: "成功！",
+															text: "操作成功",
+															type: "success"
+														});
+														getDutyList(start);
+													} else {
+														swal("失败！", result.msg, "error");
+													}
+												}
+											});
+										});
+								})
+								//替换值日生
+								$('.replace').show().click(function() {
+									var attence_url = "duty-edit.html?userid=" + $(this).parent().attr("stuId");
+									layer.open({
+										type: 2,
+										title: false,
+										shadeClose: true,
+										move: false,
+										shift: 2,
+										area: ['1300px', '800px'],
+										content: attence_url
+									});
+								});
+
+							}
+						}
+					}
+				});
+			};
+
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!-- <img class="img-weather fl" src="" /> -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="attendance bbcr1">
+					<div class="attendance-title">
+						<span>值日生</span>
+						<div class="fr btn btn-redo">重新值日</div>
+					</div>
+					<div class="attendance-scroll">
+						<table class="attendance-content">
+							<tr class="attendance-date">
+								<td id="back-btn">
+									<span>上一周</span>
+								</td>
+								<td week="1" class="date">
+									<span class="week">星期一</span>
+									<div></div>
+								</td>
+								<td week="2" class="date">
+									<span class="week">星期二</span>
+									<div></div>
+								</td>
+								<td week="3" class="date">
+									<span class="week">星期三</span>
+									<div></div>
+								</td>
+								<td week="4" class="date">
+									<span class="week">星期四</span>
+									<div></div>
+								</td>
+								<td week="5" class="date">
+									<span class="week">星期五</span>
+									<div></div>
+								</td>
+								<td week="6" class="date">
+									<span class="week">星期六</span>
+									<div></div>
+								</td>
+								<td week="0" class="date">
+									<span class="week">星期日</span>
+									<div></div>
+								</td>
+								<td id="next-btn">
+									<span>下一周</span>
+								</td>
+							</tr>
+						</table>
+						
+					</div>
+					
+				</div>
+				<!--我的考勤-->
+			</div>
+			<div class="btn-back">
+				    返回上一级
+				    <div class="back-img"></div>
+				</div>
+		</div>
+	</body>
+
+</html>

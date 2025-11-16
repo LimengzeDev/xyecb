@@ -1,0 +1,155 @@
+.middle-attence-title {
+	width: 100%;
+	border-bottom: 1px solid #fff;
+}
+
+.middle-attence-title ul {
+	overflow: hidden;
+	margin-top: 25px;
+	margin-bottom: 10px;
+}
+
+.middle-attence-title ul li {
+	float: left;
+	font-size: 16px;
+	padding: 15px 30px;
+	border-radius: 5px;
+	font-size: 30px;
+	text-align: center;
+	margin-right: 15px;
+}
+
+.middle-attence-title ul li.date div {
+	font-size: 22px;
+	color: #CEE9E0;
+}
+
+#back-btn,
+#next-btn {
+	height: 80px;
+	padding: 0;
+	line-height: 80px;
+	text-align: center;
+	margin-right: 30px;
+}
+
+
+/*闹钟logo*/
+
+.middle-attence-title ul li.icon-clock {
+	width: 104px;
+	height: 80px;
+	padding: 0;
+	line-height: 80px;
+	text-align: center;
+	background: url('../images/clock.png')no-repeat center;
+}
+
+.middle-attence-title ul li.blg1 {
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 8px;
+}
+
+.middle-right-foot {
+	height: 628px;
+}
+
+.scrollbar {
+	height: 100%;
+	display: inline-block;
+	overflow-y: auto;
+	overflow-x: hidden;
+	background: rgba(255, 255, 255, .08);
+}
+
+.middle-right-foot .timetable {
+	width: 500px;
+}
+
+.timetable td {
+	padding: 19px 10px;
+}
+
+.timetable .course-content .subject {
+	padding-left: 35px;
+	background: url(../images/pic_book1.png) no-repeat center;
+	background-size: 28px;
+	background-position-x: 0px;
+	text-overflow: clip;
+	overflow: hidden;
+	white-space: nowrap;
+	display: inline-block;
+	width: 160px;
+	margin-right: 20px;
+	font-size: 20px;
+}
+
+.timetable .course-content .subjectTea {
+	padding-left: 35px;
+	background: url(../images/pic_people1.png) no-repeat center;
+	background-size: 28px;
+	text-overflow: clip;
+	overflow: hidden;
+	white-space: nowrap;
+	display: inline-block;
+	background-position-x: 0px;
+	width: 125px;
+	font-size: 22px;
+}
+
+.timetable .course-content {}
+
+.timetable tr.actives {
+	background: rgba(255, 255, 255, .2);
+	color: rgba(255, 156, 0, 1);
+}
+
+.timetable tr.actives .subject {
+	background-image: url(../images/pic_book2.png);
+}
+
+.timetable tr.actives .subjectTea {
+	background-image: url(../images/pic_people2.png);
+}
+
+
+/*考勤信息*/
+
+.middle-right {
+	display: inline-block;
+	vertical-align: top;
+	width: 1105px;
+}
+
+.middle-right .title {
+	font-size: 36px;
+	margin-bottom: 10px;
+}
+
+.middle-right .student_list  li {
+	display: inline-block;
+	width: 113px;
+	height: 128px;
+	border-radius: 50%;
+	color: #276852;
+	text-align: center;
+	margin-right: 30px;
+}
+
+.middle-right li .num {
+	font-size: 43px;
+	font-weight: bold;
+	margin-top: 15px;
+}
+
+.middle-right li .desc {
+	font-size: 21px;
+}
+
+.middle-right li :last-child {
+	margin: 0;
+}
+
+.class-duty {
+	height: 300px;
+}

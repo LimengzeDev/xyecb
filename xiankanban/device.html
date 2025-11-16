@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<title>设备统计</title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+	</head>
+	<style>
+		.default {
+			overflow: hidden;
+			text-align: center;
+			position: relative;
+		}
+		
+		.title {
+			width: 100%;
+			text-align: center;
+			position: absolute;
+			margin-top: 30px;
+		}
+		
+		.title_bg {
+			height: 74px;
+			font-size: 30px;
+			line-height: 74px;
+			color: #FFFFFF;
+			background-image: url('images/title.png');
+			background-repeat: no-repeat;
+			background-size: 100% 100%;
+			padding: 0 100px;
+			display: inline-block;
+		}
+		
+		.title_bg span {
+			display: inline-block;
+		}
+		
+		.vertical {
+			width: 1px;
+			height: 48px;
+			background: #0084FF;
+			margin: 0 55px;
+			margin-bottom: -12px;
+		}
+		
+		.active {
+			color: #00FFEA;
+		}
+		
+		.ecb {
+			overflow: hidden;
+			margin: 24px 45px 0 45px;
+			text-align: left;
+		}
+		
+		.ecb .statistics,
+		.ecb .aggregate {
+			display: inline-block;
+			width: 1798px;
+			background-repeat: no-repeat;
+			background-size: 100% 100%;
+			padding: 0px 20px;
+		}
+		
+		.ecb .aggregate {
+			height: 260px;
+			background-image: url(images/bg_device1.png);
+			margin-bottom: 20px;
+		}
+		
+		.ecb .statistics {
+			height: 526px;
+			background-image: url(images/bg_device2.png);
+		}
+		
+		.ecb .aggregate>span {
+			display: inline-block;
+			text-align: center;
+		}
+		
+		.ecb .totalCircle,
+		.ecb .startCircle,
+		.ecb .endCircle {
+			width: 185px;
+			height: 185px;
+			border: 2px solid #fff;
+			border-radius: 50%;
+			margin: 35px 0;
+			margin-right: 100px;
+			font-size: 42px;
+			color: #00EAFF;
+			padding-top: 40px;
+		}
+		
+		.ecb .totalStartHour {
+			font-size: 46px;
+			color: #EC9813;
+			margin-left: 100px;
+		}
+		
+		.ecb .totalEnergy {
+			color: #24CB8E;
+			font-size: 46px;
+		}
+		
+		.ecb .vertical {
+			height: 200px;
+			margin: 30px 65px;
+			margin-bottom: -65px;
+		}
+		
+		.banpai {
+			overflow: hidden;
+			margin: 24px 45px 0 45px;
+		}
+		
+		.banpai .statistics,
+		.banpai .aggregate {
+			height: 806px;
+			background-repeat: no-repeat;
+			background-size: 100% 100%;
+			padding: 0px 20px;
+		}
+		
+		.banpai .statistics {
+			float: left;
+			width: 1357px;
+			background-image: url(images/bg_device3.png);
+		}
+		
+		.banpai .aggregate {
+			float: right;
+			width: 444px;
+			background-image: url(images/bg_device4.png);
+		}
+		
+		.banpai .aggregate p {
+			color: #00C0FF;
+			margin: 35px 35px 0;
+			text-align: left;
+		}
+		
+		.banpai .aggregate p.totalStartHour,
+		.banpai .aggregate p.totalEnergy {
+			text-align: center;
+			color: #EC9813;
+			font-weight: bold;
+			font-size: 34px;
+		}
+		
+		.banpai .aggregate p.totalEnergy {
+			color: #24CB8E
+		}
+		
+		.loading {
+			position: fixed;
+			left: 48%;
+			top: 48%;
+		}
+	</style>
+
+	<body class="default">
+		<div class="loading"><img src="images/loading.gif" /></div>
+		<div class="title">
+			<div class="title_bg">
+				<span class="active total">设备总计</span>
+				<span class="vertical" style="transform:rotate(-20deg)"> </span>
+				<span class="type" type="1">班牌统计</span>
+				<span class="vertical"> </span>
+				<span class="type" type="2">功能室统计</span>
+				<span class="vertical" style="transform:rotate(20deg)"> </span>
+				<span class="type" type="3">楼牌统计</span>
+			</div>
+			<div class="ecb">
+				<div class="aggregate">
+					<span class="totalCircle" style="border-color: #24CB8E;margin-left: 135px;">
+						<div>0</div>
+						<span style='font-size:22px;color:#fff'>总数（台）</span>
+					</span>
+					<span class="startCircle" style="border-color: #00C0FF;">
+						<div>0</div>
+						<span style='font-size:22px;color:#fff'>开机（台）</span>
+					</span>
+					<span class="endCircle" style="border-color: #959595;">
+						<div>0</div>
+						<span style='font-size:22px;color:#fff'>关机（台）</span>
+					</span>
+					<span class="totalStartHour">
+						<div>0</div>
+						<span style='font-size:22px;color:#fff'>开机时长（时）</span>
+					</span>
+					<span class="vertical"> </span>
+					<span class="totalEnergy">
+						<div>0</div>
+						<span style='font-size:22px;color:#fff'>总耗能（千瓦）</span>
+					</span>
+				</div>
+				<div class="statistics" id="container"></div>
+			</div>
+			<div class="banpai" style="display: none;">
+				<div class="statistics" id="container1"></div>
+				<div class="aggregate">
+					<p class="brandName">班牌总数</p>
+					<div id="container2" style="height: 410px; width: 100%;"></div>
+					<p>开机时长</p>
+					<p class="totalStartHour">　</p>
+					<p>总耗能</p>
+					<p class="totalEnergy">　</p>
+				</div>
+			</div>
+
+		</div>
+		<div class="btn-back">返回上一页</div>
+					<script src="../js/jquery-1.11.3.min.js"></script>
+					<script src="../js/config.js"></script>
+					<script src="js/Common.js"></script>
+				 <script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var chart;
+
+ 
+
+			$(function(){
+				ecbStatistics("");
+				$('.total').click(function() {
+					if(!$(this).hasClass('active')) {
+						$(".loading").show();
+						$('.ecb').show();
+						$('.banpai').hide();
+						$(this).addClass('active').siblings().removeClass('active');
+						ecbStatistics("");
+					}
+				});
+				$('.type').click(function() {
+					if(!$(this).hasClass('active')) {
+						$(".loading").show();
+						if($(this).attr('type') == "1") {
+							$('.aggregate .brandName').html('班牌总数');
+						}
+						if($(this).attr('type') == "2") {
+							$('.aggregate .brandName').html('功能室总数');
+						}
+						if($(this).attr('type') == "3") {
+							$('.aggregate .brandName').html('楼牌总数');
+						}
+
+						$('.banpai').show();
+						$('.ecb').hide();
+						$(this).addClass('active').siblings().removeClass('active');
+						ecbStatistics($(this).attr("type"));
+					}
+				});
+
+				RedirectTimer(30000);
+			})
+
+			function ecbStatistics(BrandsType) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "ecbStatistics",
+						"ColumnId": columnId,
+						"BrandsType": BrandsType,
+						"webUrl":webUrl
+					},
+					success: function(msg) {
+						if(msg.code) {
+							var startSum = eval(msg.startdata.join("+"));
+							var endSum = eval(msg.enddata.join("+"));
+							if(BrandsType == "") {
+								//柱状图
+								var chart = Highcharts.chart('container', {
+									chart: {
+										spacing: [0, 0, 20, 0],
+										type: 'column',
+										backgroundColor: 'transparent',
+										panning: true,
+										pinchType: 'x',
+										resetZoomButton: {
+											position: {
+												y: -1000
+											}
+										}
+									},
+									title: {
+										text: '111',
+										margin: 50,
+										style: {
+											color: 'transparent'
+										}
+									},
+									colors: ['#2094EF', '#959595'],
+									credits: {
+										enabled: false
+									}, //右下角版权信息
+									exporting: {
+										enabled: false
+									}, //右上角打印及导出功能
+									xAxis: [{
+										categories: msg.schooldata,
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px', //字体
+												fontWeight: 400
+											},
+											formatter: function() {
+												var labelVal = this.value;
+												var reallyVal = labelVal;
+												var lvl = labelVal.length;
+												if(lvl > 7 && lvl <= 14) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substring(7, lvl);
+												} else if(lvl > 14 && lvl <= 21) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substring(14, lvl);
+												} else if(lvl > 21) {
+													reallyVal = labelVal.substr(0, 7) + "<br/>" + labelVal.substr(7, 14) + "<br/>" + labelVal.substr(14, 21) + "<br/>" + labelVal.substring(21, lvl);
+												}
+
+												return reallyVal;
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1
+									}],
+									yAxis: [{
+										min: 0,
+										title: {
+											text: '台',
+											align: 'high',
+											offset: 0,
+											rotation: 0,
+											y: 0,
+											x: -10,
+											style: {
+												color: '#FFF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1,
+										allowDecimals: false,
+										gridLineWidth: 0,
+										tickAmount: 6
+									}],
+									legend: {
+										align: 'right',
+										verticalAlign: 'top',
+										x: -80,
+										y: 15,
+										floating: true,
+										symbolRadius: 0,
+										itemDistance: 60,
+										itemStyle: {
+											color: '#ffffff',
+											fontSize: '24px' //字体\u25cf+this.points[0].point.index
+										}
+									},
+									tooltip: {
+										followTouchMove: false,
+										shared: true,
+										shadow: false,
+										borderColor: 'transparent',
+										borderRadius: 10,
+										padding: 15,
+										useHTML: true,
+										formatter: function() {
+											var s = '<small style="font-size:20px">' + this.x + '</small>';
+											var count = 0;
+											$.each(this.points, function(i, point) {
+												s += '<br/><span style="font-size:18px; color:' + point.color + '">\u25cf ' +
+													point.series.name + ': ' + point.y + ' 台</span>';
+												count += point.y;
+											});
+											s += '<br/><span style="font-size:20px">总量：' + count + ' 台</span>';
+											s += '<br/><span style="font-size:20px">累计在线时长：' + msg.startHour[this.points[0].point.index] + '小时</span>';
+											return s;
+										}
+									},
+									plotOptions: {
+										column: {
+											maxPointWidth: 120,
+											borderWidth: 0,
+											stacking: 'normal',
+											dataLabels: {
+												enabled: true,
+												fontWeight: 400,
+												color: 'white',
+												style: {
+													fontSize: '22px',
+													// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+													textOutline: 'none'
+												},
+												formatter: function() {
+													return this.y == 0 ? '' : this.y;
+												}
+											}
+										}
+									},
+									series: [{
+										name: '开机',
+										data: msg.startdata
+									}, {
+										name: '关机',
+										data: msg.enddata
+									}]
+								});
+								if(msg.schooldata.length > 10) {
+									chart.xAxis[0].setExtremes(0, 9);
+								}
+								//全部台数
+								$('.ecb .totalCircle div').html(startSum + endSum);
+								//开机台数
+								$('.ecb .startCircle div').html(startSum);
+								//关机台数
+								$('.ecb .endCircle div').html(endSum);
+								//全部总时长
+								$('.ecb .totalStartHour div').html(msg.totalStartHour.toFixed(2).toString().replace('.', ' . '));
+								//全部总能耗
+								$('.ecb .totalEnergy div').html((msg.totalStartHour * 0.036).toFixed(2).toString().replace('.', ' . '));
+							} else {
+								//柱状图
+								var chart1 = Highcharts.chart('container1', {
+									chart: {
+										spacing: [0, 0, 20, 0],
+										type: 'column',
+										backgroundColor: 'transparent',
+										panning: true,
+										pinchType: 'x',
+										resetZoomButton: {
+											position: {
+												y: -1000
+											}
+										}
+									},
+									title: {
+										text: '111',
+										margin: 50,
+										style: {
+											color: 'transparent'
+										}
+									},
+									colors: ['#2094EF', '#959595'],
+									credits: {
+										enabled: false
+									}, //右下角版权信息
+									exporting: {
+										enabled: false
+									}, //右上角打印及导出功能
+									xAxis: [{
+										categories: msg.schooldata,
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px', //字体
+												fontWeight: 400
+											},
+											formatter: function() {
+												var labelVal = this.value;
+												var reallyVal = labelVal;
+												var lvl = labelVal.length;
+												if(lvl > 5 && lvl <= 10) {
+													reallyVal = labelVal.substr(0, 5) + "<br/>" + labelVal.substring(5, lvl);
+												} else if(lvl > 10 && lvl <= 15) {
+													reallyVal = labelVal.substr(0, 5) + "<br/>" + labelVal.substr(5, 10) + "<br/>" + labelVal.substring(10, lvl);
+												} else if(lvl > 15) {
+													reallyVal = labelVal.substr(0, 5) + "<br/>" + labelVal.substr(5, 10) + "<br/>" + labelVal.substr(10, 15) + "<br/>" + labelVal.substring(15, lvl);
+												}
+
+												return reallyVal;
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1
+									}],
+									yAxis: [{
+										min: 0,
+										title: {
+											text: '台',
+											align: 'high',
+											offset: 0,
+											rotation: 0,
+											y: 15,
+											x: -10,
+											style: {
+												color: '#FFF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										labels: {
+											style: {
+												color: '#8DE0FF', //颜色
+												fontSize: '20px' //字体
+											}
+										},
+										lineColor: 'rgba(0,132,255,0.4)',
+										lineWidth: 1,
+										allowDecimals: false,
+										gridLineWidth: 0,
+										tickAmount: 8
+									}],
+									legend: {
+										align: 'right',
+										verticalAlign: 'top',
+										x: -80,
+										y: 25,
+										floating: true,
+										symbolRadius: 0,
+										itemDistance: 60,
+										itemStyle: {
+											color: '#ffffff',
+											fontSize: '24px' //字体\u25cf+this.points[0].point.index
+										}
+									},
+									tooltip: {
+										followTouchMove: false,
+										shared: true,
+										shadow: false,
+										borderColor: 'transparent',
+										borderRadius: 10,
+										padding: 15,
+										useHTML: true,
+										formatter: function() {
+											var s = '<small style="font-size:20px">' + this.x + '</small>';
+											var count = 0;
+											$.each(this.points, function(i, point) {
+												s += '<br/><span style="font-size:18px; color:' + point.color + '">\u25cf ' +
+													point.series.name + ': ' + point.y + ' 台</span>';
+												count += point.y;
+											});
+											s += '<br/><span style="font-size:20px">总量：' + count + ' 台</span>';
+											s += '<br/><span style="font-size:20px">累计在线时长：' + msg.startHour[this.points[0].point.index] + '小时</span>';
+											return s;
+										}
+									},
+									plotOptions: {
+										column: {
+											maxPointWidth: 120,
+											borderWidth: 0,
+											stacking: 'normal',
+											dataLabels: {
+												enabled: true,
+												fontWeight: 400,
+												color: 'white',
+												style: {
+													fontSize: '22px',
+													// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+													textOutline: 'none'
+												},
+												formatter: function() {
+													return this.y == 0 ? '' : this.y;
+												}
+											}
+										}
+									},
+									series: [{
+										name: '开机',
+										data: msg.startdata
+									}, {
+										name: '关机',
+										data: msg.enddata
+									}]
+								});
+								if(msg.schooldata.length > 10) {
+									chart1.xAxis[0].setExtremes(0, 9);
+								}
+								//饼图
+								var chart2 = Highcharts.chart('container2', {
+									chart: {
+										spacing: [30, 0, 0, 0],
+										backgroundColor: 'transparent'
+									},
+									title: {
+										useHTML: true,
+										floating: true,
+										text: ''
+									},
+									colors: ['#2094EF', '#959595'],
+									credits: {
+										enabled: false
+									}, //右下角版权信息
+									exporting: {
+										enabled: false
+									}, //右上角打印及导出功能
+									tooltip: {
+										shared: true,
+										shadow: false,
+										borderColor: 'transparent',
+										borderRadius: 10,
+										padding: 15,
+										useHTML: true,
+										formatter: function() {
+											var s = '<small style="font-size:20px">' + this.key + '</small>';
+											s += '<br/><span style="font-size:18px; color:' + this.color + '">\u25cf 数量 : ' + this.y + ' 台</span>';
+											s += '<br/><span style="font-size:20px">占比：' + this.point.percentage.toFixed(2) + '%</span>';
+											return s;
+										}
+									},
+									legend: {
+										align: 'center',
+										verticalAlign: 'top',
+										layout: 'vertical',
+										x: 50,
+										symbolRadius: 0,
+										itemStyle: {
+											color: '#ffffff',
+											fontSize: '24px', //字体\u25cf+this.points[0].point.index
+											fontWeight: 400
+										},
+										labelFormatter: function() {
+											return this.name + ' <span style="color:#00E4FF;">' + this.y + ' </span>台';
+										}
+									},
+									plotOptions: {
+										pie: {
+											allowPointSelect: true,
+											borderWidth: 0,
+											cursor: 'pointer',
+											dataLabels: {
+												enabled: false
+											},
+											showInLegend: true
+										}
+									},
+									series: [{
+										type: 'pie',
+										innerSize: '60%',
+										name: '市场份额',
+										data: [
+											['开机', startSum],
+											['关机', endSum]
+										]
+									}]
+								}, function(c) { // 图表初始化完毕后的会掉函数
+									// 环形图圆心
+									var centerY = c.series[0].center[1],
+										titleHeight = parseInt(c.title.styles.fontSize);
+									// 动态设置标题位置
+									var text = '<span style="color:#fff;font-size:30px;width:120px;display:inline-block;text-align: center;">' +
+										(Number(startSum) + Number(endSum)) +
+										'</span><br><span style="text-align: center;color:#fff;font-size:24px;width:120px;display:inline-block;">总数</span>';
+									c.setTitle({
+										text: text,
+										y: centerY + titleHeight / 2 + 55
+									});
+								});
+								//其他类型总时长
+								$('.banpai .totalStartHour').html((msg.totalStartHour.toFixed(2).toString().replace('.', ' . ')) + " <span style='color:#8DE0FF; font-size:22px'>小时</span>");
+								//其他类型总能耗
+								$('.banpai .totalEnergy').html((msg.totalStartHour * 0.036).toFixed(2).toString().replace('.', ' . ') + " <span style='color:#8DE0FF; font-size:22px'>千瓦</span>");
+							}
+							//对齐图例
+							$('.highcharts-legend').find('.highcharts-legend-item rect').attr('x', -15).attr('y', 7);
+							//用于删除第一条网格线，防止阻挡住标题
+							$('.ecb .highcharts-yaxis-labels').find('text').last().hide();
+							$('.banpai .highcharts-yaxis-labels').find('text').last().hide();
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+			 
+		</script>
+	</body>
+
+</html>

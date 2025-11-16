@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		 
+		<style>
+			/*请假 begin*/
+			
+			.layui-layer-page .layui-layer-content {
+				border-radius: 10px;
+			}
+			
+			.middle-right-title {
+				line-height: 90px;
+				background-color: rgba(255, 255, 255, 0.1);
+				font-size: 36px;
+				font-weight: bold;
+			}
+			
+			.stu-leave {
+				
+				position: relative;
+				text-align: center;
+			}
+			
+			.leave-content {
+				width: 1100px;
+				display: inline-block;
+				text-align: left;
+			}
+			
+			.stu-leave p {
+				padding: 30px 60px;
+				/*text-align: center;*/
+			}
+			
+			.stu-leave p i {
+				color: yellow;
+			}
+			
+			.stu-leave p .time-interval {
+				margin-left: 100px;
+			}
+			
+			.stu-leave .input-date {
+				padding: 0 100px;
+				font-size: 24px;
+			}
+			
+			
+			.stu-leave .input-date input::-webkit-input-placeholder {
+				color: #f7f2f2;
+				font-size: 20px;
+			}
+			
+			.stu-leave .leave-type {
+				overflow: hidden;
+				padding: 0 100px;
+			}
+			
+			.stu-leave .leave-type li {
+				float: left;
+				width: 139px;
+				height: 56px;
+				line-height: 56px;
+				text-align: center;
+				border: 1px solid #ffffff;
+			}
+			
+			.stu-leave .leave-type li.sel {
+				background: #FFF;
+				color: #17533F;
+			}
+			
+			.stu-leave .leave-reason {
+				background-color: transparent;
+				border: 1px solid #ffffff;
+				margin: 0 100px;
+				font-size: 34px;
+				color: #ffffff;
+				resize: none;
+				width: 986px;
+				height: 135px;
+				font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+			}
+			
+			.stu-leave .leave-reason::-webkit-scrollbar {
+				display: none;
+			}
+			
+			.stu-leave .leave-alert {
+				margin-top: 25px;
+			}
+			
+			.stu-leave .list-btn {
+				position: absolute;
+				right: 50px;
+				top: 100px;
+			}
+			
+			#list {
+				display: none;
+				padding: 30px;
+				background-color: #fff;
+				color: #222222;
+			}
+			
+			#list .list-content {
+				overflow-y: auto;
+				height: 400px;
+			}
+			
+			#list table {
+				width: 100%;
+			}
+			
+			#list table tr {
+				height: 50px;
+				line-height: 50px;
+			}
+			
+			#list table td,
+			#list table th {
+				text-align: center;
+				padding: 0 30px;
+			}
+			.txtBxDate,.txtJhDate{
+				background: none;
+				border: 1px solid #FFFFFF;
+				height: 40px;
+				border-top: none;
+				border-left: none;
+				border-right: none;
+				color: #ffffff;
+			}
+			/*请假 end*/
+			
+			.blg5 {}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							 <script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+							 <script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+							 <script src="../js/layui/layui.js"></script>
+							 <script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				layui.use(['flow', 'layer'], function() {
+					var layer = layui.layer;
+					flow = layui.flow;
+					//查看
+					$(".list-btn").click(function() {
+						$('#list .list-content tbody').empty();
+						layer.open({
+							type: 1,
+							content: $('#list'),
+							area: ['920px'],
+							shadeClose: true,
+							anim: 2,
+							title: false,
+							closeBtn: 0,
+							move: true
+						});
+						flow.load({
+							elem: '#list .list-content ', //流加载容器
+							end: ' ',
+							scrollElem: '#list .list-content',
+							done: function(page, next) { //执行下一页的回调
+								GetLeaveList(page, next);
+							}
+						});
+					})
+				})
+				getLeave();
+			})
+
+			function getLeave() {
+				//开始时间
+				$('.txtBxDate').mobiscroll().datetime({
+					theme: 'android-holo-light',
+					mode: "scroller",
+					display: "center",
+					lang: "zh",
+					stepMinute: 10,
+					rows: 6,
+					height: 60,
+					width: 160,
+					controls: ['calendar', 'date']
+				});
+
+				//结束时间
+				$('.txtJhDate').mobiscroll().datetime({
+					theme: 'android-holo-light',
+					mode: "scroller",
+					display: "center",
+					lang: "zh",
+					stepMinute: 10,
+					rows: 6,
+					height: 60,
+					width: 160,
+					controls: ['calendar', 'date'],
+					onSet: function(event, inst) {
+						var start = new Date($(".txtBxDate").val());
+
+						var end = new Date(event.valueText);
+						if(start >= end) {
+							swal({
+								title: "结束时间必须大于开始时间！",
+								text: "",
+								confirmButtonText: "好的"
+							});
+							$(".time-interval").text("");
+							return
+						}
+						var interval = end.getTime() - start.getTime();
+						$(".time-interval").text(formatDuring(interval));
+					}
+				});
+
+				//请假类型的选中样式
+				$(".stu-leave .leave-type li").click(function() {
+					$(this).addClass("sel").siblings().removeClass("sel");
+				});
+
+				//提交请假
+				$(".leave-btn").click(function() {
+					var start = $(".txtBxDate").val();
+					var end = $(".txtJhDate").val();
+					var leavetype = $(".stu-leave .leave-type li.sel").text();
+					var leavereason = $(".leave-reason").val();
+					if(start == "") {
+						swal({
+							title: "请填写开始时间！",
+							text: "",
+							timer: 1000
+						});
+						return;
+					}
+					if(end == "") {
+						swal({
+							title: "请填写结束时间！",
+							text: "",
+							timer: 1000
+						});
+						return;
+					}
+					if(new Date(start) >= new Date(end)) {
+						swal({
+							title: "结束时间必须大于开始时间！",
+							text: "",
+							timer: 1000
+						});
+						return;
+					}
+					if(leavetype == "") {
+						swal({
+							title: "请选择请假类型！",
+							text: "",
+							timer: 1000
+						});
+						return;
+					}
+					if(leavereason == "") {
+						swal({
+							title: "请填写请假内容！",
+							text: "",
+							timer: 1000
+						});
+						return;
+					}
+					var leavetype = $(".stu-leave .leave-type li.sel").attr("leavetype");
+					//询问框
+					swal({
+							title: "请假",
+							text: "确定要请假吗？",
+							type: "warning",
+							showCancelButton: true,
+							confirmButtonText: "确定",
+							confirmButtonColor: "#FF8383",
+							cancelButtonText: "取消",
+							closeOnConfirm: false
+						},
+						function() {
+							$.ajax({
+								type: "post",
+								url: url + "/api/ecb/api.ashx?action=submitLeave&type=Leave",
+								data: {
+									"userId": userId,
+									"typeId": leavetype,
+									"beginTime": start,
+									"endTime": end,
+									"leaveReason": leavereason
+								},
+								dataType: "text",
+								cache: false,
+								success: function(result) {
+									if(result == "1") {
+										swal({
+											title: "成功！",
+											text: "恭喜您请假成功！",
+											type: "success"
+										}, function() {
+											$(".list-btn").click();
+										});
+										ClearLeave();
+
+									}else if(result == "2") {
+										swal("失败！", "请假时间已存在。", "error");
+									} else {
+										swal("失败！", "请假失败。", "error");
+									}
+								}
+							});
+
+						});
+				});
+			}
+
+			function ClearLeave() {
+				$(".txtBxDate").val("");
+				$(".txtJhDate").val("");
+				$(".time-interval").text("");
+				$(".leave-type").find("li").removeClass("blg5");
+				$(".leave-reason").val("");
+			}
+
+			function GetLeaveList(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?action=getClassLeaveList&type=Leave",
+					data: {
+						"userId": userId,
+						"pageSize": 8,
+						"currentPageIndex": page
+					},
+					dataType: "json",
+					cache: false,
+					success: function(msg) {
+						if(msg.code && msg.data.length > 0) {
+							$(msg.data).each(function() {
+								var tr = $("<tr>");
+								var begin = "",
+									end = "";
+								if(this.BeginTime) {
+									begin = this.BeginTime;
+								}
+								tr.append("<td>" + begin + "</td>")
+								if(this.EndTime) {
+									end = this.EndTime;
+								}
+								tr.append("<td>" + end + "</td>")
+								if(this.DictText) {
+									tr.append("<td>" + this.DictText + "</td>");
+								} else {
+									tr.append("<td></td>");
+								}
+								if(this.IsPass) {
+									tr.append("<td><span style='color:green'>审核通过</span></td>")
+								} else {
+									if(this.IsPassDate) {
+										tr.append("<td><span style='color:red'>不通过</span></td>")
+									} else {
+										tr.append("<td><span style='color:gray'>待审核</span></td>")
+									}
+								}
+								$("#list table").append(tr);
+							})
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if(page < msg.pageCount) {
+								$("#list a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			}
+			//毫秒转化
+			function formatDuring(mss) {
+				var date = "";
+				var days = parseInt(mss / (1000 * 60 * 60 * 24));
+				date += days != 0 ? days + " 天 " : "";
+				var hours = parseInt((mss % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				date += hours != 0 ? hours + " 小时 " : "";
+				var minutes = parseInt((mss % (1000 * 60 * 60)) / (1000 * 60));
+				date += minutes != 0 ? minutes + " 分钟 " : "";
+				var seconds = (mss % (1000 * 60)) / 1000;
+				return date;
+			}
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+            <div class="head bc">
+                <div class="head-left-message fl" style="display:block;">
+                    <div class="note-scroll">
+                        <div class="notecontent-scroll"><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="head-right fr">
+                    <span class="fl"></span>
+                    <ul class="calendar fl">
+                        <li class="calendar-date"></li>
+                        <li class="calendar-week"></li>
+                    </ul>
+                </div>
+                <div class="head-middle-weather fr">
+                    <!-- <img class="img-weather fl" src="" /> -->
+                    <ul class="fl">
+                        <li class="weather-situation"></li>
+                        <li class="weather-temperature tr"></li>
+                    </ul>
+                </div>
+            </div>
+			<div class="middle bbcr1">
+				<div class="stu-leave">
+					<div class="middle-right-title tc ">
+						我的请假
+					</div>
+					<div class="leave-content">
+						<p>
+							<i>* </i>选择请假时间
+							<i class="time-interval"></i>
+						</p>
+
+						<div class="input-date">
+							开始时间：
+							<input type="text" name="txtBxDate" placeholder="点击选择开始时间" autocomplete="off" style="margin-right: 30px;" class="txtBxDate input-calendar"> 结束时间：
+							<input type="text" name="txtJhDate" placeholder="点击选择结束时间" autocomplete="off" class="txtJhDate input-calendar">
+						</div>
+						<p><i>* </i>选择请假类型</p>
+						<ul class="leave-type">
+							<li leavetype="1">事假</li>
+							<li leavetype="2">病假</li>
+							<li leavetype="4">其他</li>
+						</ul>
+						<p><i>* </i>请输入请假原因</p>
+						<textarea class="leave-reason"></textarea>
+						<div style="text-align:center;">
+							<div class="bbcr2 tc btn leave-btn">
+								请假
+							</div>
+						</div>
+						<div class="list-btn bbcr2 tc btn">
+							请假记录
+						</div>
+					</div>
+
+				</div>
+				<!--
+                    	描述：作业管理
+                    -->
+			</div>
+
+			<div id="list" style="display: none;">
+				<div class="list-content">
+					<table>
+						<thead>
+							<tr>
+								<th>请假开始时间</th>
+								<th>请假结束时间</th>
+								<th>请假类型</th>
+								<th>状态</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<div class="btn-back">
+				    返回上一级
+				    <div class="back-img"></div>
+				</div>
+		</div>
+	</body>
+
+</html>

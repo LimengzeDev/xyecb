@@ -1,0 +1,92 @@
+html,
+body {
+	margin: 0;
+	width: 100%;
+	height: 100%
+}
+
+iframe {
+	border: none;
+	background-color: #FFFFFF;
+}
+
+* {
+	overflow: hidden;
+}
+
+.sweet-alert h2 {
+	overflow: visible;
+}
+
+.msg {
+	font-size: 22px;
+	line-height: 40px;
+	background-color: #FFFFFF;
+	width: 1650px;
+	height: 900px;
+}
+
+body .layui-layer-setwin .layui-layer-close2 {
+	right: 0;
+	top: 0;
+	width: 44px;
+	height: 44px;
+	position: relative;
+	background: url(../theme3/images/close.png) no-repeat center center;
+}
+
+body .layui-layer-setwin .layui-layer-close2:hover {
+	background-position: 0 0;
+}
+
+.photo {
+	height: 0;
+	padding-bottom: 133.33%;
+	overflow: hidden;
+	background-position: center center;
+	background-repeat: no-repeat;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+.student_list {
+	overflow: hidden;
+	overflow-y: auto;
+	padding: 10px;
+	height: 750px;
+}
+
+.student_list li {
+	float: left;
+	position: relative;
+	margin: 10px;
+}
+
+.student_list .photo {
+	border-radius: 50%;
+	padding-bottom: 100%;
+	margin: 0;
+	width: 98px;
+}
+
+.student_list .stuName {
+	margin-top: 10px;
+	text-align: center;
+}
+
+.msg .title {
+	text-align: center;
+	height: 70px;
+}
+
+.msg .title ul {
+	width: 600px;
+	display: inline-block;
+}
+
+.msg .title ul li {
+	float: left;
+	margin: 10px;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>通知公告详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		 
+		<style>
+			/*请假 begin*/
+			
+			.layui-layer-page .layui-layer-content {
+				border-radius: 10px;
+			}
+			
+			.middle-right-title {
+				line-height: 100px;
+				background-color: rgba(255, 255, 255, 0.1);
+				font-size: 40px;
+				font-weight: bold;
+				position: relative;
+			}
+			
+			.sub-title {
+				text-align: center;
+				margin-top: 25px;
+				font-size: 24px;
+			}
+			
+			.time-content {
+				margin-left: 45px;
+			}
+			
+			.note-title {
+				text-align: center;
+				color: #BBEFDE;
+				font-size: 30px;
+				margin-top: 30px;
+			}
+			
+			.leave-content {
+				padding: 0 50px;
+				margin-top: 30px;
+				text-indent: 2em;
+				line-height: 170%;
+				font-size: 26px;
+				height: 1320px;
+				overflow-y: auto;
+			}
+			
+			.notes-list {
+				background: url(images/notes.png) no-repeat center;
+				width: 42px;
+				height: 51px;
+				position: absolute;
+				top: 22px;
+				right: 28px;
+			}
+		</style>
+
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="stu-leave bbcr1">
+					<div class="middle-right-title tc bbcr3">
+						<span></span>
+						<div class="notes-list"></div>
+					</div>
+					<div class="sub-title">
+						<span>发布人：</span>
+						<span class="author"></span>
+						<span class="time-content">
+							<span>发布时间：</span>
+						<span class="time"></span>
+						</span>
+					</div>
+					<div class="note-title">
+					</div>
+					<div class="leave-content">
+
+					</div>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+			$(function(){
+				RedirectTimer(30000);
+				var id = $.getUrlParam("id");
+				if(id) {
+					getNoteDetail(id);
+				}
+				$('.notes-list').click(function() {
+					location.href = 'school-note-list.html';
+				})
+			})
+
+			/*获取学生列表*/
+			function getNoteDetail(id) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?action=getSchoolNotesInfo&type=Notes",
+					data: {
+						"id": id
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result.code) {
+							// 页面标题设置
+							if(result.data.NoteType == "1") {
+								$('.middle-right-title span').html("学校通知");
+							} else if(result.data.NoteType == "2") {
+								$('.middle-right-title span').html("学校公告");
+							}
+							// 作者
+							$('.author').html(result.data.Creator);
+							// 时间
+							$('.time').html(result.data.NoteDate);
+							// 标题
+							$('.note-title').html(result.data.NoteTitle);
+							// 内容
+							$('.leave-content').html(result.data.NoteContent);
+						}
+					},
+					error: function() {}
+				});
+			}
+			 
+		</script>
+	</body>
+
+</html>

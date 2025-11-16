@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<title>学生作品</title>
+		<style>
+			* {
+				margin: 0;
+			}
+
+			.middle {
+				overflow: hidden;
+				overflow-y: auto;
+				padding-top: 20px;
+			}
+
+			.stuWorks {
+				margin: auto;
+				position: relative;
+				margin-left: 25px;
+			}
+
+			.box {
+				margin: 10px;
+				width: 400px;
+				float: left;
+			}
+
+			.box img {
+				display: block;
+				width: 100%;
+			}
+
+			.pic_title {
+				margin-top: 10px;
+				letter-spacing: 2px;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content_extent">
+			<div class="head bc">
+
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="stuWorks bbcr1 scrollbar">
+				</div>
+			</div>
+			<div class="btn-back"></div>
+
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/baguetteBox/baguetteBox.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/masonry.pkgd.min.js"></script>
+		<script src="../js/imagesloaded.pkgd.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var water;
+			var currentPageIndex = 1;
+			var scrollTimer;
+
+			$(function() {
+				lazyimg("images/backimg1.png");
+				water = $('.stuWorks').masonry({
+					itemSelector: '.box'
+				});
+				stuWorks(true);
+				RedirectTimer(30000);
+				$('.middle').on('scroll', function() {
+					if (scrollTimer) {
+						clearTimeout(scrollTimer);
+					}
+					scrollTimer = setTimeout(function() {
+						var $last = $('.stuWorks .box').last(),
+							scrollTop = $(document).scrollTop() + $(document).height();
+						if (!ajaxLoading && scrollTop > $last.offset().top + $last.outerHeight() / 2) {
+							ajaxLoading = true;
+							stuWorks(false);
+						}
+					}, 100);
+				});
+			})
+
+			// 获取班级风采
+			function stuWorks(pageload) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getCLassHonors&type=ClassInfo',
+					data: {
+						"id": classid,
+						"currentPageIndex": currentPageIndex,
+						"pageSize": (pageload ? 15 : 3)
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (pageload) {
+								currentPageIndex = 5;
+							}
+							currentPageIndex++;
+							var index = 1;
+							$.each(msg.data, function() {
+								var item = $(
+									'<div class="box" ><div class="pic"><a><img data-preview-src="" data-preview-group="1" /><div class="pic_title"></div></a></div></div>'
+									);
+								item.hide();
+								item.find(".pic_title").html(this.AwardsName);
+								item.find("img").attr("src", webUrl + $.getThumbPath(this.FilePath));
+								item.find("a").attr("href", webUrl + this.FilePath).attr("data-caption", this
+									.AwardsName);
+								$(".stuWorks").append(item);
+								item.imagesLoaded().progress(function(instance, image) {
+									var $item = $(image.img).parents('.box')
+									$item.show();
+									water.masonry('appended', $item);
+									water.masonry('layout');
+								});
+							})
+						}
+						baguetteBox.run('.stuWorks');
+						ajaxLoading = false;
+					}
+				});
+			};
+		</script>
+	</body>
+
+</html>

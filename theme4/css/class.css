@@ -1,0 +1,151 @@
+﻿/*中部 begin*/
+
+.middle {
+	overflow: hidden;
+}
+
+.teacher_list {
+	height: 600px;
+	padding: 0px 22px;
+	border-top: 1px solid #7BB29F;
+	border-bottom: 1px solid #7BB29F;
+}
+
+.teacher_list .teacher_list_title {
+	color: #C3F8E6;
+	font-size: 40px;
+	text-align: center;
+	padding: 30px 0;
+}
+
+.teacherlist {
+	height: 460px;
+	overflow-y: auto;
+}
+
+.teacherlist ul {
+	overflow: hidden;
+	margin-top: -44px;
+}
+
+.teacher_list li {
+	text-align: center;
+	margin: 44px 16px 0 16px;
+	width: 138px;
+	position: relative;
+	float: left;
+}
+
+.teacher_list li .photo {
+	width: 138px;
+	height: 138px;
+	border-radius: 10px;
+	background-size: 100% 100%;
+}
+
+.teacher_list li .teaname {
+	font-size: 26px;
+	margin: 0;
+	margin-top: 10px;
+	color: #BBEFDE;
+}
+
+.teacher_list li .course {
+	font-size: 22px;
+	margin: 3px 0 0 0;
+}
+
+.student_list_title {
+	color: #C3F8E6;
+	font-size: 40px;
+	text-align: center;
+	padding: 38px 0;
+}
+
+.student_list {
+	height: 732px;
+	overflow-y: auto;
+	margin-right: 20px;
+}
+
+.student_list li {
+	float: left;
+	position: relative;
+	margin: 0 20px 41px 25px;
+}
+
+.student_list .photo {
+	border-radius: 50%;
+	margin: 0;
+	width: 104px;
+	height: 104px;
+	background-size: 100% 100%;
+}
+
+.student_list .stuName {
+	margin-top: 10px;
+	text-align: center;
+	height: 27px;
+}
+
+
+/*班干部*/
+
+.leader-ul {
+	float: left;
+	width: 100%;
+}
+
+.leader-ul>li {
+	margin: 0 75px 42px 30px;
+}
+
+.student_list .leader-ul li ul {
+	position: absolute;
+	right: -60px;
+	top: -6px;
+	min-width: 77px;
+	max-width: 90px;
+	font-size: 14px;
+	background: rgba(255, 138, 0, 1);
+	text-overflow: clip;
+	overflow: hidden;
+	max-height: 98px;
+	border-radius: 7px;
+}
+
+.student_list .leader-ul li ul.more li:not(:first-child) {
+	display: none;
+}
+
+.student_list .leader-ul li ul.more li:first-child {
+	padding-bottom: 12px;
+	background: ;
+	position: relative;
+	border: none;
+}
+
+.student_list .leader-ul li ul.more li:first-child:after {
+	content: "";
+	width: 0;
+	height: 0;
+	position: absolute;
+	top: 27px;
+	left: 50%;
+	transform: translate(-50%, 0);
+	border: 7px solid transparent;
+	border-top: 7px solid #fff;
+}
+
+.student_list .leader-ul li ul li {
+	margin: 0;
+	padding: 8px 0px;
+	width: 100%;
+	text-align: center;
+	display: block;
+	border-bottom: 1px solid #fff;
+}
+
+.student_list .leader-ul li ul li:last-child {
+	border: none;
+}

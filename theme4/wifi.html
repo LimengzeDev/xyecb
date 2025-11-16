@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.blg1 {
+				background: linear-gradient(to right, #ffd700, #ffb004);
+			}
+			.template{
+				display: none;
+			}
+			.title {
+				font-size:36px;
+				margin-bottom:25px;
+				text-align:center;
+				height:90px;
+				line-height:90px;
+				background-color: #3A6D5C;
+			}
+			.system .list{
+				height: 700px;
+				overflow: auto;
+			}
+			/*网络设置*/			
+			.system .wifis ul {
+				list-style: none;
+			}
+			
+			.system .wifis li {
+				border-bottom: 1px solid #ccc;
+			}
+			
+			.system .wifis li a {
+				text-decoration: none;
+				color: #fff;
+				height: 100px;
+				line-height: 100px;
+				display: inline-block;
+				font-size: 36px;
+			}
+			
+			.system .wifis li .item {
+				width: 770px;
+			}
+			
+			.system .wifis li .status {
+				width: 300px;
+				text-align: right;
+				vertical-align: bottom;
+				font-size: 30px;
+			}
+			
+			.system .wifis li .level {
+				width: 120px;
+				vertical-align: bottom;
+				background: url(images/level0.png) no-repeat center;
+			}
+			/*wifi连接*/
+			
+			.pwd-form {
+				background-color: #F7F7F7;
+				color: #000;
+				width: 100%;
+				height: 100%;
+			}
+			
+			.wifi-title {
+				text-align: center;
+				font-size: 36px;
+				line-height: 3em;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			
+			.wifi-pwd {
+				text-align: center;
+			}
+			
+			.wifi-pwd input {
+				font-size: 26px;
+				line-height: 2em;
+				border: 1px solid #E0E0E0;
+				width: 400px;
+				height: 50px;
+				box-sizing: border-box;
+				padding: 0px 5px;
+			}
+			
+			.wifi-pwd input:focus {
+				outline: #E0E0E0;
+			}
+			
+			.wifi-pwd .pwd_img {
+				border: 1px solid #E0E0E0;
+				width: 50px;
+				height: 50px;
+				display: inline-block;
+				vertical-align: bottom;
+				box-sizing: border-box;
+				margin-left: -1px;
+			}
+			
+			.wifi-pwd .pwd_img.visible {
+				background: url('../images/visible.png') center no-repeat;
+				background-size: 28px;
+				background-color: #FFFFFF;
+			}
+			
+			.wifi-pwd .pwd_img.invisible {
+				background: url('../images/invisible.png') center no-repeat;
+				background-size: 28px;
+				background-color: #FFFFFF;
+			}
+		</style>
+	</head>
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-class fl">
+					<span class="fl"></span>
+					<ul class="fl">
+						<li>班级人数</li>
+						<li></li>
+					</ul>
+				</div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!-- <img class="img-weather fl" src="" /> -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bbcr2">
+				<div class="system">
+				</div>
+				<div class="template">
+					<div class="wifis">
+						<div class="title">
+							网络设置
+						</div>
+						<div class="list">
+							<ul></ul>
+						</div>
+					</div>
+					<div class="pwd-form ">
+						<div class="wifi-title">jxncxy</div>
+						<div class="wifi-pwd">
+							<input type="password" name="pwd_img" class="txtPwd" placeholder="密码"><span onclick="hideShowPsw(this)" class="pwd_img visible"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		 <script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		 <script src="../js/wifiHelper.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+			var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+
+
+
+			$(function(){
+				$(document).on("keydown", ".txtPwd", function() {
+					if ($(this).val().length > 8) {
+						$(this).parents(".layui-layer").find(".layui-layer-btn0").removeClass("enable");
+					} else {
+						$(this).parents(".layui-layer").find(".layui-layer-btn0").addClass("enable");
+					}
+				})
+				wifis();
+			})
+
+			function wifis() {
+				$(document).on("keyup", ".txtPwd", function() {
+					if ($(this).val().length > 8) {
+						$(this).parents(".layui-layer").find(".layui-layer-btn0").removeClass("enable")
+					} else {
+						$(this).parents(".layui-layer").find(".layui-layer-btn0").addClass("enable")
+					}
+				})
+				if (typeof(jsHelper) != "undefined") {
+					getWifiList();
+				}
+			}
+
+			function wifiClick(obj) {
+				var result;
+				var isConnected = $(obj).attr("isConnected");
+				var hasConfig = $(obj).attr("hasConfig");
+				var SSID = $(obj).attr("SSID");
+				var CIPHER = $(obj).attr("CIPHER");
+				$(".wifi-title").html($(obj).find(".item").html());
+				if (isConnected == "true") {
+					layer.confirm('是否断开连接？', {
+						icon: 3,
+						title: false,
+						closeBtn: 0,
+						btn: ['断开', '取消'],
+						area: ['430px', '184px']
+					}, function(index) {
+						jsHelper.disconnectWifi(SSID);
+						getWifiList();
+						layer.close(index);
+					});
+				} else {
+					if (hasConfig == "true") {
+						$('.wifis ul li a.status').html("");
+						$('.wifis ul li').attr({
+							"isConnected": "false"
+						});
+						$(obj).find('a').eq(1).html("正在连接...");
+						result = jsHelper.connectWifi(SSID, 1);
+					} else {
+						// 无密码
+						if (CIPHER == 0) {
+							$('.system .wifis ul li a.status').html("");
+							$('.system .wifis ul li').attr({
+								"isConnected": "false"
+							});
+							$(obj).find('a').eq(1).html("正在连接...");
+							result = jsHelper.connectWifi(SSID, "", CIPHER, 1);
+						} else {
+							layer.open({
+								type: 1,
+								title: false,
+								closeBtn: 0,
+								btn: ['连接', '取消'],
+								content: $('.clone .pwd-form').prop("outerHTML"),
+								area: ['600px', '250px'],
+								success: function(layero, index) {
+									layero.find(".layui-layer-btn0").addClass("enable");
+								},
+								yes: function(index, layero) {
+									if (layero.find(".layui-layer-btn0").hasClass("enable")) {
+										return;
+									}
+									var password = layero.find(".txtPwd").val();
+									if (password == "") {
+										layer.msg("请输入密码");
+										return;
+									}
+									if (password.length < 8) {
+										layer.msg("密码错误");
+										return;
+									}
+									$('.wifis ul li').attr({
+										"isConnected": "false"
+									});
+									$('.wifis ul li a.status').html("");
+									$(obj).find('a').eq(1).html("正在连接...");
+									result = jsHelper.connectWifi(SSID, password, CIPHER, 1);
+									layer.close(index); //如果设定了yes回调，需进行手工关闭
+								}
+							});
+						}
+					}
+				}
+			}
+
+			function updateState(SSID, state) {
+				$('.wifis ul li[SSID="' + SSID + '"]').find('a').eq(1).html(state);
+			};
+
+			function getWifiList() {
+				$(".system").html($(".clone .wifis").clone());
+				var result = jsHelper.getWifiList();
+				if (result && result != "") {
+					var result = JSON.parse(result.toString());
+					if (result.code) {
+						var wifis = JSON.parse(result.msg);
+						$.each(wifis, function(i, n) {
+							var li = $('<li></li>').attr({
+								"isConnected": n.isConnected.toString().toLowerCase(),
+								"BSSID": n.bssid,
+								"SSID": n.name,
+								"CIPHER": n.cap_type,
+								"hasConfig": n.hasConfig
+							}).click(function() {
+								wifiClick(this);
+							});
+							var aName = $('<a></a>').addClass("item").html(n.name);
+							var aStatus = $('<a class="status"></a>').html((n.isConnected ?
+								"已连接" :
+								"&nbsp;"));
+							var aLevle = $('<a></a>').addClass("level").css("background-image", "url(images/level" + n.level + ".png) ");
+							li.append(aName, aStatus, aLevle).appendTo('.system .wifis ul');
+						});
+					}
+				}
+			}
+
+			function hideShowPsw(obj) {
+				if ($(".wifi-pwd input").attr("type") == "password") {
+					$(".wifi-pwd input").attr("type", "text");
+					$(obj).removeClass("visible").addClass("invisible");
+				} else {
+					$(".wifi-pwd input").attr("type", "password");
+					$(obj).removeClass("invisible").addClass("visible");
+				}
+			}
+
+			 
+		</script>
+	</body>
+</html>

@@ -1,0 +1,107 @@
+﻿/*中部样式 begin*/
+
+.middle {
+	color: #fff;
+}
+
+.bigTitle {
+	line-height: 64px;
+	font-size: 36px;
+	font-weight: bold;
+	color: rgba(255, 255, 255, 1);
+	background-color: rgba(255, 255, 255, .1);
+	text-align: center;
+}
+
+.category ul {
+	list-style-type: none;
+	margin-top: 30px;
+	text-align: center;
+}
+
+.category ul li {
+	display: inline-block;
+	width: 200px;
+	cursor: pointer;
+	font-size: 26px;
+	line-height: 56px;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #fff;
+	margin-left: -2px;
+}
+
+.category ul li:first-child {
+	border-radius: 28px 0px 0px 28px;
+	border-left: 1px solid #fff;
+}
+
+.category ul li:last-child {
+	border-radius: 0px 28px 28px 0px;
+	border-right: 1px solid #fff;
+}
+
+.category ul li.sel {
+	background-color: #fff;
+	color: #276852;
+}
+
+.div-newslist {
+	padding-top: 15px;
+	height: 1330px;
+	overflow-y: auto;
+}
+
+.div-newslist ul {
+	padding: 0;
+	margin: 0;
+	list-style-type: none;
+}
+
+.div-newslist .tab-news {
+	margin: auto;
+	margin-top: 30px;
+	width: 1040px;
+	table-layout: fixed;
+}
+
+.div-newslist .topnews_img {
+	padding-right: 12px;
+	width: 267px;
+	height: 167px;
+}
+
+.div-newslist .topnews_img div {
+	background-size: 100% 100%;
+	height: 167px;
+	width: 253px;
+}
+
+.div-newslist .news_title {
+	font-weight: bold;
+	font-size: 26px;
+	overflow: hidden;
+	white-space: nowrap;
+	word-break: break-all;
+	text-overflow: ellipsis;
+}
+
+.div-newslist .news_content {
+	font-size: 24px;
+	word-wrap: break-word;
+	word-break: break-all;
+	white-space: normal;
+	padding: 5px 4px 0 4px;
+	height: 108px;
+}
+
+.div-newslist .news_time {
+	font-size: 18px;
+	padding-top: 10px;
+}
+
+.layui-flow-more {
+	display: none;
+}
+
+
+/*中部样式 end*/

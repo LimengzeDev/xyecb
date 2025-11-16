@@ -1,0 +1,358 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班级评比</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			@media (max-width:768px) {
+				.head {
+					padding-top: 13%
+				}
+
+				.head-bottom {
+					margin-top: 7%;
+					padding-bottom: 1%
+				}
+			}
+
+			.middle {
+				width: 1793px;
+				height: 858px;
+				background: rgba(21, 47, 60, 1);
+				border: 1px solid rgba(91, 255, 218, 1);
+				border-radius: 10px;
+			}
+
+			.highcharts-title {
+				text-align: center;
+				height: 35px;
+				line-height: 35px;
+			}
+
+			.highcharts-title span {
+				padding: 0;
+				margin: 0
+			}
+
+			/*内容头部*/
+			.category {
+				width: 600px;
+				height: 50px;
+				margin: 30px;
+			}
+
+			.category ul li {
+				float: left;
+				color: #5BFFDA;
+				height: 50px;
+				margin: 0px 10px;
+				font-size: 30px;
+				width: 232px;
+				line-height: 50px;
+				text-align: center;
+			}
+
+			.category ul li.sel {
+				color: #FFFFFF;
+				background-image: url(images/ratingSel.png);
+			}
+
+			.middle-grade {
+				width: 350px;
+				height: 50px;
+				margin: 30px;
+			}
+
+			.middle-grade ul li {
+				float: left;
+				height: 40px;
+				line-height: 40px;
+			}
+
+			.middle-grade span {
+				padding: 3px 20px
+			}
+
+			.middle-grade span.sel {
+				color: #FFFFFF;
+				border-radius: 2px;
+				background: rgba(0, 0, 0, 0.2);
+			}
+
+			.statistics {
+				text-align: center;
+				font-size: 14px;
+				height: 50px;
+				line-height: 40px;
+			}
+
+			#ddlGrade {
+				width: 100px;
+			}
+
+			option {
+				background: #152f3c;
+			}
+
+			.noDate {
+				display: block;
+				width: 100%;
+				height: 580px;
+				text-align: center;
+				line-height: 580px;
+				color: #2393E3;
+			}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div>
+					<div class="category fl">
+						<ul>
+							<li action="GetGradeClassPingbi" class="sel">班级评比</li>
+							<li action="GetGradeRedFlagHighcharts">流动红旗</li>
+						</ul>
+					</div>
+					<div class="middle-grade fr">
+						<div class="fl">
+							<select id="ddlGrade"></select>
+						</div>
+						<div class="fl" style="margin-left: 15px;">
+							<ul class="grade">
+								<li><span value='0' class="timeType sel">日</span></li>
+								<li><span value='1' class="timeType">周</span></li>
+								<li><span value='2' class="timeType">月</span></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="cb"></div>
+				<div class="highcharts-title">
+					<span class="fenshu" xiaoshu="2" style="float: left; font-size: 16px; margin-left: 88px;">分数</span>
+					<span class="xiangxi"><a style="float: right; color: #2393E3;font-size: 16px;margin-right: 88px;"
+							href="classRating-show.html">详情>></a></span>
+				</div>
+				<div id="classRating" style="height:650px;width: 90%; margin-left: 5%;"></div>
+			</div>
+			<div class="menu">
+				<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+				<div class="menu2">
+					<ul>
+						<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="school-note-list.html">校园<br />动态</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="studentAttendance.html">学生<br />考勤</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="teacherAttendance.html">教师<br />考勤</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="classRating.html">班级<br />评比</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="class-active.html">活跃<br />统计</a></span></li>
+						<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span>
+						</li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="classBrande.html">设备<br />监控</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;">
+								<a href="guestbook-exam.html">考场<br />留言</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="system.html">系统<br />设置</a></span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				RedirectTimer(30000);
+				BindGrade();
+				highcharts();
+				//班级评比-流动红旗
+				$('.category ul li').click(function() {
+					//筛选样式
+					$(this).addClass("sel").siblings().removeClass("sel");
+					$(".grade span.timeType").removeClass("sel");
+					$(".grade span.timeType:first").addClass("sel").siblings().removeClass("sel");
+					if ($('.category ul li.sel').attr("action") != "GetGradeClassPingbi") {
+						$('.fenshu').html("次数").attr("xiaoshu", "0");
+						$('.xiangxi').hide();
+						$('.grade').hide();
+					} else {
+						$('.fenshu').html("分数").attr("xiaoshu", "2");
+						$('.xiangxi').show();
+						$('.grade').show();
+					}
+					highcharts();
+				});
+				//日周月
+				$('.grade span.timeType').click(function() {
+					if (!$(this).hasClass("sel")) {
+						$('.grade span.timeType').removeClass("sel");
+						$(this).addClass("sel");
+						highcharts();
+					}
+				});
+				//年级
+				$('#ddlGrade').change(function() {
+					highcharts();
+				});
+			})
+			//绑定年级
+			function BindGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					async: false,
+					data: {
+						"action": "GetGradeInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(msg.data).each(function() {
+								$("#ddlGrade").append("<option value='" + this.ID + "'>" + this.GradeName +
+									"</option>");
+							});
+						}
+					}
+				});
+			}
+			//统计图
+			function highcharts() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					dataType: 'json',
+					data: {
+						"action": $('.category ul li.sel').attr("action"),
+						"timeType": $(".grade span.timeType.sel").attr("value"),
+						"gradeId": $("#ddlGrade").val()
+					},
+					success: function(msg) {
+						if (msg.xdata.length > 0) {
+							$('#classRating').highcharts({
+								chart: {
+									type: 'column',
+									backgroundColor: 'transparent'
+								},
+								credits: {
+									enabled: false
+								}, //右下角版权信息
+								exporting: {
+									enabled: false
+								}, //右上角打印及导出功能
+								title: {
+									text: false
+								},
+								plotOptions: {
+									column: {
+										maxPointWidth: 50,
+										borderColor: "rgba(21, 47, 60, 1)"
+									}
+								},
+								xAxis: {
+									type: 'category',
+									labels: {
+
+										style: {
+											color: '#ffffff', //颜色
+											fontSize: '12px' //字体
+										}
+									},
+
+								},
+								yAxis: {
+									allowDecimals: false, //间隔不为小数
+									gridLineWidth: 0,
+									min: 0,
+									title: {
+										text: null
+									},
+									labels: {
+										style: {
+											color: '#ffffff', //颜色
+										},
+										tickWidth: 1,
+										lineColor: '#ffffff', //设置坐标颜色  
+										lineWidth: 1, //设置坐标宽度  
+									},
+									gridLineWidth: 0,
+									lineWidth: 1,
+									tickWidth: 1,
+								},
+								legend: {
+									enabled: false
+								},
+								tooltip: {
+									pointFormat: $('.fenshu').html() + ': <b>{point.y:.f}</b>'
+								},
+								series: [{
+									name: $('.fenshu').html(),
+									data: msg.xdata,
+									dataLabels: {
+										enabled: true,
+										rotation: 0,
+										align: 'center',
+										format: '{point.y:.' + $('.fenshu').attr("xiaoshu") +
+										'f}', // :.1f 为保留 1 位小数
+										y: 5,
+										style: {
+											color: "#fff",
+											textShadow: false
+										}
+									}
+
+								}]
+							});
+						} else {
+							$('#classRating').addClass("noDate").html("暂无数据");
+						}
+
+
+					}
+				});
+			}
+		</script>
+
+	</body>
+
+</html>

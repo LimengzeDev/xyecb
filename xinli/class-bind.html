@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+
+
+		<style>
+			body {
+				color: #fff;
+			}
+
+			.template {
+				display: none;
+			}
+
+			.title {
+				line-height: 90px;
+				height: 90px;
+				text-align: center;
+				color: #000;
+				font-size: 34px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				position: relative;
+			}
+
+			.system {
+				height: 100%;
+			}
+
+			.list {
+				height: 100%;
+			}
+
+			/*班级设置*/
+
+			.system .list ul {
+				list-style: none;
+				width: 100%;
+				display: inline-block;
+				padding: 20px;
+				margin: 0px;
+			}
+
+			.system .list li {
+				cursor: pointer;
+				background: #dffafe;
+				margin: 8px;
+				width: 200px;
+				height: 90px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				overflow: auto;
+				float: left;
+			}
+
+			.system .list li.blg1 {
+				background: #F9A00B;
+			}
+
+			.system .list li.blg1 span {
+				color: #fff;
+			}
+
+			.system .list li span {
+				display: block;
+				text-align: center;
+				color: #000;
+			}
+
+			.system .list li span.bg {}
+
+			.function_list {
+				height: calc(100% - 90px);
+				overflow-y: auto;
+			}
+		</style>
+	</head>
+
+	<body class="plus default">
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bbcr2">
+				<div class="system">
+					<div class="list">
+						<!--<div class="title">
+							班级设置
+							<a class="fr card" style="font-size: 20px;margin-left: 50px;position: absolute;left: 0; color: #000;">[刷卡显示卡号]</a>
+						</div>
+						<div class="classlist">
+							<ul></ul>
+						</div>
+						<div class="title">
+							楼牌设置
+						</div>
+						<div class="loupai_list">
+							<ul></ul>
+						</div>-->
+						<div class="title">
+							功能室设置
+						</div>
+						<div class="function_list">
+							<ul></ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+
+			$(function() {
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				if (plus) {
+					//刷卡事件
+					plus.serialport.ReadCardNo(function(result) {
+						$(".card").html(result);
+					}, function(result) {
+
+					});
+				}
+				//管理员才可调试班级等设置	
+				classlist();
+			})
+
+			function classlist() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getClassListByColumnId&type=ClassInfo',
+					dataType: "json",
+					data: {
+						"id": columnId
+					},
+					cache: false,
+					success: function(result) {
+						if (result && result.code) {
+							//功能室
+							$.each(result.obj1, function(i, n) {
+								if (n.CategoryCode == "45") {
+									var _li = $('<li></l>').click(function() {
+										var li = $(this);
+										placeId = n.ID;
+										localStorage.setItem("placeId", n.ID);
+										$("li").removeClass("blg1");
+										li.addClass("blg1");
+										SaveEcbInfo();
+									});
+									if (placeId) {
+										if (n.ID.toString().toLowerCase() == placeId.toString()
+										.toLowerCase()) {
+											_li.addClass("blg1");
+										}
+									}
+									_li.append($('<span>' + n.Name + '</span>'));
+									$('.system .function_list ul').append(_li);
+								}
+							});
+						}
+					}
+				});
+			}
+
+			function SaveEcbInfo() {
+				var uid = getUUID();
+				if (uid) {
+					$.ajax({
+						type: "get",
+						url: url + '/api/ecb/api.ashx?action=SaveEcbInfo&type=EcbInfo',
+						dataType: "json",
+						data: {
+							"id": localStorage.getItem("placeId"),
+							"uid": uid,
+							"brandType": localStorage.getItem("brandsType")
+						},
+						complete: function() {
+						},
+						cache: false
+					})
+				}
+			}
+		</script>
+	</body>
+
+</html>

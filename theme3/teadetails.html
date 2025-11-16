@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教师详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../css/swiper.min.css" />
+		<style>
+			.middle-top {
+				height: 380px;
+				border-bottom: 1px solid #fff;
+			}
+
+			.middle-top>div {
+				float: left;
+				height: 100%;
+			}
+
+			.middle-top .info {
+				width: 360px;
+				border-right: 1px solid #fff;
+			}
+
+			.middle-top .info .teaname {
+				font-weight: bold;
+				text-align: center;
+			}
+
+			.middle-right {
+				width: 1360px;
+				padding: 0px 70px;
+				line-height: 2em;
+				overflow-y: auto;
+			}
+
+			.middle-right-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 115px;
+				margin: 0;
+			}
+
+			.photo {
+				width: 157px;
+				height: 180px;
+				padding: 0;
+				margin: auto;
+				margin-top: 50px;
+				border-radius: 6px;
+			}
+
+			.position {
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+			}
+
+			.motto {
+				width: 700px;
+				margin: auto;
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+			}
+
+			.middle-bottom {
+				position: relative;
+				float: left;
+				height: 447px;
+			}
+
+			.middle-bottom>div {
+				float: left;
+				height: 100%;
+			}
+
+			.middle-bottom .info {
+				width: 360px;
+				padding: 20px;
+				border-right: 1px solid #fff;
+				overflow: auto;
+			}
+
+			.tea-class {
+				height: 141px;
+				overflow-y: auto;
+				font-size: 30px;
+				color: rgba(253, 194, 12, 1);
+			}
+
+			.tea-class li {
+				width: 100%;
+				text-align: center;
+			}
+
+			.tea-subject {
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+				font-size: 36px;
+				display: flex;
+				flex-wrap: wrap;
+				max-height: 100px;
+				min-height: 44px;
+				overflow-y: auto;
+			}
+
+			.tea-subject .subject {
+				width: 50%;
+			}
+
+			.middle-bottom-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 115px;
+				margin: 0;
+			}
+
+			.swiper-container {
+				width: 1370px;
+				overflow: hidden;
+				overflow-x: auto;
+			}
+
+			.swiper-slide {
+				width: 330px;
+			}
+
+			.pic {
+				margin: auto;
+				width: 294px;
+				height: 173px;
+				display: block;
+				background-position: center center;
+				-webkit-background-size: cover;
+				-moz-background-size: cover;
+				background-size: cover;
+				background-repeat: no-repeat;
+				margin: 0 20px;
+			}
+
+			.pic img {
+				height: 100%;
+				width: 100%;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="middle-top">
+					<div class="info">
+
+						<div class="photo"></div>
+
+						<p class="teaname">
+							<b>
+								<!--刘佳晨-->
+							</b>
+						</p>
+						<p class="position">
+
+						</p>
+					</div>
+					<div class="middle-right">
+						<div class="middle-right-title tc bbcr3">
+							个人简介
+						</div>
+						<div class="profile fl">
+
+						</div>
+					</div>
+				</div>
+				<div class="middle-bottom">
+					<div class="info">
+						<p>任教科目</p>
+						<div class="tea-subject"></div>
+						<p>任教班级</p>
+						<ul class="tea-class"></ul>
+					</div>
+
+					<div class="swiper-container">
+						<p class="middle-bottom-title">个人风采</p>
+						<div class="swiper-wrapper works">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+		<div class="btn-back"></div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				var userId = $.getUrlParam("teaid");
+				RedirectTimer(30000);
+				getTeacherWork(userId);
+				GetTeacherInfo(userId);
+			})
+
+			function GetTeacherInfo(teaid) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TeacherInfo",
+					data: {
+						"action": "getUserInfo",
+						"id": teaid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							$(".teaname").html(result.data.teacherName);
+							//任教班级
+							$(".tea-class").html("");
+							$.each(result.data.classList, function(i, n) {
+								$(".tea-class").append("<li>" + n.className + "</li>");
+							});
+
+							//任教科目
+							$(".tea-subject").html("");
+							//填充数据
+							$.each(result.data.subjects, function(i, n) {
+								$(".tea-subject").append("<span class='subject'>" + n + "</span>");
+							});
+
+							//头像
+							if (result.data.photo.length > 0) {
+								$(".photo").css("background-image", "url(" + webUrl + result.data.photo + ")");
+							} else {
+								$(".photo").css("background-image", "url(images/index/menu_teacher1.png)");
+							}
+
+							//职务和职称
+							$(".position").html(result.data.UserTypeName);
+							//个人简介
+							$(".profile").html(result.data.UserSummary);
+						}
+					}
+				})
+			}
+
+			//获取教师作品
+			function getTeacherWork(teaid) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getTeacherWork&type=TeacherInfo',
+					data: {
+						"id": teaid
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.data.length > 0) {
+								//填充数据
+								$.each(msg.data, function(i, n) {
+									var uploadFilePath = n.UploadFilePath.split('|');
+									for (i = 0; i < uploadFilePath.length; i++) {
+										if (uploadFilePath[i] == "") return;
+										$('<li  class="swiper-slide pic"><img src="' + (webUrl +
+												uploadFilePath[i]) +
+											'" /><a style="text-align:center;display:block;margin-top: 10px">' +
+											n.Title + '</a></li>').appendTo(
+											'.works');
+									}
+								});
+								$('.works img').click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).attr("src")
+											}]
+										}
+									});
+								})
+							}
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

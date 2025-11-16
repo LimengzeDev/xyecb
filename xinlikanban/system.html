@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+
+		<style>
+			.default {
+				overflow: hidden;
+			}
+
+			.frame {
+				text-align: center;
+				position: relative;
+				padding-top: 210px;
+				width: 1740px;
+				height: 860px;
+				background: rgba(17, 47, 44, 0.40);
+				border: 1px solid #0c5254;
+			}
+
+			.frame>.title {
+				width: 100%;
+				text-align: center;
+				position: absolute;
+				top: 0;
+			}
+
+			.frame>.title>.title_bg {
+				width: 492px;
+				height: 74px;
+				font-size: 32px;
+				line-height: 74px;
+				color: #57C3C6;
+				background-repeat: no-repeat;
+				background-size: 100% 100%;
+				display: inline-block;
+			}
+
+			/* 智慧班牌信息简介 */
+
+			.ecb-info {
+				width: 1616px;
+				height: 234px;
+				background: #10201d;
+				border-radius: 30px;
+				margin: 0px auto;
+			}
+
+			/* 公司介绍 */
+
+			.company-info {
+				float: left;
+				color: #57C3C6;
+				font-family: cursive;
+				width: 60%;
+				line-height: 234px;
+				font-size: 36px;
+			}
+
+			/* 硬件信息 */
+
+			.hardware-info {
+				float: left;
+				color: #fff;
+				width: 40%;
+			}
+
+			.hardware-info .title {
+				display: block;
+				font-size: 36px;
+				text-align: center;
+				color: #fff;
+				float: left;
+				line-height: 234px;
+			}
+
+			.hardware-info .other {
+				margin-left: 100px;
+				font-size: 24px;
+				margin-top: 60px;
+				text-align: left;
+				float: left;
+			}
+
+			/* 系统设置功能 */
+
+			.setting-list {
+				display: flex;
+				justify-content: center;
+				width: 1625px;
+				margin: auto;
+				padding-top: 100px;
+				margin-top: 45px;
+			}
+
+			.setting-list ul {
+				width: 980px;
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+
+			.setting-list ul li {
+				flex: 0 0 33.333%;
+			}
+
+			.setting-list ul li a {
+				display: inline-block;
+				font-size: 30px;
+				white-space: nowrap;
+				-webkit-user-select: none;
+				-ms-user-select: none;
+				-webkit-tap-highlight-color: transparent
+			}
+
+			/* 返回桌面 */
+
+			.back-to-desktop:before {
+				content: ' ';
+				display: block;
+				height: 110px;
+				margin-bottom: 16px;
+				background: url(images/system/back-to-desktop.png) center no-repeat;
+			}
+
+			/* 清除缓存 */
+
+			.clear:before {
+				content: ' ';
+				display: block;
+				height: 110px;
+				margin-bottom: 16px;
+				background: url(images/system/clear.png) center no-repeat;
+			}
+
+			/* 检查更新 */
+
+			.update:before {
+				content: ' ';
+				display: block;
+				height: 110px;
+				margin-bottom: 15px;
+				background: url(images/system/update.png) center no-repeat;
+			}
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content" style="min-height: 1080px;">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/tongzhi.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="fl hera-title">
+					<span></span>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="frame">
+				<div class="title">
+					<div class="title_bg">
+						设置
+					</div>
+				</div>
+				<div class="ecb-info">
+					<div class="company-info left">
+						<div class="desc">
+							<div class="slogan">
+								<span>智慧班牌，看得见的信息化</span>
+							</div>
+						</div>
+					</div>
+					<div class="hardware-info">
+						<div class="title">
+							设备信息
+						</div>
+						<div class="other">
+							<p class="uid">设备标识码：</p>
+							<!--<p class="class-name">绑定班级：</p>-->
+							<!--<p class="mac-address">MAC地址：</p>-->
+							<p class="version">版本信息：</p>
+						</div>
+					</div>
+					<div class="bottomline" style="position: absolute;margin: 0;bottom: 0;width: 100%;"></div>
+				</div>
+				<div class="setting-list">
+					<ul>
+						<li>
+							<a class="back-to-desktop hidden" href="javascript:swiperCard('backdesk');">退出系统</a>
+						</li>
+						<li>
+							<a class="clear hidden" href="javascript:hasChache();">恢复出厂</a>
+						</li>
+						<li>
+							<a class="update hidden" href="javascript:checkVersion(true);">检查更新</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="btn-back">返回</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/Update-confirm.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var clickCount = 0;
+			var clickTimeout;
+			$(function() {
+				//设备编号
+				$('.uid').html("设备标识：" + getUUID());
+				//版本信息
+				if (plus) {
+					$('.version').html("版本信息：" + plus.runtime.version);
+				}
+				RedirectTimer(60000);
+				ValidateLogin();
+
+				$(".systemlist li").click(function() {
+					$(".system").html('');
+					$(this).addClass("select").siblings().removeClass("select");
+					if (typeof(eval(this.id)) == "function") {
+						eval(this.id + "();");
+					}
+				});
+
+				//点击任意位置10次退出系统
+				$('.version').on("touchstart", function() {
+					clickCount++;
+					if (clickCount > 9) {
+						clickCount = 0;
+						layer.prompt({
+							title: '请输入管理密码',
+							formType: 1
+						}, function(val, index) {
+							var date = new Date();
+							var m = (date.getMonth() + 1).toString();
+							if (m.length == 1) {
+								d = "0" + d;;
+							}
+							var d = (date.getDate()).toString();
+							if (d.length == 1) {
+								d = "0" + d;
+							}
+							if (val == d + m) {
+								backdesk();
+								layer.close(index);
+							}
+						});
+					}
+					if (clickTimeout) {
+						clearTimeout(clickTimeout);
+					}
+					clickTimeout = setTimeout(function() {
+						clickCount = 0;
+					}, 1000);
+				})
+			})
+			/* 返回桌面 */
+			function backdesk() {
+				if (!plus) return;
+				plus.runtime.quit();
+			}
+
+			function hasChache() {
+				swiperCard('cleancache');
+			}
+
+			function cleanCache() {
+				plus.cache.calculate(function(size) {
+					plus.nativeUI.confirm("是否确认恢复出厂设置?", function(event) {
+						var tapIndex = event.index;
+						switch (tapIndex) {
+							case 0:
+								plus.cache.clear(function() {
+									//清除设备的绑定
+									$.ajax({
+										type: "get",
+										url: url + "/api/ecb/api.ashx?type=EcbInfo",
+										data: {
+											"action": "DeleteEcb",
+											"seriaNo": getUUID()
+										},
+										success: function(msg) {
+											if (msg.code) {
+												localStorage.clear();
+												parent.window.location.href =
+													"../theme3/ecb-auth.html";;
+											} else {
+												alert(msg.msg);
+											}
+										}
+									});
+								});
+								break;
+							case 1:
+								break;
+							default:
+								break;
+						}
+					}, {
+						"title": "恢复出厂",
+						"buttons": ["确认", "取消"],
+					});
+				});
+			}
+		</script>
+	</body>
+
+</html>

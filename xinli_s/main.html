@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title></title>
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<script src="../js/faceHelper.js"></script>
+		<style>
+			html,
+			body {
+				margin: 0;
+				width: 1080px;
+				height: 1920px;
+				overflow: hidden;
+			}
+
+			html {
+				background-color: #fff;
+			}
+
+			iframe {
+				border: none;
+				background-color: #FFFFFF;
+			}
+
+			.sweet-alert h2 {
+				overflow: visible;
+			}
+
+			.msg {
+				font-size: 22px;
+				line-height: 40px;
+				background-color: #FFFFFF;
+				width: 1650px;
+				height: 900px;
+			}
+
+			body .layui-layer-setwin .layui-layer-close2 {
+				right: 0;
+				top: 0;
+				width: 44px;
+				height: 44px;
+				position: relative;
+				background: url(../theme3/images/close.png) no-repeat center center;
+			}
+
+			body .layui-layer-setwin .layui-layer-close2:hover {
+				background-position: 0 0;
+			}
+
+			.photo {
+				height: 0;
+				padding-bottom: 133.33%;
+				overflow: hidden;
+				background-position: center center;
+				background-repeat: no-repeat;
+				-webkit-background-size: cover;
+				-moz-background-size: cover;
+				background-size: cover;
+				background-repeat: no-repeat;
+			}
+
+			.student_list {
+				overflow: hidden;
+				overflow-y: auto;
+				padding: 10px;
+				height: 750px;
+			}
+
+			.student_list li {
+				float: left;
+				position: relative;
+				margin: 10px;
+			}
+
+			.student_list .photo {
+				border-radius: 50%;
+				padding-bottom: 100%;
+				margin: 0;
+				width: 98px;
+			}
+
+			.student_list .stuName {
+				margin-top: 10px;
+				text-align: center;
+			}
+
+			.msg .title {
+				text-align: center;
+				height: 70px;
+			}
+
+			.msg .title ul {
+				width: 600px;
+				display: inline-block;
+			}
+
+			.msg .title ul li {
+				float: left;
+				margin: 10px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<iframe id='main' src="index.html" allowfullscreen frameborder="0" width="1080" height="1920"
+			border="0"></iframe>
+		<div class="noNet"
+			style="position: absolute;z-index: 999;left: 0;top: 0;padding: 6px 30px;background-color: rgba(0,0,0,.3);font-size: 30px;display: none;color: #fff">
+			脱机运行中
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/wifi.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var socket;
+			var isreboot = false;
+			var lockReconnect = false;
+			var onlineTime;
+			var onlineTimeNum;
+			var msgtimer;
+			var endNumTime;
+			var attendLayer;
+			var curWidth = window.screen.width;
+			var targetWidth = 1080;
+			var scale = curWidth / targetWidth;
+			var meta = document.createElement("meta");
+			meta.name = "viewport";
+			meta.content = 'initial-scale=' + scale + ',minimum-scale=' + scale + ',maximum-scale=' + scale + '';
+			document.head.appendChild(meta);
+			$(function() {
+				setupBackgroundCleaning();
+				//班牌设备总时长
+				onlineTime = localStorage.getItem("onlineTime");
+				onlineTimeNum = localStorage.getItem("onlineTimeNum") != null ? localStorage.getItem("onlineTimeNum") :
+					0;
+				if (onlineTime == null) {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=EcbInfo",
+						cache: false,
+						data: {
+							"action": "GetEcbInfoBySeriaNo",
+							"seriaNo": getUUID()
+						},
+						
+						success: function(msg) {
+							if (msg.code) {
+								onlineTime = msg.data.OnlineTime != null ? msg.data.OnlineTime : 0;
+								localStorage.setItem("onlineTime", onlineTime);
+								localStorage.setItem('placeId', msg.data.PlaceId);
+								if (msg.data.IsTest) {
+									localStorage.setItem("isLog", "true");
+									isLog = true
+								} else {
+									localStorage.setItem("isLog", "false");
+									isLog = false
+								}
+							} else {
+								alert(msg.msg);
+							}
+						}
+					});
+				}
+				GetEcbConfig();
+				//获取验证
+				CheckAuth();
+				setTimeout(GetReBootTime, 10000);
+				WebSorkct();
+				GetWebSorkct();
+				CheckNet();
+			})
+
+			function Swipe() {
+				//刷卡事件
+				plus.serialport.ReadCardNo_plus(function(result) {
+					SwipeCard(result);
+				}, function(result) {});
+			}
+
+			function SwipeCard(no) {
+				var _stu = $('.student-ul li[cardno=' + no + ']');
+				if (socket && _stu && (_stu.attr("class") == "_lack" || _stu.attr("class") == "_leave")) {
+					socket.send("{'Action':'attendance','Info':'" + localStorage.getItem("placeId") + '|' + no + "'}");
+				}
+			}
+
+			function WebSorkct() {
+				try {
+					localStorage.setItem("hasNet", "false");
+					var webSorkctIp = localStorage.getItem("webSorkctIp");
+					if (webSorkctIp && webSorkctIp.length > 0) {
+						if (typeof(WebSocket) == "undefined") {
+							return;
+						}
+						//实现化WebSocket对象，指定要连接的服务器地址与端口
+						socket = new WebSocket("ws://" + webSorkctIp);
+						socket.onopen = function() {
+							if (localStorage.getItem("hasNet") == "false") {
+								localStorage.setItem("hasNet", "true");
+								$('.noNet').hide();
+								console.log("webSorket连接成功");
+								redirect("index.html", true);
+							}
+							socket.send("{'Action':'open','Info':{'ClientType':'ecb','UserId':'" + getUUID() + "'}}");
+							heartCheck.reset().start();
+						};
+						//获得消息事件
+						socket.onmessage = function(msg) {
+							//重置心跳
+							heartCheck.reset().start();
+							var results = JSON.parse(msg.data);
+							if (results.action != "setMode") {
+								console.log("收到消息:" + results.action + "详细:" + results.info);
+							}
+							switch (results.action) {
+								case "setMode":
+									if (',warning.html,welcome.html,exam.html,inclass.html,offschool.html,index.html,schoolspread.html,temp_kq.html,exam_sh.html,'
+										.indexOf(
+											"," + pageName() + ",") == -1) {
+										return;
+									}
+									if ($("body .layui-layer-content", window.frames[0].document).length > 0) {
+										return;
+									}
+									//班牌模式
+									switch (results.info) {
+										case "1": //紧急通知
+											redirect('warning.html');
+											return;
+										case "2": //欢迎模式
+											redirect('welcome.html');
+											return;
+										case "7": //校宣模式
+											redirect("schoolspread.html");
+											return
+										case "6": //正常模式
+											redirect("index.html");
+											return
+										case "9": //社会考试模式
+											redirect("exam_sh.html", results.reload);
+											plus.device.setVolume(0);
+											return
+										case "10": //临时考勤
+											redirect("temp_kq.html");
+											plus.device.setVolume(0);
+											return;
+									}
+									break;
+								case "setClass":
+									localStorage.setItem("classId", results.info);
+									redirect("index.html", true);
+									break;
+								case "reBoot":
+									if (isreboot) {
+										return;
+									}
+									isreboot = true;
+									var second = 10;
+									var index = layer.confirm('功能室将在' + second + '秒后重启!', {
+										title: '通知',
+										btn: ['立即重启', '取消'] //按钮
+									}, function() {
+										plus.xueyunApi.SetReboot();
+										isreboot = false;
+										layer.close(index);
+									}, function() {
+										isreboot = false;
+										second = 0;
+										layer.close(index);
+									});
+									var time = setTimeout(ChangeTime, 1000);
+
+									function ChangeTime() {
+										second--;
+										$('.layui-layer-content').html('功能室将在' + second + '秒后重启!');
+										if (second < 1) {
+											if (isreboot) {
+												isreboot = false;
+												plus.xueyunApi.SetReboot();
+											}
+											layer.close(index);
+										} else {
+											setTimeout(ChangeTime, 1000);
+										}
+									}
+									break;
+								case "setLedOn": //亮屏
+									plus.xueyunApi.SetLedOn();
+									break;
+								case "setLedOff": //灭屏
+									plus.xueyunApi.SetLedOff();
+									break;
+								case "msg": //弹消息
+									updateAttend(results.userId, results.code);
+									break;
+								case "ReBootTime": //设置开关机时间
+									GetReBootTime();
+									break;
+								case "UpdateApp":
+									checkVersion_sorket(); //更新app
+									break;
+								case "UpdateFaceModel":
+									checkVersion_sorket(1); //更新人脸
+									break;
+								case "SyncFaceData": //更新人脸库
+									plus.faceHelper.syncData(columnId, getUUID(), url, placeId);
+									break;
+								case "ReissueFaceInfo":
+									plus.faceHelper.reissueFaceInfo(columnId, getUUID(), url, results.info)
+									break;
+								case "deleteLocalFaceInfo": //删除人脸库
+									plus.faceHelper.deleteLocalFaceInfo();
+									break;
+								case "getLog": //获取日志
+									UploadLog(results.info);
+									break;
+							}
+						};
+						//发生了错误事件
+						socket.onerror = function() {
+							reconnect();
+						};
+						socket.onclose = function() {
+							console.log("断网重连2");
+							localStorage.setItem("hasNet", "false");
+							$('.noNet').show();
+							reconnect();
+						};
+					} else {
+						GetWebSorkct();
+					}
+
+				} catch (e) {
+					reconnect();
+				}
+			}
+
+			function reconnect() {
+				if (lockReconnect) return;
+				lockReconnect = true;
+				setTimeout(function() { //没连接上会一直重连，设置延迟避免请求过多
+					WebSorkct();
+					lockReconnect = false;
+				}, 30000);
+			}
+			//心跳检测
+			var heartCheck = {
+				timeout: 36000,
+				timeoutObj: null,
+				serverTimeoutObj: null,
+				reset: function() {
+					clearTimeout(this.timeoutObj);
+					clearTimeout(this.serverTimeoutObj);
+					return this;
+				},
+				start: function() {
+					var self = this;
+					this.timeoutObj = setTimeout(function() {
+						//累加总时长
+						onlineTimeNum++;
+						onlineTime = Number(onlineTime) + 0.01;
+						localStorage.setItem("onlineTimeNum", onlineTimeNum);
+						localStorage.setItem("onlineTime", onlineTime);
+						if (onlineTimeNum >= 10) {
+							onlineTimeNum = 0;
+							localStorage.setItem("onlineTimeNum", onlineTimeNum);
+							socket.send("{'Action':'onlineTime','Info':'" + onlineTime + "'}");
+						}
+						//这里发送一个心跳，后端收到后，返回一个心跳消息，
+						//onmessage拿到返回的心跳就说明连接正常
+						socket.send("{'Action':'autoSetMode','Info':'" + getUUID() + "'}");
+						self.serverTimeoutObj = setTimeout(function() {
+							//如果超过一定时间还没重置，说明后端主动断开了
+							//如果onclose会执行reconnect，我们执行ws.close()就行了.如果直接执行reconnect 会触发onclose导致重连两次
+							socket.close();
+						}, self.timeout)
+					}, this.timeout)
+				}
+			}
+
+			function GetWebSorkct() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=GetWebSorkct&type=EcbInfo',
+					dataType: "html",
+					data: {
+						"columnId": columnId
+					},
+					
+					success: function(result) {
+						if (result && result.length > 0&& result.length < 100) {
+							if (result != localStorage.getItem("webSorkctIp")) {
+								localStorage.setItem("webSorkctIp", result);
+								WebSorkct();
+							}
+						} else {
+							setTimeout(GetWebSorkct, 30000); //30秒后重试
+						}
+					},
+					error: function() {
+						setTimeout(GetWebSorkct, 30000); //30秒后重试
+					}
+				});
+			}
+			//获取配置信息
+			function GetEcbConfig() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetEcbConfig",
+						"columnid": columnId
+					},
+					
+					success: function(msg) {
+						if (msg.code && msg.data.AttendanceMode && msg.data.EnableAttedanceMode) {
+							localStorage.setItem("AttendanceMode", msg.data.AttendanceMode);
+							localStorage.setItem("EnableAttedanceMode", msg.data.EnableAttedanceMode);
+						}
+					}
+				});
+			}
+
+			function cleanMsg() {
+				clearTimeout(msgtimer);
+				msgtimer = null;
+				layer.close(attendLayer);
+			}
+		</script>
+
+	</body>
+
+</html>

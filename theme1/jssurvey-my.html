@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>我的满意度</title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			/*满意度调查 begin*/
+			
+			.jssurvey_teacher {
+				height: 100%;
+			}
+			
+			.jssurvey_teacher .blg2 {
+				background-color: rgba(0, 0, 0, 0.2);
+				color: white !important;
+			}
+			
+			.jssurvey_teacher p {
+				font-size: 36px;
+				padding: 30px 0px 30px 40px;
+				margin: 0;
+			}
+			/*列表*/
+			
+			.jssurvey_teacher .jssurvey-list {
+				overflow-y: auto;
+				height: 24%;
+			}
+			
+			.jssurvey_teacher .jssurvey-list li {
+				padding: 12px;
+				margin: 0 0 16px 0;
+				overflow: hidden;
+			}
+			
+			.jssurvey_teacher .jssurvey-list li span {
+				float: left;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				width: 850px;
+				overflow: hidden;
+				margin-left: 30px;
+			}
+			
+			.jssurvey_teacher .jssurvey-list li i {
+				float: right;
+			}
+			/*图表*/
+			
+			.jssurvey_teacher .jssurvey-view {
+				padding-left: 45px;
+				color: white;
+				height: 540px;
+			}
+			/*图表大小*/
+			
+			#divPieChart,
+			#divPieChart1 {
+				width: 50%;
+				height: 80%;
+			}
+			/*tabs*/
+			
+			.jssurvey_teacher .jssurvey-view .nav-tabs {
+				border-bottom: 1px solid #F98A7A;
+				height: 53px;
+				margin: 5px 15px 20px 0;
+			}
+			
+			.jssurvey_teacher .jssurvey-view .nav-tabs>li {
+				float: left;
+				margin-bottom: -1px;
+			}
+			
+			.jssurvey_teacher .jssurvey-view .nav-tabs>li>a {
+				position: relative;
+				display: block;
+				padding: 12px 25px;
+			}
+			
+			.jssurvey_teacher .jssurvey-view .nav-tabs>li.active>a,
+			.repair-top .nav-tabs>li.active>a:hover {
+				cursor: default;
+				background-color: #FDC20C;
+				border-bottom-color: transparent;
+				color: white;
+				border-radius: 5px 5px 0 0;
+			}
+			/*满意度调查 end*/
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+            <div class="head bc">
+                <div class="head-left-message fl" style="display:block;">
+                    <div class="note-scroll">
+                        <div class="notecontent-scroll"><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="head-right fr">
+                    <span class="fl"></span>
+                    <ul class="calendar fl">
+                        <li class="calendar-date"></li>
+                        <li class="calendar-week"></li>
+                    </ul>
+                </div>
+                <div class="head-middle-weather fr">
+                    <!-- <img class="img-weather fl" src="" /> -->
+                    <ul class="fl">
+                        <li class="weather-situation"></li>
+                        <li class="weather-temperature tr"></li>
+                    </ul>
+                </div>
+            </div>
+			<div class="middle bc bbcr1">
+				<div class="jssurvey_teacher">
+					<p>
+						我的满意度
+					</p>
+					<div class="jssurvey-list">
+						<ul></ul>
+					</div>
+					<div class="jssurvey-view">
+						<ul class="nav-tabs" style="display:none;"></ul>
+						<div class="no-data">暂无数据</div>
+						<div id="divPieChart" style="float: left; margin-left:-30px;"></div>
+						<div id="divPieChart1" style="float: left;"></div>
+						<div style="clear:left;"></div>
+					</div>
+				</div>
+				<!--我的满意度-->
+			</div>
+			<div class="btn-back">
+				    返回上一级
+				    <div class="back-img"></div>
+				</div>
+		</div>
+					<script src="../js/jquery-1.11.3.min.js"></script>
+					 <script src="../js/layui/layui.js"></script>
+					
+					<script src="../js/config.js"></script>
+					<script src="js/Common.js"></script>
+				 <script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var flow;
+
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(60000);
+				//注意：选项卡 依赖 element 模块，否则无法进行功能性操作
+				layui.use(['flow', 'element', 'layer'], function() {
+					var element = layui.element;
+					var layer = layui.layer;
+
+					flow = layui.flow;
+					flow.load({
+						elem: '.jssurvey-list ul', //满意度调查-获取教师满意度-流加载容器
+						scrollElem: '.jssurvey-list', //滚动条所在元素，一般不用填，此处只是演示需要。
+						end: ' ',
+						done: function(page, next) { //执行下一页的回调
+							GetJSSurvey(page, next);
+						}
+					});
+				})
+			})
+			 
+			var subject;
+			var surveyId;
+			//选中tabs type 1表示报修物品tab  2表示物品申购tab 3表示满意度调查tab
+			function tabs_active() {
+				//获取教师科目ID，根据ID现实图表
+				subject = $(".jssurvey-view .nav-tabs li.active").attr("subjectid");
+				GetJSSurveyShow();
+			}
+
+			function GetJSSurvey(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx' + '?action=getSurveyList&type=WJDC',
+					data: {
+						userId: userId,
+						pageSize: 8,
+						currentPageIndex: page,
+						classid: classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if(result && result.code) {
+							$.each(result.data, function(i, n) {
+								if(n.IsOpen == true) {
+									var _li = $('<li></l>').click(function() {
+										$(".jssurvey-view .nav-tabs").css({
+											"display": "block"
+										});
+										$(this).addClass("blg2").siblings().removeClass("blg2");
+										surveyId = n.Id;
+										tabs_active();
+									});
+									if(i == 0) {
+										surveyId = n.Id;
+									}
+									_li.append('<i>' + new Date(n.StartDate).Format("yyyy/MM/dd") + '-' + new Date(n.EndDate).Format("yyyy/MM/dd") + '</i>');
+									_li.append('<span>' + n.Title + '</span>');
+									$('.jssurvey-list ul .layui-flow-more').before(_li);
+								}
+							});
+							//满意度调查-获取教师任课
+							if(result.obj) {
+								$(".jssurvey-view .nav-tabs").html("");
+								$.each(result.obj, function(i, n) {
+									var li = $("<li></li>");
+									li.attr("role", "presentation");
+									li.attr("subjectid", i);
+									li.append('<a href="#">' + n + '</a>');
+									$(".jssurvey-view .nav-tabs").append(li);
+								});
+								$(".jssurvey-view .nav-tabs li").eq(0).attr("class", "active");
+								$(".jssurvey-view .nav-tabs li").click(function() {
+									$(this).addClass("active").siblings().removeClass("active");
+									tabs_active();
+								});
+							}
+							$('.jssurvey-list li').eq(0).addClass("blg2");
+							$('.jssurvey-list li').eq(0).click();
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < result.pageCount);
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			};
+			var chart1;
+			var chart2;
+			//满意度调查-获取教师满意度图表
+			function GetJSSurveyShow() {
+				if(!subject || subject.length == 0) {
+					return;
+				}
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx' + '?action=getHighchartData&type=WJDC',
+					data: {
+						"surveyId": surveyId,
+						"userId": userId,
+						"classId": classid,
+						"subjectCode": subject,
+						"color": '#90ed7d|#f7a35c|#7cb5ec|#434348'
+					},
+					dataType: "json",
+					cache: false,
+					async: false,
+					success: function(result) {
+						if(result && result.code) {
+							$('#divPieChart1').show();
+							$('#divPieChart').show();
+							$('.no-data ').hide();
+							if(chart1) {
+								chart1.series[0].setData(JSON.parse(result.data.sbClassData), false);
+							}
+							if(chart2) {
+								chart2.series[0].setData(JSON.parse(result.data.sbData), false);
+							}
+							if(chart2 && chart1) {
+								chart1.redraw();
+								chart2.redraw();
+								return;
+							}
+							// 成功
+							chart1 = Highcharts.chart('divPieChart', {
+								chart: {
+									backgroundColor: 'rgba(0,0,0,0)',
+									type: 'pie',
+									plotBackgroundColor: null,
+									plotBorderWidth: null,
+									plotShadow: false,
+									backgroundColor: null
+								},
+								title: {
+									text: result.data.strTitle,
+									align: "center",
+									style: {
+										color: 'white',
+										fontWeight: "normal",
+										fontSize: '30px',
+									}
+								},
+								plotOptions: {
+									pie: {
+										allowPointSelect: true,
+										cursor: 'pointer',
+										dataLabels: {
+											enabled: false,
+										},
+										showInLegend: true
+									}
+								},
+								tooltip: {
+									headerFormat: '',
+									pointFormat: '\x3cspan style\x3d"color:{point.color}"\x3e\u25cf\x3c/span\x3e {point.name}: \x3cb\x3e{point.y}人\x3c/b\x3e\x3cbr/\x3e{point.percentage:.1f} %',
+									style: {
+										color: '#333',
+										fontWeight: "normal",
+										fontSize: '24px',
+									}
+								},
+								series: [{
+									name: '人数',
+									data: JSON.parse(result.data.sbClassData)
+								}],
+								credits: {
+									enabled: false //去除水印
+								},
+								legend: {
+									layout: 'horizontal',
+									align: 'center',
+									labelFormat: '{name}，{y}人，{percentage:.1f} %',
+									symbolRadius: 0,
+									verticalAlign: 'bottom',
+									itemStyle: {
+										color: 'white',
+										fontWeight: "normal",
+										fontSize: '20px',
+									}
+								}
+							});
+
+							chart2 = Highcharts.chart('divPieChart1', {
+								chart: {
+									type: 'pie',
+									backgroundColor: 'rgba(0,0,0,0)',
+									type: 'pie',
+									plotBackgroundColor: null,
+									plotBorderWidth: null,
+									plotShadow: false,
+									backgroundColor: null
+								},
+								title: {
+									text: result.data.strTotalTitle,
+									align: "center",
+									style: {
+										color: 'white',
+										fontWeight: "normal",
+										fontSize: '30px',
+									}
+								},
+								plotOptions: {
+									pie: {
+										allowPointSelect: true,
+										cursor: 'pointer',
+										dataLabels: {
+											enabled: false,
+										},
+										showInLegend: true
+									}
+								},
+								tooltip: {
+									headerFormat: '',
+									pointFormat: '\x3cspan style\x3d"color:{point.color}"\x3e\u25cf\x3c/span\x3e {point.name}: \x3cb\x3e{point.y}人\x3c/b\x3e\x3cbr/\x3e{point.percentage:.1f} %',
+									style: {
+										color: '#333',
+										fontWeight: "normal",
+										fontSize: '24px',
+									}
+								},
+								series: [{
+									name: '人数',
+									data: JSON.parse(result.data.sbData)
+								}],
+								credits: {
+									enabled: false //去除水印
+								},
+								legend: {
+									align: 'center',
+									labelFormat: '{name}，{y}人，{percentage:.1f} %',
+									symbolRadius: 0,
+									verticalAlign: 'bottom',
+									itemStyle: {
+										color: 'white',
+										fontWeight: "normal",
+										fontSize: '20px',
+									}
+								}
+							});
+
+						} else {
+							$('.no-data ').show();
+							$('#divPieChart1').hide();
+							$('#divPieChart').hide();
+						}
+						$("tspan.highcharts-text-outline").css("fill", "none");
+						$("tspan.highcharts-text-outline").css("stroke", "none");
+					},
+					error: function() {
+						layer.msg("非法的参数！", {
+							time: 1000,
+							end: function() {
+								closeWindow();
+							}
+						});
+					}
+				});
+			};
+		</script>
+	</body>
+
+</html>

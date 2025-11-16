@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>新闻详情</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/newsdetails.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/layer/theme/default/layer.css" rel="stylesheet" />
+
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/swiper.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>
+    <script src="../js/baguetteBox/baguetteBox.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>-->
+		<style>
+			.swiper-container {
+				width: 100%;
+				height: auto;
+				margin: 0 auto;
+				color: #fff;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="swiper-container">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide">
+						<span class="newdetails-title tc">
+						</span>
+						<div class="div-newsdetails scrollbar">
+							<div class="middle-top tc bc">
+								<span class="lblCreator"></span>
+								<span class="lblDate"></span>
+							</div>
+							<div class="middle-middle bc img">
+							</div>
+							<div class="middle-bottom bc lblContent">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="btn-back"></div>
+		<!--<div class="identify-left" style="display: none;">
+			左滑查看下一篇
+			<div class="identify-left-img"></div>
+		</div>
+
+		<div class="identify-right" style="display: none;">
+			右滑查看上一篇
+			<div class="identify-right-img"></div>
+		</div>-->
+		<input id="inp-prev" type="hidden" name="name" value="" />
+		<input id="inp-active" type="hidden" name="name" value="" />
+		<input id="inp-next" type="hidden" name="name" value="" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/mui.zoom.js"></script>
+		<script src="../js/mui.previewimage.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				RedirectTimer(60000);
+				var id = $.getUrlParam("nid");
+				var swiper = new Swiper('.swiper-container', {
+					on: {
+						//初始化
+						init: function() {
+							$.ajax({
+								type: "get",
+								url: url + '/api/ecb/api.ashx?type=News',
+								data: {
+									"action": "getNewsInfo",
+									"id": id
+								},
+								dataType: "json",
+								cache: false,
+								success: function(msg) {
+									if (msg.data) {
+										FillContent($(".swiper-slide"), 0, swiper, msg.data, msg
+											.obj3[0]);
+									}
+									if (msg.obj) {
+										FillContent($(".swiper-slide").eq(0).clone(), 1, swiper,
+											msg.obj, msg.obj3[1]);
+									}
+									if (msg.obj1) {
+										FillContent($(".swiper-slide").eq(0).clone(), 2, swiper,
+											msg.obj1, msg.obj3[2]);
+									}
+									mui.previewImage();
+								}
+							});
+						},
+						//左滑动
+						slideNextTransitionStart: function() {
+							var len = $(".swiper-slide").length;
+							//alert(swiper.activeIndex)
+							if (len == swiper.activeIndex + 1) {
+								var id = $("#inp-next").val();
+								var div = $(".swiper-slide").eq(0).clone();
+								$.ajax({
+									type: "get",
+									url: url + '/api/ecb/api.ashx?type=News',
+									data: {
+										"action": "getNextClassNewsInfo",
+										"id": id,
+										"page_type": 2
+									},
+									dataType: "json",
+									cache: false,
+									success: function(msg) {
+										if (msg.data) {
+											FillContent($(".swiper-slide").eq(0).clone(), 2,
+												swiper, msg.data, msg.obj1);
+										}
+										mui.previewImage();
+									}
+								});
+							}
+						},
+						//右滑动
+						slidePrevTransitionStart: function() {
+							//alert(swiper.activeIndex)
+							if (swiper.activeIndex == 0) {
+								var id = $("#inp-prev").val();
+								var div = $(".swiper-slide").eq(0).clone();
+								$.ajax({
+									type: "get",
+									url: url + '/api/ecb/api.ashx?type=News',
+									data: {
+										"action": "getNextClassNewsInfo",
+										"id": id,
+										"page_type": 1
+									},
+									dataType: "json",
+									cache: false,
+									success: function(msg) {
+										if (msg.data) {
+											FillContent($(".swiper-slide").eq(0).clone(), 1,
+												swiper, msg.data, msg.obj1);
+										}
+										mui.previewImage();
+									}
+								});
+							}
+						},
+						touchEnd: function(event) {
+							if (swiper.translate > 200) {
+								layer.msg("已经是第一页");
+							}
+
+							dis = $(".div-newsdetails").width() * ($('.swiper-slide').length - 1) + 70;
+							TR = swiper.translate
+							if (TR < -dis) {
+								layer.msg("已经是最后一页");
+							}
+						}
+					}
+				});
+			})
+
+			//填充内容 1.div代表需要填充内容的元素 2.type 0本身 1上一条 2下一条 3.swiper插件本身 4.msg 数据源
+			function FillContent(div, type, swiper, data, Creator) {
+				div.find(".newdetails-title").html("");
+				div.find(".lblContent").html("");
+				div.find(".lblCreator").html("");
+				div.find(".lblDate").html("");
+				div.find(".div-newsdetails .img").html("");
+
+				div.find(".newdetails-title").html(data.Title);
+				div.find(".lblContent").html(data.Content);
+				//div.find(".lblContent").append("<div class='cb'></div>");
+				div.find(".lblContent").find("img").each(function(i) {
+					var reg = /[a-zA-z]+:\/\/[^\s]*/;
+					if (reg.test($(this).attr('src'))) {
+						div.find(".lblContent").find("img").eq(i).attr('src', $(this).attr('src'));
+					} else {
+						div.find(".lblContent").find("img").eq(i).attr('src', webUrl + $(this).attr('src'));
+					}
+				});
+				div.find(".lblCreator").html("发布人:" + Creator);
+				var time;
+				if (data.AddTime.length > 10) {
+					time = data.AddTime;
+				}
+				div.find(".lblDate").html("发布时间:" + time);
+				if (data.ImgUrl && data.ImgUrl.length > 0) {
+					var a = $('<a class="pic"></a>');
+					var img = $("<img data-preview-src='' data-preview-group='" + data.Id + "'>").attr("src", webUrl + data
+						.ImgUrl);
+					a.html(img);
+					div.find(".div-newsdetails .img").html(a);
+				}
+
+				if (type == 0) {
+					$("#inp-active").val(data.Id);
+					$(".swiper-wrapper").append(div);
+				} else if (type == 1) {
+					$("#inp-prev").val(data.Id);
+					swiper.prependSlide(div);
+				} else if (type == 2) {
+					$("#inp-next").val(data.Id);
+					swiper.appendSlide(div);
+				}
+			}
+		</script>
+	</body>
+
+</html>

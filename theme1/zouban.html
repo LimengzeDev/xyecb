@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>走班模式</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+
+		<style>
+			@keyframes fade {
+				from {
+					opacity: 1.0;
+				}
+
+				50% {
+					opacity: 0.4;
+				}
+
+				to {
+					opacity: 1.0;
+				}
+			}
+
+			@-webkit-keyframes fade {
+				from {
+					opacity: 1.0;
+				}
+
+				50% {
+					opacity: 0.4;
+				}
+
+				to {
+					opacity: 1.0;
+				}
+			}
+
+			.middle {
+				height: 850px;
+			}
+
+			.btn-attence {
+				bottom: 47px;
+			}
+
+			/* 左边样式 */
+			.middle-left {
+				width: 601px;
+				float: left;
+			}
+
+			.middle-left .middle-top-left {
+				width: 601px;
+				height: 394px;
+				background: #000000;
+				background-color: rgba(0, 0, 0, 0.45);
+			}
+
+			.middle-top-left .className .aliasName {
+				display: none;
+				color: #FFEABD;
+				margin-top: 30px;
+				height: 50px;
+				line-height: 32px;
+				text-align: center;
+			}
+
+			.realName {
+				display: none;
+				font-size: 86px;
+				font-family: Microsoft YaHei Bold, Microsoft YaHei Bold-Bold;
+				font-weight: 700;
+				text-align: center;
+				color: #ffffff;
+				letter-spacing: 9px;
+				padding-top: 90px;
+
+			}
+
+			.middle-bottom-left {
+				width: 601px;
+				height: 427px;
+				background: #000000;
+				background-color: rgba(0, 0, 0, 0.45);
+				margin-top: 20px;
+			}
+
+			.classStyle {
+				color: #ffffff;
+				padding-top: 45px;
+				height: 100px;
+				text-align: center;
+				font-size: 34px;
+				font-family: Microsoft YaHei;
+				font-weight: 400;
+			}
+
+			.next {
+				display: block;
+				background: url(images/index/menu_teacher1.png) no-repeat top left;
+				background-size: 128px 148px;
+				background-position-x: 61px;
+				background-position-y: 10px;
+				height: 200px;
+			}
+
+			.next div {
+				line-height: 55px;
+				padding-left: 240px;
+				;
+			}
+
+			.numType {
+				padding-right: 10px;
+				font-size: 30px;
+			}
+
+			.Hours,
+			.Minutes,
+			.Seconds {
+				font-size: 36px;
+			}
+
+			/* 左边样式结束 */
+
+
+			/* 中间样式 */
+
+			.middle-middle {
+				width: 700px;
+				float: left;
+				margin-left: 20px;
+			}
+
+			.middle-top-middle {
+				width: 700px;
+				height: 394px;
+				position: relative;
+			}
+
+			.swiper-container {
+				width: 702px;
+				height: 394px;
+			}
+
+			.middle-top-middle .swiper-slide img {
+				width: 702px;
+				height: 394px;
+				border: 1px solid #2b6451;
+			}
+
+			.middle-top-middle .mask {
+				height: 60px;
+				width: 820px;
+				position: absolute;
+				top: 335px;
+				overflow: hidden;
+				background-color: rgba(0, 0, 0, 0.45);
+			}
+
+			.mask li {
+				float: left;
+				line-height: 60px;
+				font-size: 24px;
+			}
+
+			.mask li:nth-of-type(1) {
+				width: 670px;
+				overflow: hidden;
+				white-space: nowrap;
+				word-break: break-all;
+				text-overflow: ellipsis;
+				margin: 0 75px 0 20px;
+			}
+
+			.middle-middle-bottom {
+				width: 702px;
+				height: 427px;
+				background: #000000;
+				background-color: rgba(0, 0, 0, 0.45);
+				margin-top: 20px;
+			}
+
+			.classKaoQing {
+				color: #ffffff;
+				padding-top: 45px;
+				height: 70px;
+				text-align: center;
+				font-size: 30px;
+				font-family: Microsoft YaHei;
+				font-weight: 400;
+			}
+
+			li .num {
+				font-size: 68px;
+			}
+
+			.stuAttend li {
+				float: left;
+				text-align: center;
+				margin: 30px 0px 0px 115px;
+			}
+
+			.attenList {
+				clear: both;
+				width: 590px;
+				padding: 30px 0px 0px 230px;
+				line-height: 38px;
+				background: #2F6553;
+				font-size: 20px;
+				border-radius: 10px;
+				margin-top: 80px;
+				background: url(images/shuaka.png) no-repeat top left;
+				background-position-x: 80px;
+				background-position-y: 40px;
+				height: 150px;
+			}
+
+			/* 中间样式结束 */
+
+
+			/* 右边样式 */
+
+			.middle-right {
+				float: left;
+				width: 453px;
+				height: 841px;
+				background: #000000;
+				background-color: rgba(0, 0, 0, 0.38);
+			}
+
+			.bbcr1,
+			.bbcr3 {
+				background-color: rgba(0, 0, 0, 0.0);
+			}
+
+			.middle-bottom-right {
+				margin: 0px 5px;
+				width: 483px;
+				height: 120px;
+				border-left: 1px solid #17533f;
+				background: rgba(211, 241, 231, 0.1);
+				border-radius: 8px;
+			}
+
+			.middle-top-right {
+				border-radius: 8px;
+				height: 659px;
+				background: rgba(211, 241, 231, 0.1);
+				margin: 18px 5px;
+				width: 483px;
+			}
+
+			.zouban_title {
+				text-align: center;
+				font-size: 30px;
+				font-family: Microsoft YaHei;
+				font-weight: 400;
+				color: rgba(254, 253, 174, 1);
+				line-height: 30px;
+				margin-top: 15px;
+			}
+
+			.timetabletoday {
+				width: 100%;
+				margin-top: 20px;
+				overflow: auto;
+				height: 570px;
+			}
+
+			.timetabletoday li {
+				margin: 2px 15px;
+				    display: flex;
+				    align-items: center;
+			}
+
+			.timetabletoday ul div.classnum,
+			.timetabletoday ul div.classteacher {
+				font-size: 22px;
+				line-height: 28px;
+				float: left;
+				margin-top: 20px;
+			}
+
+			.timetabletoday ul div.classnum {
+				width: 120px;
+			}
+
+			.timetabletoday ul div.classteacher {
+				padding-left: 66px;
+				background: url(images/classnum1.png) no-repeat left;
+				background-position-x: 30px;
+				max-width: calc( 100% - 120px);
+			}
+
+			.timetabletoday .actives {
+				color: #FFF100;
+				border: 1px solid #FFF100;
+				border-radius: 80px;
+			}
+
+			.timetabletoday .dian.wait {
+				color: #FFF100;
+				animation: fade 600ms infinite;
+				-webkit-animation: fade 600ms infinite;
+			}
+
+			.timetabletoday li.actives div.classteacher {
+				background: url(images/classnum.png) no-repeat left;
+				background-position-x: 30px;
+			}
+
+			.relative {
+				width: 60px;
+				height: 85px;
+				float: left;
+				margin: 25px 0px 0px 78px;
+			}
+
+			.relative a {
+				padding-top: 56px;
+			}
+
+			.my {
+				background: url(images/stsemy.png) no-repeat top left;
+				padding-top: 52px;
+			}
+
+			.duck {
+				background: url(images/guest.png) no-repeat top left;
+				padding-top: 52px;
+				width: 73px;
+			}
+
+			.fit {
+				background: url(images/ses.png) no-repeat top left;
+				padding-top: 52px;
+			}
+
+			/* 右边样式 结束*/
+			/* 弹窗*/
+			#tea,
+			#attendance {
+				width: 1126px;
+				height: 643px;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 20px;
+				display: none;
+			}
+
+			#tea .title,
+			#attendance .title {
+				font-size: 36px;
+				font-family: Microsoft YaHei;
+				font-weight: bold;
+				color: rgba(23, 83, 63, 1);
+				text-align: center;
+				padding: 30px 0px;
+			}
+
+			.left {
+				float: left;
+			}
+
+			#tea .teaPhoto {
+				width: 400px;
+				height: 525px;
+				background: url(images/index/menu_teacher1.png) no-repeat top left;
+				background-position: 115px 30px;
+				background-size: 210px 294px;
+			}
+
+			.teaName {
+				font-weight: bold;
+				color: rgba(23, 83, 63, 1);
+				margin-bottom: 15px;
+				margin-top: 45px;
+			}
+
+			#tea .UserSummary {
+				width: 680px;
+				height: 525px;
+				font-weight: 400;
+				color: rgba(0, 0, 0, 1);
+				line-height: 43px;
+
+			}
+
+			#attendance table {
+				color: #000000;
+				line-height: 40px;
+			}
+
+			#attendance table tr td:first-child {
+				width: 150px;
+				text-align: right;
+			}
+
+			#attendance table tr td:last-child {
+				padding: 20px;
+			}
+
+			#attendance table tr td:last-child span {
+				font-size: 21px;
+			}
+
+			/* 弹窗 结束*/
+		</style>
+
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!-- <img class="img-weather fl" src="" /> -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<!--左边-->
+				<div class="middle-left">
+					<div class="middle-top-left blg1">
+						<div class="className">
+							<div class="realName"></div>
+							<div class="aliasName"><img style="margin-right: 15px;" src="images/address.png"></div>
+						</div>
+					</div>
+					<div class="middle-bottom-left">
+						<div class="classStyle"><span>即将上课</span></div>
+						<div class="next" onclick="tea()">
+							<div><span>课程：</span><span class="subject"></span></div>
+							<div><span>时间：</span><span class="classTime"></span></div>
+							<div><span>教师：</span><span class="name"></span></div>
+						</div>
+						<div style="    margin-top: 15px; text-align: center;">
+							<span class="numType">离 上 课 </span>
+							<span class="Hours"></span>
+							<span class="Minutes"></span>
+							<span class="Seconds"></span>
+						</div>
+					</div>
+				</div>
+				<!--左边 结束-->
+				<!--中间-->
+				<div class="middle-middle">
+					<div class="middle-top-middle">
+						<div class="swiper-container">
+							<div class="swiper-wrapper">
+							</div>
+						</div>
+					</div>
+					<div class="middle-middle-bottom" onclick="attendance()">
+						<div class="classKaoQing"><span>实时考勤</span></div>
+						<div class="stuAttend">
+							<ul>
+								<li>
+									<div class='all num'>0</div>
+									<div class='desc'>总人数</div>
+								</li>
+								<li>
+									<div class='actual num'>0</div>
+									<div class='desc'>已到</div>
+								</li>
+								<li>
+									<div class='lack num'>0</div>
+									<div class='desc warning'>未到</div>
+								</li>
+							</ul>
+						</div>
+						<div class="attenList"></div>
+					</div>
+				</div>
+				<!--中间结束-->
+				<!--右边-->
+				<div class="middle-right">
+					<div class="middle-right-top bbcr3">
+						<img src="images/index/pic_clock.png" />
+						<b>今日课程</b>
+					</div>
+
+					<div class="middle-right-foot bbcr1 scrollbar pr">
+						<div class="vertical pa"></div>
+						<table class="timetable" cellspacing="0" cellpadding="0" onclick="redirect('classtable.html')">
+						</table>
+					</div>
+				</div>
+				<!--右边结束-->
+			</div>
+			<div class="btn-attence"></div>
+		</div>
+		<div id="tea">
+			<div class="title">教师简介</div>
+			<div>
+				<div class="left teaPhoto"></div>
+				<div class="left UserSummary">
+					<div class="teaName"></div>
+					<div class="teaUserSummary"></div>
+				</div>
+			</div>
+		</div>
+		<div id="attendance">
+			<div class="title">考勤详细</div>
+			<div>
+				<table>
+					<tr>
+						<td><span style="color: #FF0000;">未到：</span></td>
+						<td><span class="lack"></span></td>
+					</tr>
+					<tr>
+						<td><span style="color: #12ADEE;">迟到：</span></td>
+						<td><span class="late"></span></td>
+					</tr>
+					<tr>
+						<td><span style="color: #FFB400;">请假：</span></td>
+						<td><span class="leave"></span></td>
+					</tr>
+					<tr>
+						<td><span style="color: #17533F;">正常：</span></td>
+						<td><span class="nomal"></span></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var timeout;
+			var TotalSeconds; //时间
+			var nextClassType; //下节课班级类型
+			var numType; //当前时间课节状态
+			$(function() {
+				lazyimg("images/backimg.png");
+				GetTopNew();
+				getClassInfo();
+				GetClassTime();
+				getTimetable();
+				mui.init({
+					gestureConfig: {
+						longtap: true,
+						hold: true,
+						release: true,
+						drag: true,
+					}
+				});
+				document.querySelector('.content').addEventListener('hold', function(event) {
+					if (event.target == this) {
+						clearTimeout(timeout);
+						timeout = setTimeout(function() {
+							redirect("system.html");
+						}, 5000);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('release', function(event) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('drag', function(event) {
+					if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+						if (timeout) {
+							clearTimeout(timeout);
+						}
+					}
+				}, false);
+			})
+
+
+			//获取新闻
+			function GetTopNew() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"showType": "2",
+						"pageSize": 8,
+						"currentPageIndex": 1
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//获取轮播图片
+							$(".swiper-container.swiper-wrapper").html("");
+							$(msg.data).each(function(i) {
+								var item = $("<div class='swiper-slide' nid='" + this.Id +
+									"'><img /><ul class='mask bbcr1'><li></li><li>" +
+									(i + 1) + "/" + msg.data.length + "</li></ul></div>");
+								item.find(".mask li").eq(0).html(this.Title);
+								item.find("img").attr("src", webUrl + this.ImgUrl);
+								var Id = this.Id;
+								$(".swiper-container .swiper-wrapper").append(item);
+							});
+							swiper = new Swiper('.swiper-container', {
+								spaceBetween: 30,
+								loop: true,
+								autoplay: {
+									delay: 3000,
+									disableOnInteraction: false,
+								},
+							});
+						}
+						$(".swiper-container .swiper-slide").click(function() {
+							redirect("newsdetails.html?nid=" + $(this).attr("nid"));
+						})
+					}
+				});
+			}
+			//获取班级信息
+			function getClassInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getPlaceInfo",
+						"id": placeId
+					},
+					success: function(msg) {
+						if (msg.data) {
+							// 班级名称
+							if (msg.data.Name) {
+								$(".className .realName").html(msg.data.Name);
+								$(".className .realName").show();
+							}
+							// 班级地址
+							if (msg.data.Location) {
+								$(".className .aliasName").append(msg.data.Location);
+								$(".className .aliasName").show();
+							}
+						}
+					}
+				});
+			}
+			//获取当前课程的信息
+			function GetClassTime() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentAttendByClassId",
+						"PlaceId": placeId,
+						"columnId": columnId,
+						"classId": classid,
+						"mode": "zouban"
+					},
+					success: function(msg) {
+						if (msg.data) {
+							if (msg.data.length > 0) {
+								var nomal = 0;
+								var lack = 0;
+								var late = 0;
+								var leave = 0;
+								var stuList = "";
+								var latename = "",
+									lackname = "",
+									leavename = "",
+									nomalname = "";
+								//给ul填充数据
+								$(msg.data).each(function(i) {
+									//正常
+									if (this.attendStatus == 1) {
+										nomal++;
+										stuList += this.StudentName + "、";
+										nomalname += this.StudentName + "、";
+									}
+									//迟到
+									else if (this.attendStatus == 2) {
+										late++;
+										stuList += this.StudentName + "、";
+										latename += this.StudentName + "、";
+									}
+									//请假
+									else if (this.leave) {
+										leave++;
+										leavename += this.StudentName + "、";
+									}
+									//缺卡
+									else if (this.attendStatus == 3) {
+										lack++;
+										lackname += this.StudentName + "、";
+									}
+								});
+								$(".all").html(msg.data.length);
+								$(".actual").html(nomal + late);
+								$(".lack").html(leave + lack);
+								if (stuList.length > 34) {
+									$(".attenList").html(stuList.substring(0, stuList.length - 1).substring(0, 34) +
+										"...<span style='color: #FFF100; padding-left: 15px;'><br/>签到成功！</span>");
+								} else if (stuList.length > 0) {
+									$(".attenList").html(stuList.substring(0, stuList.length - 1) +
+										"<span style='color: #FFF100; padding-left: 15px;'><br/>签到成功！</span>");
+								} else {
+									$(".attenList").html("<div style='margin: 12px 66px;'>暂无数据</div>");
+								}
+								//实时考勤 数据
+								if (latename.length > 0) {
+									$("#attendance .late").html(latename.substring(0, latename.length - 1));
+								}
+								if (lackname.length > 0) {
+									$("#attendance .lack").html(lackname.substring(0, lackname.length - 1));
+								}
+								if (leavename.length > 0) {
+									$("#attendance .leave").html(leavename.substring(0, leavename.length - 1));
+								}
+								if (nomalname.length > 0) {
+									$("#attendance .nomal").html(nomalname.substring(0, nomalname.length - 1));
+								}
+								//实时考勤数据 结束
+							}
+							if (msg.obj3) {
+								var classJson = JSON.parse(msg.obj3);
+								$(".subject").html(classJson.subName);
+								$(".name").html(classJson.teaName);
+								$(".teaName").html(classJson.teaName);
+								$(".teaUserSummary").html(msg.msg);
+
+								$(".classTime").html(classJson.inClassTime);
+								if (classJson.teaPhoto) {
+									$(".next").css("background-image", "url(" + webUrl + classJson.teaPhoto + ")");
+									$("#tea .teaPhoto").css("background-image", "url(" + webUrl + classJson
+										.teaPhoto + ")");
+								}
+								numType = classJson.numType;
+								if (classJson.numType == "1") {
+									$('.numType').html("离 上 课 ");
+									$('.classStyle span').html("即将上课");
+
+								} else {
+									$('.numType').html("离 下 课 ");
+									$('.classStyle span').html("正在上课");
+								}
+								TotalSeconds = classJson.endTime;
+							}
+						}
+					}
+				});
+			}
+			var classTime = setInterval(getClassTime, 1000);
+			//获取 离下节课下课时间
+			function getClassTime() {
+				if (TotalSeconds < 0) {
+					parent.window.GetStudentList();
+					TotalSeconds = 0;
+					return;
+				}
+				var times = TotalSeconds;
+				//小时
+				var Hours = Math.floor(times / 3600);
+				if (Hours >= 10) {
+					$('.Hours').html(Hours + '：');
+					times = times - (Hours * 3600);
+				} else if (Hours > 0) {
+					$('.Hours').html('0' + Hours + '：');
+					times = times - (Hours * 3600);
+				} else {
+					$('.Hours').html('00：');
+				}
+				//分钟
+				var Minutes = Math.floor(times / 60);
+				if (Minutes >= 10) {
+					$('.Minutes').html(Minutes + '：');
+					times = times - (Minutes * 60);
+				} else if (Minutes > 0) {
+					$('.Minutes').html('0' + Minutes + '：');
+					times = times - (Minutes * 60);
+				} else {
+					$('.Minutes').html('00：');
+				}
+				//秒
+				var Seconds = times;
+				if (Seconds >= 10) {
+					$('.Seconds').html(Seconds);
+				} else if (Seconds > 0) {
+					$('.Seconds').html('0' + Seconds);
+				} else {
+					$('.Seconds').html('00');
+				}
+				TotalSeconds--;
+			}
+			// 获取课表
+			function getTimetable() {
+				$('table.timetable').empty();
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getSubjectInfoByClassId&type=TimeTable',
+					data: {
+						id: placeId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code) {
+							$.each(result.data, function(i, n) {
+								var _tr = $(
+									"<tr><td class='duration'></td><td class='decorate'></td><td class='course-content'><span class='subject'></span><span class='subjectTea'></span></td></tr>"
+									);
+								_tr.find('.subject').html(n.subjectName);
+								_tr.find('.duration').html(n.startTime + "<br>" + n.endTime);
+								_tr.find('.decorate').html("<i class='dot'></i>");
+								_tr.find('.subjectTea').html(n.teacherName);
+								$('table.timetable').append(_tr);
+							});
+							setTimeTable();
+						} else {
+							$('table.timetable').append(
+								'<tr><td colspan="3"  style="padding-left:150px;">未获取到信息！</td></tr>');
+							$(".vertical").css({
+								"display": "none"
+							});
+						}
+					},
+					error: function(a, b, c) {
+						$('table.timetable').append(
+							'<tr><td colspan="3"  style="padding-left:150px;">未获取到信息！</td></tr>');
+						$(".vertical").css({
+							"display": "none"
+						});
+					}
+				});
+			};
+
+			// 设定当前课程和下节课程计时器
+			function setTimeTable() {
+				// 标识是否已经找到特殊行
+				var exist = false;
+				$('table.timetable tr').each(function(i, tr) {
+					var _tr = $(tr);
+					var _times = _tr.find('td.duration').html().split('<br>');
+					_tr.removeClass("actives");
+					if (_times.length > 1) {
+						var stime = _times[0];
+						var etime = _times[1];
+						// 判断是否在时间之内
+						if ($.IsNowInInterval(stime, etime)) {
+							_tr.addClass("actives");
+							exist = true;
+						} else {
+							if (!exist) {
+								// 当前的
+								var curTime = $.getDisplayDate();
+								var _timeNow = curTime.hour + ':' + curTime.minutes;
+								// 判断是否在开始时间之前
+								if ($.compareTime(stime, _timeNow)) {
+									_tr.addClass("actives");
+									exist = true;
+								}
+							}
+						}
+					}
+				});
+				//使用websocket就不需要计时器了
+				setTimeout(setTimeTable, 3000);
+			};
+			//教师简介
+			function tea() {
+				//自定页
+				layer.open({
+					type: 1,
+					title: false,
+					shadeClose: true,
+					closeBtn: 0, //不显示关闭按钮
+					time: 20000,
+					shift: 2,
+					area: ['1126px', '643px'], //宽高
+					content: $("#tea")
+				});
+			}
+			//实时考勤
+			function attendance() {
+				//自定页
+				layer.open({
+					type: 1,
+					title: false,
+					shadeClose: true,
+					closeBtn: 0, //不显示关闭按钮
+					time: 20000,
+					shift: 2,
+					area: ['1126px', '643px'], //宽高
+					content: $("#attendance")
+				});
+			}
+			//数字转换中文
+			function intToChinese(str) {
+				var _str = '';
+				var idxs = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+				for (var i = 0; i < str.toString().length; i++) {
+					_str += idxs[str.toString().substr(i, i + 1)];
+				}
+				return _str;
+			}
+
+			function Format(format, data) {
+				var date = {
+					"M+": data.getMonth() + 1, //月份
+					"d+": data.getDate(), //日
+					"h+": data.getHours(), //小时
+					"m+": data.getMinutes(), //分
+					"s+": data.getSeconds(), //秒
+					"q+": Math.floor((data.getMonth() + 3) / 3), //季度
+					"S+": data.getMilliseconds(), //毫秒
+				};
+				if (/(y+)/i.test(format)) {
+					format = format.replace(RegExp.$1, (data.getFullYear() + '').substr(4 - RegExp.$1.length));
+				}
+				for (var k in date) {
+					if (new RegExp("(" + k + ")").test(format)) {
+						format = format.replace(RegExp.$1, RegExp.$1.length == 1 ? date[k] : ("00" + date[k]).substr(("" + date[
+							k]).length));
+					}
+				};
+				return format;
+			}
+
+			function Update(_userId, _stutus) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": _userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code && result.data.classId == classid) {
+							if (_stutus == 1 || _stutus == 2) {
+								var actual = parseInt($(".stuAttend .actual").html());
+								var lack = parseInt($(".stuAttend .lack").html());
+								if ($(".stuAttend .actual").html()) {
+									$(".stuAttend .actual").html(actual + 1);
+								}
+								if ($(".stuAttend .lack").html()) {
+									$(".stuAttend .lack").html(lack - 1);
+								}
+
+								var stuList = $(".attenList").html() + result.data.studentName + '、';
+								if (stuList.length > 34) {
+									$(".attenList").html(stuList.substring(0, stuList.length - 1).substring(0, 34) +
+										"...<span style='color: #FFF100; padding-left: 15px;'><br/>签到成功！</span>");
+								} else if (stuList.length > 0) {
+									$(".attenList").html(stuList.substring(0, stuList.length - 1) +
+										"<span style='color: #FFF100; padding-left: 15px;'><br/>签到成功！</span>");
+								} else {
+									$(".attenList").html("<div style='margin: 12px 66px;'>暂无数据</div>");
+								}
+
+								//实时考勤 数据
+								if (_stutus == 1) {
+									var nomalname = $("#attendance .nomal").html();
+									if (nomalname.length == 0) {
+										$("#attendance .nomal").html(result.data.studentName);
+									} else {
+										$("#attendance .nomal").html(nomalname + '、' + result.data.studentName);
+									}
+								}
+								if (_stutus == 2) {
+									var latename = $("#attendance .late").html();
+									if (latename.length == 0) {
+										$("#attendance .late").html(result.data.studentName);
+									} else {
+										$("#attendance .late").html(latename + '、' + result.data.studentName);
+									}
+								}
+								var lackname = $("#attendance .lack").html();
+								if (lackname.length > 0) {
+									if (lackname.indexOf(result.data.studentName) == 0) {
+										$("#attendance .lack").html("");
+									} else if (lackname.indexOf('、' + result.data.studentName) == -1) {
+										lackname = lackname.replace(result.data.studentName + '、', "");
+										$("#attendance .lack").html(lackname);
+									} else {
+										lackname = lackname.replace('、' + result.data.studentName, "");
+										$("#attendance .lack").html(lackname);
+									}
+								}
+								//实时考勤数据 结束
+							}
+						}
+					}
+				})
+			}
+		</script>
+	</body>
+
+</html>

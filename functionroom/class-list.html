@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<style>
+			body {
+				color: #000;
+			}
+
+			.title {
+				line-height: 90px;
+				height: 90px;
+				text-align: center;
+				color: #000;
+				font-size: 34px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				position: relative;
+			}
+
+
+			.list {
+				height: 100%;
+			}
+
+			/*班级设置*/
+
+			.list ul {
+				list-style: none;
+				width: 100%;
+				display: inline-block;
+				padding: 20px;
+				margin: 0px;
+			}
+
+			.list li {
+				cursor: pointer;
+				display: inline-block;
+				background: #fff;
+				margin: 8px;
+				border: 1px solid #aaaaaa;
+			}
+
+			.list li.blg1 {
+				background: #2e922c;
+			}
+
+			.list li.blg1 span {
+				color: #fff;
+			}
+
+			.list li span {
+				display: block;
+				padding: 30px 0px;
+				width: 200px;
+				text-align: center;
+				color: #000;
+				white-space: nowrap;
+			}
+
+			.list li span.bg {}
+
+			.class_list {
+				height: calc(100% - 190px);
+				overflow-y: auto;
+			}
+
+			.btnEnter {
+				background: #138e49;
+				border-radius: 32px;
+				width: 400px;
+				line-height: 64px;
+				height: 64px;
+				text-align: center;
+				color: #fff;
+				margin: auto;
+				margin-top: 20px;
+			}
+		</style>
+	</head>
+	<div class="list">
+		<div class="title">
+			选择预约班级
+		</div>
+		<div class="class_list">
+			<ul></ul>
+		</div>
+		<div class="btnEnter">确认</div>
+	</div>
+	</div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="../js/layer/layer.js"></script>
+	<script type="text/javascript" charset="utf-8">
+		var ids = parent.$('.className').attr("ids");
+		$(function() {
+			classlist();
+			$(".btnEnter").click(function() {
+				if ($('.class_list ul li.blg1').length > 0) {
+					var ids = "";
+					var className = "";
+					$.each($('.class_list ul li.blg1'), function() {
+						ids += $(this).attr("cid") + "|";
+						className += $(this).find("span").html() + " "
+					})
+					parent.$('.className').attr("ids", ids).val(className);
+					close();
+				} else {
+					layer.msg("请选择预约班级!")
+				}
+			})
+		})
+
+
+		function classlist() {
+			$.ajax({
+				type: "get",
+				url: url + '/api/ecb/api.ashx?action=getClassList&type=ClassInfo',
+				dataType: "json",
+				data: {
+					"id": columnId
+				},
+				cache: false,
+				success: function(result) {
+					if (result && result.code) {
+						//功能室
+						$.each(result.data, function(i, n) {
+							var _li = $('<li></li>').click(function() {
+								$(this).toggleClass("blg1");
+							});
+
+							if (ids && ids.indexOf(n.ID.toString().toLowerCase()) > -1) {
+								_li.addClass("blg1");
+							}
+							_li.attr("cid", n.ID);
+							_li.append($('<span>' + n.Name + '</span>'));
+							$('.class_list ul').append(_li);
+						});
+					}
+				}
+			});
+		}
+
+		function close() {
+			var index = parent.layer.getFrameIndex(window.name); //先得到当前iframe层的索引
+			parent.layer.close(index);
+		}
+	</script>
+	</body>
+
+</html>

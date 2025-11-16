@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/baguetteBox/baguetteBox.js"></script>
+		<title>荣誉墙</title>
+		<style>
+			* {
+            margin: 0;
+        }
+
+        .middle>div {
+            float: left;
+            position: relative;
+        }
+
+        .title {
+            line-height: 120px;
+            font-size: 36px;
+            text-align: left;
+			padding-left: 20px;
+            font-weight: bold;
+        }
+
+        body .layui-layer-tips .layui-layer-content {
+            font-size: 24px;
+            padding: 20px;
+        }
+.left {
+            height: 100%;
+        }
+
+        .left-taps span,.right-taps span {
+            font-size: 34px;
+            font-weight: bold;
+			line-height: 1em;
+			padding: 0 10px;
+        }
+        .left-taps span.sel,.right-taps span.sel {
+            color: #FFB302;
+        }
+        .left-taps span:first-child,.right-taps span:first-child {
+            border-right: 3px solid #fff;
+        }
+		.all-praise,.week-praise{margin: 20px 0px;}
+        .week-praise ul,.all-praise ul{overflow-x: auto;white-space: nowrap;height: 200px;}
+
+
+        .left li {
+			height: 200px;
+            display: inline-block;
+            position: relative;
+            
+        }
+
+        .left .num {
+            color: #FFDE00;
+            margin: 10px 10px;
+        }
+
+        .left .photo {
+            border-radius: 50%;
+            height: 140px;
+            width: 140px;
+            margin-left: 50px;
+            margin-right: 50px;
+            margin-top: 50px;
+        }
+
+        .left .stuName {
+            text-align: center;
+            margin-top: 10px;
+
+        }
+
+        .right {
+            width: 600px;
+            height: 100%;
+        }
+
+
+        .right li {
+            width: 100%;
+			height: 155px;
+        }
+		.right-taps{margin-bottom: 25px;}
+        .right li>div {
+            float: left;
+        }
+		.right .grade,.right .school{height: 472px;overflow: auto;margin-top: 18px;}
+
+         .photo_o {
+            margin: 10px 20px;
+        }
+
+        .praise-rank {
+            width: 70px;
+            height: 100px;
+            background-position: center;
+            background-repeat: no-repeat;
+            text-align: center;
+            padding-top: 15px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 44px;
+        }
+
+        .right .stuName {
+            font-size: 30px;
+			margin-top: 40px;
+			
+        }
+
+        .right .className {
+            font-size: 24px;
+            margin-top: 10px;
+			color: #C7C7C7;
+        }
+
+        .right .num {
+            margin-top: 58px;
+            float: right;
+            font-size: 32px;
+        }
+.middle-top{width: 48%;padding: 45px 20px;margin-right: 15px;
+}
+        .middle-left,
+        .middle-right {
+			margin-bottom: 15px;
+            width: 46%;
+            height: 429px;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+
+
+        .pic {
+            display: inline-block;
+            margin: 14px;
+            vertical-align: top;
+            width: 240px;
+        }
+
+        .pic img {
+            width: 240px;
+            height: 170px;
+        }
+
+        .pic .pic_title {
+            text-align: center;
+            margin-top: 15px;
+			height: 28px;
+			overflow: hidden;
+        }
+
+        .more {
+            position: absolute;
+            right: 27px;
+            top: 0px;
+            color: rgba(142, 225, 197, 1);
+			font-size: 24px;
+        }
+    </style>
+	</head>
+	<body>
+		<div class="content_extent">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="middle-top bbcr1">
+					<div class="left">
+						<div class="left-taps">
+							<span class="sel">本周表扬</span>
+							<span>表扬记录</span>
+						</div>
+						<div class="week-praise">
+							<ul></ul>
+						</div>
+						<div class="all-praise" style="display: none;">
+							<ul></ul>
+						</div>
+					</div>
+					<div class="right">
+						<div class="right-taps">
+							<span class="sel">本周年级排名</span>
+							<span>本周全校排名</span>
+						</div>
+						<div class="grade">
+							<ul></ul>
+						</div>
+						<div class="school" style="display: none;">
+							<ul></ul>
+						</div>
+					</div>
+				</div>
+				<div class="middle-left bbcr1">
+					<div class="title">学生作品<a class="more" href="stuworks.html">更多&gt;</a></div>
+					<div class="classWorks">
+
+					</div>
+				</div>
+				<div class="middle-right bbcr1">
+					<div class="title">班级荣誉<a class="more" href="classhoners.html">更多&gt;</a></div>
+					<div class="classHonors">
+
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				getStudentWorks();
+				getClassHonors();
+				getPraiseClassWeek();
+				getPraiseClassAll();
+				getPraiseGrade();
+				getPraiseSchool();
+				$('.left-taps span').click(function() {
+					$(this).siblings().removeClass('sel');
+					$(this).addClass('sel');
+					if ($(this).index('.left-taps span') == 0) {
+						$('.week-praise').show();
+						$('.all-praise').hide();
+					} else {
+						$('.week-praise').hide();
+						$('.all-praise').show();
+					}
+				})
+				$('.right-taps span').click(function() {
+					$(this).siblings().removeClass('sel');
+					$(this).addClass('sel');
+					if ($(this).index('.right-taps span') == 0) {
+						$('.grade').show();
+						$('.school').hide();
+					} else {
+						$('.grade').hide();
+						$('.school').show();
+					}
+				})
+				//RedirectTimer(30000);
+				ValidateLogin();
+			})
+			// 获取班级荣誉
+			function getClassHonors() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getCLassHonors&type=ClassInfo',
+					data: {
+						"id": classid,
+						"currentPageIndex": 1,
+						"pageSize": 3
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function() {
+								var item = $(
+									'<div class="pic"><a><img data-preview-src="" data-preview-group="1" /><div class="pic_title"></div></a></div></div>'
+								);
+								item.find(".pic_title").html(this.AwardsName);
+								item.find("img").attr("src", $.getThumbPath(webUrl + this.FilePath));
+								item.find("a").attr("href", webUrl + this.FilePath).attr("data-caption", this.AwardsName);;
+								$(".classHonors").append(item);
+							})
+						}
+						baguetteBox.run('.classHonors');
+					}
+				});
+			};
+
+			function getStudentWorks() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getStudentWorksByClass&type=StudentInfo',
+					data: {
+						"id": classid,
+						"currentPageIndex": 1,
+						"pageSize": 3
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function() {
+								var item = $(
+									'<div class="pic"><a><img data-preview-src="" data-preview-group="2" /><div class="pic_title"></div></a></div></div>'
+								);
+								item.find(".pic_title").html(this.StudentName + ":" + this.WorkName);
+								item.find("img").attr("src", webUrl + this.FilePath);
+								item.find("a").attr("href", webUrl + this.FilePath).attr("data-caption", this.StudentName + ":" + this.WorkName);;
+								$(".classWorks").append(item);
+							})
+						}
+						baguetteBox.run('.classWorks');
+					}
+				})
+			}
+
+			function getPraiseClassWeek() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseClassWeek",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function() {
+								var li = $('<li><div class="photo_o"></div><div class="stuName"></div><div class="praise-ico"></div></li>');
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo_o').css("background-image", "url('" + photo + "')");
+								li.find('.stuName').html(this.CName);
+								//次数
+								if (this.Num > 1) {
+									li.find('.stuName').append("<span class='num'>" + this.Num + "</span>次")
+								}
+								$(".week-praise ul").append(li);
+							})
+						}
+						if ($(".week-praise ul li").length == 0) {
+							$('.left-taps span').eq(1).click();
+						}
+					}
+				})
+			}
+
+			function getPraiseClassAll() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseClassAll",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function() {
+								var li = $('<li><div class="photo_o"></div><div class="stuName"></div><div class="praise-ico"></div></li>');
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo_o').css("background-image", "url('" + photo + "')");
+								li.find('.stuName').html(this.CName);
+								//次数
+								if (this.Num > 1) {
+									li.find('.stuName').append("<span class='num'>" + this.Num + "</span>次")
+								}
+								$(".all-praise ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+
+			function getPraiseGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseGrade",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function(i, n) {
+								var li = $(
+									'<li><div class="praise-rank"></div><div class="photo_o"></div><div style="margin-left:15px;"><div class="stuName"></div><div class="className"></div></div><div class="num"></div></li>'
+								);
+								if (i < 4) {
+									li.find('.praise-rank').css("background-image", "url('images/rank" + (i + 1) + ".png')");
+								}
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo_o').css("background-image", "url('" + photo + "')");
+
+								li.find('.stuName').html(this.CName);
+								li.find('.className').html(this.ClassName);
+								li.find('.num').html(this.Num + "次")
+
+								$(".grade ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+
+			function getPraiseSchool() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseGrade",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function(i, n) {
+								var li = $(
+									'<li><div class="praise-rank"></div><div class="photo_o"></div><div style="margin-left:15px;"><div class="stuName"></div><div class="className"></div></div><div class="num"></div></li>'
+								);
+								if (i < 4) {
+									li.find('.praise-rank').css("background-image", "url('images/rank" + (i + 1) + ".png')");
+								}
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo_o').css("background-image", "url('" + photo + "')");
+
+								li.find('.stuName').html(this.CName);
+								li.find('.className').html(this.ClassName);
+								li.find('.num').html(this.Num + "次")
+
+								$(".school ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+		</script>
+	</body>
+
+</html>

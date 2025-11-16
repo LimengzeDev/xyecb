@@ -1,0 +1,259 @@
+.middle {
+	background: none;
+	height: auto;
+	width: 94%;
+}
+
+tspan {
+	font-size: 14px;
+	font-family: "Microsoft YaHei";
+}
+
+.middle-top {
+	width: 100%;
+	height: 444px;
+}
+
+.middle-bottom {
+	width: 100%;
+	height: 430px;
+	margin-top: 20px;
+}
+
+/* 班级评比 */
+.banjipingbi {
+	width: 750px;
+	height: 437px;
+	background: rgba(21, 47, 60, 1);
+	border: 1px solid rgba(91, 255, 218, 1);
+	border-radius: 10px;
+}
+
+span.title {
+	display: block;
+	margin: 20px 0px 0px 20px;
+	padding-left: 10px;
+	height: 30px;
+	line-height: 28px;
+	border-left: 10px solid #5BFFDA;
+	color: #5BFFDA;
+	font-size: 26px;
+}
+
+/* 班级评比 结束 */
+/* 功能室使用率 */
+.functionRoom {
+	height: 437px;
+	width: 1030px;
+	margin-left: 21px;
+	background: rgba(21, 47, 60, 1);
+	border: 1px solid rgba(91, 255, 218, 1);
+	border-radius: 10px;
+}
+
+#FunctionRoom {
+	margin-left: 15px;
+	margin-top: 8px;
+	width: 780px;
+	height: 355px;
+}
+
+.leijiCount,
+.leijiSum {
+	width: 160px;
+	height: 140px;
+	text-align: center;
+	background: rgba(15, 41, 54, 1);
+	border-radius: 10px;
+}
+.leijiSum{
+	margin-top: 40px;
+}
+.leijiCount span,
+.leijiSum span {
+	margin-top: 10px;
+	font-size: 46px;
+	font-weight: bold;
+	color: rgba(255, 255, 255, 1);
+	line-height: 70px;
+}
+
+.leijiCount p,
+.leijiSum p {
+	margin: 10px 0px 0px 0px;
+	font-size: 22px;
+	color: rgba(255, 255, 255, 1);
+}
+
+/* 功能室使用率 结束 */
+.middle-right {
+	margin-left: 30px;
+}
+
+/* 设备监控 */
+.shebeijiankong {
+	width: 505px;
+	height: 437px;
+	background: rgba(17, 40, 56, 1);
+	border: 1px solid rgba(91, 255, 218, 1);
+	border-radius: 10px;
+	margin-left: 21px;
+}
+
+/* 设备监控 结束 */
+
+/* 今日考勤 */
+.jinrikaoqin {
+	width: 500px;
+	height: 437px;
+	background: rgba(17, 40, 56, 1);
+	border: 1px solid rgba(91, 255, 218, 1);
+	border-radius: 10px;
+	margin-left: 21px;
+}
+
+#jinrikaoqin {
+	width: 500px;
+	height: 400px;
+}
+
+/* 今日考勤 结束 */
+
+
+/* 教师到课考勤 */
+.jiaoshidaoke {
+	width: 748px;
+	height: 437px;
+	background: rgba(17, 40, 56, 1);
+	border: 1px solid rgba(91, 255, 218, 1);
+	border-radius: 10px;
+}
+
+.loading {
+	position: relative;
+	top: -50%;
+	left: 50%;
+	display: none;
+}
+
+/* 左边统计图 */
+.teaAttend {
+	clear: both;
+	width: 45%;
+	height: 330px;
+	float: left;
+	background-repeat: no-repeat;
+	margin: 20px 0 0px 40px;
+	border-right: 1px dashed rgba(225, 225, 225, 0.8);
+}
+
+.sum {
+	position: relative;
+	display: inline-block;
+	height: 180px;
+	width: 180px;
+	margin: 30px 18%;
+}
+
+.percent-circle {
+	position: absolute;
+	height: 100%;
+	overflow: hidden;
+	background: #5BFFDA;
+}
+
+.percent-circle-left {
+	width: 90px;
+	border-radius: 100px 0 0 100px
+}
+
+.percent-circle-left .left-content {
+	position: absolute;
+	content: '';
+	width: 100%;
+	height: 100%;
+	transform-origin: right center;
+	transform: rotate(0);
+	/* border-radius: 100px 0 0 100px; */
+	background: rgba(17, 40, 56, 0.8)
+}
+
+.percent-circle-right {
+	right: 0;
+	width: 90px;
+	border-radius: 0 100px 100px 0
+}
+
+.percent-circle-right .right-content {
+	position: absolute;
+	content: '';
+	width: 100%;
+	height: 100%;
+	transform-origin: left center;
+	transform: rotate(0);
+	/* border-radius: 0 100px 100px 0; */
+	background: rgba(17, 40, 56, 0.8)
+}
+
+.text-circle {
+	position: absolute;
+	display: block;
+	align-items: center;
+	text-align: center;
+	justify-content: center;
+	height: 95%;
+	width: 95%;
+	left: 2.5%;
+	top: 2.5%;
+	border-radius: 100%;
+	background: #112838;
+	color: #fff;
+	font-size: 22px;
+}
+
+.BrandeCount {
+	margin-top: 30%;
+	margin-bottom: 10px;
+	/* color: rgba(0, 232, 253, 1); */
+	font-size: 36px;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: 700;
+}
+
+/* ---------- */
+
+/* 右边饼图 */
+.teaAttendper {
+	width: 45%;
+	float: left;
+	margin: 20px 0px 0px 20px;
+}
+
+#jiaoshikaoqin tspan {
+	font-size: 18px;
+}
+/* 饼图标题 */
+#jiaoshikaoqin  .highcharts-title tspan {
+	font-size: 22px;
+}
+
+.inclass {
+	height: 310px;
+	position: relative;
+}
+
+.inclass img {
+	position: absolute;
+	left: 36%;
+	top: 25%;
+}
+
+.inclass span {
+	position: absolute;
+	left: 25%;
+	top: 46%;
+	color: #FFFFFF;
+	font-size: 24px;
+}
+
+/* 教师到课考勤  结束 */

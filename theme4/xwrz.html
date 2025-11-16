@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班级评比</title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			/*表扬 end*/
+			
+			.nodata {
+				text-align: center;
+			}
+			
+			.nodata img {
+				margin-top: 237px;
+			}
+			
+			.nodata div {
+				font-size: 24px;
+				color: #358B6E;
+				font-weight: 400;
+				margin-top: 60px;
+			}
+			/*透明背景*/
+			
+			.bbcr1 {
+				background-color: rgba(0, 0, 0, 0.2);
+			}
+			
+			i {
+				font-style: normal;
+			}
+			/*校务日志 begin*/
+			
+			.general-log {
+				/*height: 963px;*/
+				border-radius: 5px;
+				overflow: auto;
+			}
+			
+			.general-log p {
+				font-size: 36px;
+				padding: 30px 0px 30px 40px;
+			}
+			/*班级日志详情*/
+			
+			#ClassInfo ul {
+				overflow: hidden;
+			}
+			
+			#ClassInfo ul li {
+				padding: 27px 45px;
+				width: 500px;
+				float: left;
+			}
+			
+			#ClassInfo .name {
+				display: inline-block;
+				width: 180px;
+			}
+			/*日志打分详情*/
+			
+			#ScoreInfo ul {
+				overflow: hidden;
+				-webkit-user-select: none;
+			}
+			
+			#ScoreInfo .notdata {
+				padding-left: 45px;
+			}
+			
+			#ScoreInfo ul li {
+				padding: 25px 30px;
+				/*width: 400px;*/
+				float: left;
+				width: 50%;
+				height: 120px;
+			}
+			
+			#ScoreInfo ul li div {
+				display: inline-block;
+			}
+			
+			#ScoreInfo input {
+				width: 100px;
+				text-align: center;
+				margin: 0px;
+				padding: 5px 2px;
+				background: none;
+				color: #ffffff;
+				border: none;
+			}
+			
+			#ScoreInfo .up,
+			#ScoreInfo .down {
+				cursor: pointer;
+				display: inline-block;
+				width: 45px;
+				height: 45px;
+				text-align: center;
+				line-height: 43px;
+				border: 1px solid #fff;
+				-webkit-user-select: none;
+			}
+			
+			#ScoreInfo .error {
+				border: 1px solid #dc0d0d;
+			}
+			
+			#ScoreInfo .Other {
+				margin: 7px 25px;
+			}
+			
+			#ScoreInfo .Other span {
+				display: inline-block;
+				width: 45px;
+				border: 1px solid #C2C2C2;
+				margin-right: -1px;
+				padding: 6px 7px;
+				cursor: pointer;
+				text-align: center;
+			}
+			
+			#ScoreInfo .Other .checked {
+				background-color: #5FB878;
+				border: 1px solid #5FB878;
+				color: #fff;
+			}
+			
+			#ScoreInfo .name {
+				display: inline-block;
+				width: 290px;
+				line-height: 70px;
+			}
+			/*保存打分按钮*/
+			
+			#btnGrade {
+				float: right;
+				margin-right: 3%;
+				margin-top: -3px;
+				line-height: 30px;
+				padding: 10px 52px;
+				border-radius: 5px;
+				border: none;
+				font-size: 24px;
+				color: #ffffff;
+				background-color: rgba(0, 0, 0, 0.3);
+			}
+			
+			.blg1 {
+				background: linear-gradient(to right, #ffd700, #ffb004);
+				color: #fff;
+			}
+			
+			.classArea {
+				background: #fff;
+				;
+				height: 100%;
+				color: #000;
+				overflow: auto;
+			}
+			
+			.classlist {
+				list-style: none;
+				width: 100%;
+				display: inline-block;
+				padding: 20px 50px;
+				margin: 0px;
+			}
+			
+			.classlist li {
+				cursor: pointer;
+				display: inline-block;
+				margin-left: -1px;
+				margin-top: -1px;
+			}
+			
+			.classlist li span {
+				display: block;
+				border: 1px solid #D2CDC6;
+				padding: 30px 0px;
+				width: 200px;
+				text-align: center;
+			}
+			/*校务日志 end*/
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="nodata" style="display: none;">
+					<img src="images/nodata.png" />
+					<div>您没有打分权限</div>
+				</div>
+				<div class="general-log">
+					<p>
+						<span class="selClass"></span>
+						<button id="btnGrade">保存打分</button>
+					</p>
+					<div id="ClassInfo" style="display: none;">
+						<ul></ul>
+					</div>
+					<div id="ScoreInfo">
+						<ul></ul>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+			<div class="classArea" style="display: none;">
+				<ul class="classlist"></ul>
+			</div>
+
+		</div>
+					<script src="../js/jquery-1.11.3.min.js"></script>
+					<script src="../js/layer/layer.js"></script>
+					
+					<script src="../js/config.js"></script>
+					<script src="js/Common.js"></script>
+					<script src="js/xwrz.js"></script>
+					 <script src="../js/sweet-alert/sweet-alert.js"></script>
+				 <script src="../js/baguetteBox/baguetteBox.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+			$(function(){
+				lazyimg("images/backimg.jpg");
+				RedirectTimer(300000);
+
+				$("body").on("click", function(e) {
+					//刷新登陆时间
+					var loginTime = localStorage.getItem("loginTime");
+					if(loginTime) {
+						localStorage.setItem("loginTime", new Date());
+					}
+				})
+				$(".selClass").click(function() {
+					layer.open({
+						type: 1,
+						title: false,
+						shadeClose: true,
+						area: ['1080px', '600px'],
+						content: $(".classArea")
+					});
+				})
+				//加载班级
+				InitClass();
+
+			})
+			 
+		</script>
+	</body>
+
+</html>

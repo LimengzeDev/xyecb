@@ -1,0 +1,333 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+	/* 添加这行 */
+	user-select: none;
+	/* 添加这行 */
+	-webkit-touch-callout: none;
+	/* 添加这行 */
+
+	outline: none;
+	/* 添加这行，移除点击时的轮廓 */
+	-webkit-appearance: none;
+    list-style-type: none;
+}
+
+.container {
+	width: 100%;
+	height: 100%;
+}
+
+body {
+	background: url(../images/ai/bg.png) #0E2C60 no-repeat center;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	height: 100vh;
+	color: #fff;
+}
+
+.bot-bg {
+	background: url(../images/ai/bot.png) no-repeat;
+	width: 351px;
+	height: 516px;
+	position: absolute;
+	bottom: 0;
+	    scale:0.8;
+	    left: -32px;
+}
+
+.back-button {
+	position: absolute;
+	left: 20px;
+	top: 20px;
+	width: 141px;
+	height: 104px;
+	background: url(../images/ai/back.png) no-repeat center;
+	background-size: contain;
+	border: none;
+	cursor: pointer;
+}
+
+.header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: url(../images/ai/title-bg.png) no-repeat center;
+	height: 74px;
+	font-size: 34px;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+}
+
+
+.chat-container {
+	margin: 105px 115px 0 209px;
+	height: calc(100vh - 384px);
+	overflow-y: auto;
+	border-bottom: 1px solid #174CA6;
+}
+
+.message {
+	display: flex;
+	align-items: top;
+	margin-bottom: 28px;
+}
+
+
+
+.message-content {
+	max-width: calc(100% - 280px);
+	padding: 26px;
+	border-radius: 10px;
+	position: relative;
+	word-wrap: break-word;
+	line-height: 1.5;
+	color: #000000;
+	line-height: 42px;
+	letter-spacing: 1.5px;
+	font-size: 30px;
+}
+
+.bot-message {
+	flex-direction: row;
+}
+
+.bot-message .message-content {
+	background-color: rgba(255, 255, 255);
+
+}
+
+.bot-message .avatar {
+	width: 68px;
+	height: 51px;
+	border-radius: 50%;
+	margin: 0 10px;
+    margin-top: 40px;
+}
+
+.user-message {
+	flex-direction: row-reverse;
+}
+
+.user-message .message-content {
+	background-color: #7ED12D;
+}
+
+.user-message .avatar {
+	width: 68px;
+	height: 68px;
+	border-radius: 50%;
+	margin: 0 10px;
+}
+
+.play-button {
+	align-self: center;
+	width: 74px;
+	height: 74px;
+	background: linear-gradient(0deg, #209cff 0%, #68e0cf 100%);
+	border: none;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 50%;
+	margin-left: 20px;
+}
+
+.play-button img {
+	margin-left: 5px;
+}
+
+.play-button.playing img {
+	margin-left: 0px;
+}
+
+.voice-input-container {
+	position: fixed;
+	bottom: 32px;
+	right: 0;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	flex-direction: column;
+	height: 166px;
+}
+
+.voice-input {
+	width: 93px;
+	height: 93px;
+	background: url(../images/ai/mic.png) no-repeat center;
+	background-size: contain;
+	transition: transform 0.2s;
+	margin-bottom: 10px;
+	border: none;
+}
+
+.voice-input-text {
+	line-height: 40px;
+	letter-spacing: 2.1px;
+	font-size: 28px;
+}
+
+.voice-input.recording {
+	background-image: url(../images/ai/mic_stop.png);
+}
+
+
+
+.text-input-container {
+	position: fixed;
+	bottom: 84px;
+	right: 0;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 151px 0 381px;
+}
+
+.text-input {
+	flex: 1;
+	height: 74px;
+	background: rgba(255, 255, 255, 0.9);
+	border-radius: 10px;
+	border: none;
+	padding: 0 30px;
+	font-size: 28px;
+	margin-right: 20px;
+	color: #333;
+}
+
+.text-input:focus {
+	outline: none;
+}
+
+/* 添加禁用输入框的样式 */
+.text-input.disabled {
+	background: rgb(255, 255, 255);
+	color: #999;
+	pointer-events: none;
+}
+
+.loading-text {
+	background: url(../images/ai/loading.gif) no-repeat right center;
+	position: absolute;
+	height: 74px;
+	line-height: 74px;
+	border-radius: 10px;
+	border: none;
+	padding-left: 30px;
+	padding-right: 60px;
+	font-size: 28px;
+	left: 381px;
+	bottom: 83px;
+	color: #333;
+}
+
+.btn {
+	width: 142px;
+	height: 74px;
+	background: linear-gradient(0deg, #015eea 0%, #00c0fa 100%);
+	border-radius: 10px;
+	font-size: 30px;
+	line-height: 74px;
+	letter-spacing: 2.25px;
+	border: none;
+	color: #fff;
+		flex: none;
+}
+
+
+
+.btn-back {
+	margin-right: 14px;
+}
+
+.loading-dots {
+	background: url(../images/ai/loading.gif) no-repeat right center;
+	padding-right: 60px;
+}
+
+.soundAlert {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 260px;
+	height: 320px;
+	background: rgba(0, 0, 0, 0.8);
+	border-radius: 16px;
+	z-index: 1000;
+}
+
+.recording-timer {
+	position: absolute;
+	top: 20px;
+	width: 100%;
+	text-align: center;
+	color: #fff;
+	font-size: 24px;
+}
+
+.circle-wrapper {
+	position: relative;
+	width: 110px;
+	height: 110px;
+	margin: 103px auto;
+}
+
+.circle {
+	position: absolute;
+	border-radius: 50%;
+	border: 2px solid #4C8BFF;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	animation: circle-opacity 2s infinite;
+}
+
+.circle:nth-child(2) {
+	animation-delay: 0.5s;
+}
+
+.circle:nth-child(3) {
+	animation-delay: 1s;
+}
+
+@keyframes circle-opacity {
+	0% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(2);
+	}
+}
+
+.soundAlert .tips {
+	color: #fff;
+	text-align: center;
+	position: absolute;
+	bottom: 20px;
+	width: 100%;
+	padding: 10px;
+}
+
+/* 自定义滚动条样式 */
+.chat-container::-webkit-scrollbar {
+	width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 3px;
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>校园之星详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.left {
+				padding-top: 120px;
+			}
+			
+			.photo {
+				width: 312px;
+				height: 312px;
+				margin: auto;
+			}
+			
+			.praiseName {
+				margin: 20px;
+				text-align: center;
+				font-size: 40px;
+				color: rgba(253, 194, 12, 1);
+			}
+			
+			.right {
+				padding-top: 120px;
+			}
+			
+			.praiseDesc {
+				overflow: auto;
+				height: 650px;
+				line-height: 1.8;
+				font-size: 30px;
+				padding: 20px 60px;
+			}
+			
+			.tbName {
+				font-size: 26px;
+				margin: auto;
+			}
+			
+			.tbName td {
+				text-align: center;
+				padding: 5px;
+			}
+			
+			.stuName {
+				text-align: left;
+			}
+			
+			.className {
+				text-align: left;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script>
+
+
+			$(function(){
+				lazyimg("images/backimg.jpg");
+				RedirectTimer(60000);
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolStarDetail",
+						"id": $.getUrlParam("id")
+					},
+					success: function(msg) {
+						if(msg.code) {
+							var data = msg.data[0];
+							//默认图片
+							var photo = "images/index/student_photo.png";
+							if(data.Photo && data.Photo.length > 0) {
+								photo = webUrl + data.Photo
+							}
+							$('.photo').css("background-image", "url('" + photo + "')");
+							$('.praiseDesc').html(data.PraiseDesc);
+							$('.stuName').html(data.CName);
+							$('.praiseName').html(data.Name);
+							$('.className').html(data.ClassName);
+						}
+					}
+				})
+			})
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="left">
+					<div class="photo"></div>
+					<div class="praiseName"></div>
+					<table class="tbName">
+						<tr>
+							<td>班级：</td>
+							<td class="className"></td>
+						</tr>
+						<tr>
+							<td>姓名：</td>
+							<td class="stuName"></td>
+						</tr>
+					</table>
+				</div>
+				<div class="right">
+					<div style="font-size:40px;color:rgba(253,194,12,1);text-align: center;margin-bottom: 30px;">个人介绍</div>
+					<div class="praiseDesc"></div>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+	</body>
+
+</html>

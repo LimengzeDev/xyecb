@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title></title>
+	<link href="css/default.css" rel="stylesheet" />
+	<style>
+		* {
+			line-height: 1em;
+			text-align: center;
+			letter-spacing: 1px;
+		}
+
+		body {
+			background: url(../images/exam1.jpg) no-repeat;
+			color: #fff;
+			padding-top: 140px;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		.exam-title {
+			font-size: 70px;
+			letter-spacing: 5px;
+			line-height: 1.3;
+			position: fixed;
+			bottom: 830px;
+			width: 100%;
+			font-weight: bold;
+		}
+
+		.exam-ftitle {
+			margin-top: 150px;
+			font-size: 80px;
+			height: 52px;
+		}
+
+		.exam-place {
+			margin-top: 120px;
+			font-size: 140px;
+			letter-spacing: 5px;
+			overflow: hidden;
+			white-space: nowrap;
+			font-weight: bold;
+		}
+
+		.exam-no {
+			margin-top: 60px;
+			font-size: 66px;
+			overflow: hidden;
+			    white-space: nowrap;
+		}
+
+		.exam-info {
+			font-size: 24px;
+			color: #144161;
+			padding: 0 325px;
+			line-height: 1.5;
+			position: fixed;
+			bottom: 150px;
+			text-align: left;
+		}
+
+		body.theme2 {
+			background: url(../images/exam2.jpg) no-repeat;
+			color: #FFF100;
+		}
+
+		.theme2 .exam-info {
+			color: #fff;
+		}
+
+		body.theme3 {
+			background: #F99F9F;
+			color: #290F09;
+		}
+
+		.theme3 .exam-info {
+			color: #290F09;
+		}
+
+		.btn-eaxm {
+			background: url('images/index.png') no-repeat;
+			position: absolute;
+			right: 60px;
+			bottom: 18px;
+			width: 106px;
+			height: 113px;
+			z-index: 11;
+		}
+	</style>
+</head>
+<html>
+	<body class="theme1">
+		<div class="exam-title"></div>
+		<div class="exam-ftitle"></div>
+		<div class="exam-place"></div>
+		<div class="exam-no"></div>
+		<div class="exam-info">
+			
+		</div>
+		<a class="btn-eaxm" href="javascript:swiperCard('index.html');"></a>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				$(".foot").hide();
+				$(".quitExam").hide();
+				InitPage();
+			})
+
+			function InitPage() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getSocialExam&type=Exam',
+					data: {
+						"id": placeId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							var data = msg.data[0];
+							$('.exam-title').html(data.ExamName);
+							$('.exam-ftitle').html(data.Subtitle);
+							$('.exam-place').html(data.PlaceNo);
+							$('.exam-no').html('起止考号：' + data.TestNumber);
+							$('.exam-info').html(data.Mark);
+							$('body').addClass(data.ModelType);
+						}
+					},
+					error: function() {
+						setTimeout(InitPage, 10000);
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

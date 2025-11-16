@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			.className {
+				font-weight: 700;
+				font-size: 240px;
+				text-align: center;
+				letter-spacing: 8px;
+				padding-top: 260px;
+				text-shadow: 0px 20px 27px rgba(0,0,0,0.54); 
+				font-family: sans-serif !important;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="className">
+
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/Update.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getClassInfo",
+						"id": classid
+					},
+					success: function(msg) {
+						if (msg.data) {
+							// 班级名称
+							$(".className").html(msg.data.className);
+							if(msg.data.className.length>7){
+								$(".className").css("font-size","160px");
+							}
+						}
+					}
+				});
+				GetRedFlag();
+			})
+			function GetRedFlag() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					data: {
+						"action": "GetRedFlag",
+						"id": classid
+					},
+					dataType: "json",
+					success: function(msg) {
+						if (msg && msg.code) {
+							$('.head .redFlag').show();
+						}
+					}
+				})
+			}
+		</script>
+	</body>
+</html>

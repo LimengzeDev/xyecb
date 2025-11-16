@@ -1,0 +1,84 @@
+.middle-timetable-title { width: 100%; height: 80px; border-radius: 5px 5px 0 0;margin-bottom: 20px; }
+
+    .middle-timetable-title ul { overflow: hidden; }
+        .middle-timetable-title ul li { float: left; font-size: 16px; padding: 23px 45px; border-radius: 5px; width: 98px; }
+            /*闹钟logo*/
+            .middle-timetable-title ul li.icon-clock { width: 104px; height: 80px; padding: 0; line-height: 80px; text-align: center; }
+                .middle-timetable-title ul li.icon-clock i { width: 26px; height: 26px; background: url('../images/pic_icon.png') 0px -272px no-repeat; display: inline-block; }
+            .middle-timetable-title ul li.date { font-size: 21px; text-align: center; padding: 10px 39px; border: 6px solid rgba(0,0,0,0); }
+            .middle-timetable-title ul li.blg1 { padding: 16px 45px; border: none; }
+            .middle-timetable-title ul li.date.select {border: 6px solid #ffab04; }
+.middle-top { height: 80px; border-radius: 5px; }
+.middle-right-foot { height: 789px; overflow-y: auto; }
+    .middle-right-foot .timetable { padding: 27px 0px 0px 8px; width: 436px; }
+/*竖线*/
+.vertical { width: 2px; height: 770px; left: 95px; background-color: #ffffff; }
+.timetable { display: inline-block; }
+ .timetable-content{margin-right: 15px;padding-right: 20px; height: 770px;display: inline-block;overflow-y:auto;}
+    .timetable tr { display: inline-block; margin-top: 6px; }
+
+    .timetable .duration { border-radius: 5px; font-size: 20px; width: 59px; padding: 0px 2px 0px 2px; border: 6px solid rgba(200,200,200,0); text-align: center; }
+
+    .timetable .decorate { width: 30px; }
+    /*小圆点*/
+    .timetable .dot { width: 16px; height: 16px; -webkit-border-radius: 30px; background-color: #ffffff; display: block; margin: 0 0 0 5px; }
+    .timetable .course-content { background-color: #ffffff; border-radius: 5px; color: #333333; font-size: 20px; width: 312px; border: 6px solid #fff; }
+        .timetable .course-content .subject { width: 80px; padding-left: 68px; background: url(../images/index/pic_book1.png) no-repeat center; background-size: 28px; background-position-x: 30px; text-overflow: clip; overflow: hidden; white-space: nowrap; display: inline-block; }
+        .timetable .course-content .subjectTea { width: 89px; padding-left: 60px; background: url(../images/index/pic_people1.png) no-repeat center; background-size: 28px; background-position-x: 30px; text-overflow: clip; overflow: hidden; white-space: nowrap; display: inline-block; background-position-x: 30px; }
+    .timetable .course-content { }
+    /*.timetable tr.actives .duration, .timetable tr.actives .course-content {border: 6px solid #ffab04; }*/
+
+    /*换肤 begin*/
+    /*.timetable tr.select .duration, .timetable tr.select .course-content { border: 6px solid #ffab04; }*/
+    /*.timetable tr.select1 .duration, .timetable tr.select1 .course-content { border: 6px solid #FC874E; }*/
+    /*换肤 end*/
+
+    .timetable tr.actives .course-content { }
+    .timetable tr.actives .subject { background-image: url(../images/index/pic_book2.png); }
+    .timetable tr.actives .subjectTea { background-image: url(../images/index/pic_people2.png); }
+
+#back-btn, #next-btn { background-color: rgba(255,255,255,0.4); width: 100px; font-size: 30px; }
+/*教师信息*/
+.middle-middle { display: inline-block; width: 495px; vertical-align: top;    height: 770px; }
+.middle-middle-top { margin-top: 30px; padding: 30px; height: 415px; overflow-y: auto; }
+
+    .middle-middle-top .subject { text-align: center; font-size: 48px; margin: 0; margin-bottom: 20px; }
+    .middle-middle-top .addr { text-align: center; font-size: 24px; margin: 0; }
+
+    .middle-middle-top .tab-teacher { padding: 30px 0px 0px 0px; }
+
+        .middle-middle-top .tab-teacher tr:nth-of-type(1) td:nth-of-type(1) img { width: 170px; height: 240px; }
+
+        .middle-middle-top .tab-teacher tr:nth-of-type(1) td:nth-of-type(2) { font-size: 24px; padding-left: 30px; }
+
+        .middle-middle-top .tab-teacher tr:nth-of-type(2) td:nth-of-type(1) { font-size: 36px; padding-left: 30px; }
+
+        .middle-middle-top .tab-teacher tr:nth-of-type(3) td:nth-of-type(1) { font-size: 24px; padding-left: 30px; height: 110px; }
+
+        .middle-middle-top .tab-teacher tr:nth-of-type(4) td:nth-of-type(1) { font-size: 18px; padding-left: 30px; }
+/*值日*/
+.middle-middle-bottom { height: 190px; margin-top: 30px; }
+    .middle-middle-bottom .tab-onduty { font-size: 24px; padding: 35px 0px 0px 35px; }
+        .middle-middle-bottom .tab-onduty img { width: 70px; height: 70px; margin-left: 5px; }
+        .middle-middle-bottom .tab-onduty .onduty { display: inline-block; width: 360px; height: 100px; border-left: 1px solid; margin-top: 3px; margin-left: 20px; overflow: auto; }
+            .middle-middle-bottom .tab-onduty .onduty ul { margin-left: 20px; }
+                .middle-middle-bottom .tab-onduty .onduty ul li { width: 110px; display: inline-block; float: left; margin-top: 10px; margin-bottom: 10px; overflow: hidden; text-overflow: ellipsis; }
+/*考勤信息*/
+.middle-right { display: inline-block; vertical-align: top; width:790px;margin-left: 15px; }
+    .middle-right .title { font-size: 35px;
+    line-height:60px; }
+    .middle-right .class-duty { border-bottom: 2px solid #fff;padding-left: 20px; }
+        .middle-right .class-duty ul { height: 55px; }
+        .middle-right .class-duty li { display: inline-block; font-size: 20px; padding: 10px 20px 20px 0px; }
+
+    .middle-right .duty-detail { }
+        .middle-right .duty-detail .late { border-bottom: 2px dashed #fff; }
+        .middle-right .duty-detail .img { width: 138px; height: 138px; padding: 65px 0; display: inline-block; }
+        .middle-right .duty-detail .late .img { background: url('../images/late.png') no-repeat center; }
+        .middle-right .duty-detail .lack .img { background: url('../images/lack.png') no-repeat center; }
+        .middle-right .duty-detail .content { display: inline-block; height: 286px; vertical-align: top; margin: 20px; width: 590px; overflow-y: auto; font-size: 30px; }
+            .middle-right .duty-detail .content li { display: inline-block; width: 140px; }
+    /*.middle-right .duty-detail .content li:nth-of-type(1) { padding-top: 65px; }*/
+    /*作业*/
+    .middle-right .class-homework { margin-top: 20px; height: 150px; overflow-y: auto; }
+        .middle-right .class-homework .homework { margin-top: 20px; font-size: 20px; line-height: 1.5em; }

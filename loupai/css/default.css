@@ -1,0 +1,612 @@
+html {
+	height: 100%;
+}
+
+* {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+*::-webkit-scrollbar {
+	/*滚动条整体样式*/
+	width: 5px;
+	/*高宽分别对应横竖滚动条的尺寸*/
+	height: 1px;
+}
+
+*::-webkit-scrollbar-thumb {
+	/*滚动条里面小方块*/
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+	background: #cccccc;
+}
+
+*::-webkit-scrollbar-track {
+	/*滚动条里面轨道*/
+	-webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+	border-radius: 10px;
+	background: #EDEDED;
+}
+
+
+/*防止mui图片放大滑动报错*/
+
+.mui-slider-group {
+	touch-action: none;
+}
+
+body {
+	font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+	font-size: 24px !important;
+	color: #ffffff;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	line-height: 1.15;
+	overflow: hidden;
+	background: no-repeat;
+}
+
+
+
+
+
+/*背景条纹图*/
+.content {
+	height: 100%;
+	padding-top: 5%;
+
+}
+
+
+/*头部 begin*/
+
+.head {
+	width: 92%;
+	box-sizing: border-box;
+}
+
+.head-top {
+	overflow: hidden;
+	position: relative;
+	min-height: 60px;
+	display: flex;
+}
+
+.head-bottom {
+	margin-top: 5%;
+	padding-bottom: 2%;
+	margin-bottom: -6px;
+	display: none;
+}
+
+.head-bottom-bg {
+	width: 100%;
+	height: 100%;
+	top: 0;
+	opacity: 0;
+	filter: blur(10px);
+	z-index: -1;
+	background: linear-gradient(180deg, #757272, #000);
+}
+
+
+/*学校*/
+
+.head-school {
+	font-size: 4.48vw;
+	/* width: 63%; */
+	white-space: nowrap;
+	overflow: hidden;
+	vertical-align: top;
+ 
+	margin :0 16px;
+/* 	height: 60px;
+	line-height: 60px; */
+	flex: auto;
+	    display: flex;
+	    justify-content: center;
+	    align-items: start;
+}
+
+.head-left-message {
+	display: flex !important;
+	align-items: center;
+}
+
+
+/*滚动通知*/
+
+.head-left-message .note-scroll {
+	width: calc(100% - 47px);
+	display: inline-block;
+	overflow: hidden;
+	position: relative;
+	height: 3.7vw;
+	line-height: 1em;
+	font-size: 3.7vw;
+	overflow: hidden;
+}
+
+.head-left-message .note-scroll li {
+	float: left;
+	display: inline-block;
+	width: 100%;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	padding-bottom: 30px;
+	box-sizing: border-box;
+}
+
+
+/*.note-scroll ul {
+			overflow: hidden;
+			zoom: 1;
+		}
+		
+		.note-scroll ul li {
+			font-size: 3.7vw;
+			float: left;
+			white-space: nowrap;
+		}*/
+
+.img-sound {
+	width: 37px;
+	height: 34px;
+	margin-right: 10px;
+	vertical-align: top;
+}
+
+
+/*头部天气*/
+
+.img-weather {
+	width: 60px;
+	height: 60px;
+	display: none;
+}
+.head-middle-weather{flex:none;}
+.head-middle-weather ul {
+	font-size: 2.04vw;
+	margin: 5.5% 0 0 0;
+	padding-right: 15px;
+	border-right: 2px solid #fff;
+}
+
+.weather-temperature {
+	padding: 15px 0 0 0;
+}
+
+
+/*头部时间和日期*/
+
+.head-right {
+	flex: none;
+	margin-top: 0.5vh;
+}
+
+.head-right span {
+	font-size: 4.26vw;
+}
+
+.head-right .calendar {
+	font-size: 1.48vw;
+}
+
+.head-right .calendar li.calendar-week {
+	text-align: center;
+}
+
+
+/*头部 end*/
+
+
+/*中部 begin*/
+
+.middle {
+		height: calc(96% - 150px);
+	width: 92%;
+	margin: auto;
+	margin-top: 20px;
+	overflow: hidden;
+	background: rgba(240, 240, 241, 1);
+	box-shadow: 0px 8px 12px 0px rgba(3, 15, 41, 0.2);
+}
+
+.middle-title {
+	line-height: 90px;
+	height: 90px;
+	text-align: center;
+	box-shadow: 0px 2px 6px 0px rgba(3, 15, 41, 0.15);
+}
+
+.middle-title span {
+	color: #475BD4;
+	font-size: 34px;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: bold;
+}
+.middle .middle-content{
+	height: calc( 100% - 90px);
+	overflow: auto;
+}
+.btn-back,
+.btn-index {
+	position: fixed;
+	right: 4%;
+	bottom: 2%;
+	font-size: 17px;
+	border-radius: 8px;
+	background: rgba(0, 0, 0, 0.4);
+	padding: 15px 30px;
+	z-index: 11;
+}
+
+
+/*中部 end*/
+
+
+/*加载效果*/
+
+.ajaxLoading {
+	z-index: 19891025;
+	min-width: 180px;
+	border: none;
+	box-shadow: none;
+	margin: 0;
+	padding: 0;
+	background-color: rgba(0, 0, 0, .4);
+	-webkit-background-clip: content;
+	border-radius: 2px;
+	position: fixed;
+	pointer-events: auto;
+}
+
+.ajaxLoading .ajaxContent {
+	color: #fff;
+	padding: 20px 20px 20px 20px;
+	text-align: center;
+	position: relative;
+	line-height: 24px;
+	word-break: break-all;
+	overflow: hidden;
+	font-size: 14px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+	pointer-events: auto;
+}
+
+.ajaxLoading .ico {
+	position: absolute;
+	top: 16px;
+	left: 15px;
+	_left: -40px;
+	width: 30px;
+	height: 30px;
+	display: inline-block;
+	vertical-align: top;
+	background: url(images/loading-2.gif) no-repeat;
+}
+
+.ajaxShade {
+	position: fixed;
+	_position: absolute;
+	pointer-events: auto;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	_height: expression(document.body.offsetHeight+"px");
+	z-index: 19891024;
+}
+
+
+/*通用*/
+
+.back {
+	width: 200px;
+	height: 40px;
+	line-height: 40px;
+	color: #fff;
+	font-size: 24px;
+	border-radius: 5px;
+	background-color: rgba(0, 0, 0, 0.2);
+	padding: 0;
+	text-align: center;
+	position: fixed;
+	bottom: 83px;
+	right: 28px;
+	text-align: center;
+	z-index: 998;
+}
+
+.back-img {
+	width: 24px;
+	height: 20px;
+	background: url('../images/pic_icon.png') -176px -170px no-repeat;
+	display: inline-block;
+	vertical-align: top;
+	margin-top: 10px;
+}
+
+.photo {
+	width: 100%;
+	overflow: hidden;
+	background-position: center center;
+	background-repeat: no-repeat;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+.btn {
+	width: 80px;
+	height: 40px;
+	font-size: 17px;
+	background: rgba(0, 0, 0, .4);
+	border-radius: 10px;
+	color: #fff;
+	display: inline-block;
+	padding: 0;
+	line-height: 40px;
+	text-align: center;
+	border: 1px solid transparent;
+}
+
+
+/*默认样式*/
+
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+ul li {
+	list-style-type: none;
+}
+
+a {
+	text-decoration: none;
+	color: #ffffff;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#baguetteBox-slider img {
+	/*height: 100% !important;*/
+}
+
+button {
+	outline: 0;
+}
+
+
+/*定位*/
+
+.tl {
+	text-align: left;
+}
+
+.tc {
+	text-align: center;
+}
+
+.tr {
+	text-align: right;
+}
+
+.bc {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.fl {
+	float: left;
+	display: inline;
+}
+
+.fr {
+	float: right;
+	display: inline;
+}
+
+.cb {
+	clear: both;
+}
+
+.cl {
+	clear: left;
+}
+
+.cr {
+	clear: right;
+}
+
+.vm {
+	vertical-align: middle;
+}
+
+.pr {
+	position: relative;
+}
+
+.pa {
+	position: absolute;
+}
+
+.zoom {
+	zoom: 1;
+}
+
+.hidden {
+	display: none;
+}
+
+.none {
+	display: none !important;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+
+/*Bootstrap样式*/
+
+.col-lg-1,
+.col-lg-10,
+.col-lg-11,
+.col-lg-12,
+.col-lg-2,
+.col-lg-3,
+.col-lg-4,
+.col-lg-5,
+.col-lg-6,
+.col-lg-7,
+.col-lg-8,
+.col-lg-9,
+.col-md-1,
+.col-md-10,
+.col-md-11,
+.col-md-12,
+.col-md-2,
+.col-md-3,
+.col-md-4,
+.col-md-5,
+.col-md-6,
+.col-md-7,
+.col-md-8,
+.col-md-9,
+.col-sm-1,
+.col-sm-10,
+.col-sm-11,
+.col-sm-12,
+.col-sm-2,
+.col-sm-3,
+.col-sm-4,
+.col-sm-5,
+.col-sm-6,
+.col-sm-7,
+.col-sm-8,
+.col-sm-9,
+.col-xs-1,
+.col-xs-10,
+.col-xs-11,
+.col-xs-12,
+.col-xs-2,
+.col-xs-3,
+.col-xs-4,
+.col-xs-5,
+.col-xs-6,
+.col-xs-7,
+.col-xs-8,
+.col-xs-9 {
+	position: relative;
+	min-height: 1px;
+	padding-right: 6px;
+	padding-left: 6px;
+	margin-top: 6px;
+	margin-bottom: 6px;
+}
+
+.row {
+	margin-left: -6px;
+	margin-right: -6px;
+}
+
+.container-fluid {
+	padding-right: 0;
+	padding-left: 0;
+}
+
+@media (min-width: 1200px) {
+	.content {
+		padding-top: 2%;
+	}
+
+	.head {
+		width: 92%;
+	}
+
+	.head-bottom {
+		margin-top: 2%;
+		padding-bottom: 1%;
+	}
+
+	.head-school {
+		font-size: 3.645vw;
+		/* width: 75%; */
+	}
+
+	.head-left-message .note-scroll .notecontent-scroll {
+		font-size: 2.08vw;
+	}
+
+	.head-left-message .note-scroll .notecontent-scroll span {
+		float: left;
+		display: inline-block;
+		min-width: calc(84.375vw - 47px);
+	}
+
+	.head-middle-weather ul {
+		font-size: 1.45vw;
+	}
+
+	.weather-temperature {
+		padding-top: 11px;
+	}
+
+	.head-right {
+		margin-top: 0;
+	}
+
+	.head-right span {
+		font-size: 3.125vw;
+	}
+
+	.head-right .calendar {
+		font-size: 1.09vw;
+	}
+
+	.img-weather {
+		width: 70px;
+		height: 70px;
+	}
+
+	.head-top {
+		min-height: 70px;
+	}
+
+	.middle {
+		/*height: 664px;*/
+		height: calc(90% - 110px);
+		width: 92%;
+	}
+
+	.middle-title {
+		line-height: 8.333vh;
+		height: 8.333vh;
+	}
+
+	.middle-title span {
+		font-size: 1.77vw;
+	}
+}
+
+/*文字长按复制全选 取消*/
+body,
+div,
+span {
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+}

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<!-- <link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" /> -->
+		<!-- <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" /> -->
+
+		<style>
+			.foot {
+				width: 1050px;
+			}
+
+			/* 智慧班牌信息简介 */
+
+			.ecb-info {
+				width: 100%;
+				height: 900px;
+				border-bottom: 1px solid #7BB29F;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.logo {
+				text-align: center;
+				margin: 40px;
+				margin-bottom: 100px;
+			}
+
+			.desc,
+			.hardware-info {
+				width: 50%;
+				float: left;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			.slogan {
+				color: #FDC20C;
+				margin: 60px auto;
+				text-align: center;
+			}
+
+			.slogan span {
+				display: block;
+			}
+
+			.slogan span:first-child {
+				font-size: 60px;
+			}
+
+			.slogan span:last-child {
+				font-size: 30px;
+				margin-top: 15px;
+			}
+
+			.desc .qrcode {
+				display: inline-block;
+				font-size: 40px;
+			}
+
+			.desc .other {
+				vertical-align: top;
+				margin-left: 20px;
+				display: inline-block;
+				line-height: 1.5em;
+				font-size: 36px;
+			}
+
+			.desc .other p {
+				margin: 20px;
+			}
+
+			/* 硬件信息 */
+
+			.hardware-info .title {
+				font-size: 70px;
+				text-align: center;
+				width: 100%;
+				margin: 30px auto;
+			}
+
+			.hardware-info .other {
+				font-size: 46px;
+				line-height: 175%;
+			}
+
+			.hardware-info .other p {
+				margin: 10px;
+				font-size: 35px;
+			}
+
+			/* 系统设置功能 */
+
+			.setting-list {
+				height: 350px;
+				text-align: center;
+				display: flex;
+				justify-content: center;
+			}
+
+			.setting-list ul {
+				width: 100%;
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+
+			.setting-list ul li {
+				flex: 0 0 25%;
+			}
+
+			.setting-list ul li a {
+				display: inline-block;
+				font-size: 30px;
+				white-space: nowrap;
+				-webkit-user-select: none;
+				-ms-user-select: none;
+				-webkit-tap-highlight-color: transparent;
+				color: #fff;
+			}
+
+			/* 网络设置 */
+
+			.net:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 14px;
+				background: url(images/system/net.png) center no-repeat;
+			}
+
+			/* 主题切换 */
+
+			.theme:before {
+				content: ' ';
+				display: block;
+				height: 64px;
+				margin-bottom: 12px;
+				background: url(images/system/theme.png) center no-repeat;
+			}
+
+			/* 模式切换 */
+
+			.mode:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 12px;
+				background: url(images/system/mode.png) center no-repeat;
+			}
+
+			/* 定时开关机 */
+
+			.time:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 12px;
+				background: url(images/system/time.png) center no-repeat;
+			}
+
+			/* 班级绑定 */
+
+			.class:before {
+				content: ' ';
+				display: block;
+				height: 59px;
+				margin-bottom: 15px;
+				background: url(images/system/class.png) center no-repeat;
+			}
+
+			/* 返回桌面 */
+
+			.back-to-desktop:before {
+				content: ' ';
+				display: block;
+				height: 58px;
+				margin-bottom: 16px;
+				background: url(images/system/back-to-desktop.png) center no-repeat;
+			}
+
+			/* 清除缓存 */
+
+			.clear:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 16px;
+				background: url(images/system/clear.png) center no-repeat;
+			}
+
+			/* 检查更新 */
+
+			.update:before {
+				content: ' ';
+				display: block;
+				height: 63px;
+				margin-bottom: 15px;
+				background: url(images/system/update.png) center no-repeat;
+			}
+		</style>
+	</head>
+
+	<body onresize="document.activeElement.scrollIntoView(true);">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle bbcr2">
+				<div class="ecb-info">
+					<div class="slogan">
+						<span>智慧班牌，看得见的信息化</span>
+						<span>SMART CLASS CARD, VISIBLE INFORMATION</span>
+					</div>
+					<div class="hardware-info">
+						<div class="title">设备信息</div>
+						<div class="other">
+							<p class="uid">设备标识码：</p>
+							<p class="class-name">绑定班级：</p>
+							<!--<p class="mac-address">MAC地址：</p>-->
+							<p class="version">版本信息：</p>
+						</div>
+					</div>
+				</div>
+				<div class="setting-list">
+					<ul>
+						<!-- 						<li>
+							<a class="net hidden" href="javascript:;">网络设置</a>
+						</li> -->
+						<!-- 						<li>
+							<a class="theme hidden"  href="theme.html">主题切换</a>
+						</li> -->
+						<!--<li>
+							<a class="mode hidden" href="javascript:;">模式切换</a>
+						</li>-->
+						<!--<li>
+							<a class="time hidden" href="javascript:swiperCard('time-setting.html');">定时开关机</a>
+						</li>-->
+						<li>
+							<a class="class hidden" href="javascript:swiperCard('class-bind.html');">班级绑定</a>
+						</li>
+						<li>
+							<a class="back-to-desktop hidden" href="javascript:swiperCard('backdesk');">退出系统</a>
+						</li>
+						<li>
+							<a class="clear hidden" href="javascript:hasChache();">恢复出厂</a>
+						</li>
+						<li>
+							<a class="update hidden" href="javascript:checkVersion(true);">检查更新</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a class="sel" href="system.html">
+								设置
+							</a>
+						</td>
+						<td>
+							<a href="index.html">
+								首页
+							</a>
+						</td>
+						<td>
+							<a href="class.html">
+								班级
+							</a>
+						</td>
+						<td>
+							<a href="classtable.html">
+								课程
+							</a>
+						</td>
+						<td>
+							<a href="honer.html">
+								荣誉墙
+							</a>
+						</td>
+						<td>
+							<a href="classactivity.html">
+								风采
+							</a>
+						</td>
+						<td>
+							<a href="school.html">
+								校园
+							</a>
+						</td>
+						<td>
+							<a onclick="swiperCard('personal.html')">
+								我的
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/Update-confirm.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var clickCount = 0;
+			var clickTimeout;
+			var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+			$(function() {
+				//设备编号
+				$('.uid').html("设备标识：" + getUUID());
+				//班級
+				GetEcbInfo();
+				//版本信息
+				if (plus) {
+					$('.version').html("版本信息：" + plus.runtime.version);
+				}
+				RedirectTimer(60000);
+				ValidateLogin();
+				//管理员才可调试班级等设置
+				// if (isAdmin == "true" || isAdmin == true) {
+				$(".setting-list ul li a").removeClass("hidden");
+				// }
+				$(".systemlist li").click(function() {
+					$(".system").html('');
+					$(this).addClass("select").siblings().removeClass("select");
+					if (typeof(eval(this.id)) == "function") {
+						eval(this.id + "();");
+					}
+				})
+
+				//点击任意位置10次退出系统
+				$('.version').on("touchstart", function() {
+					clickCount++;
+					if (clickCount > 9) {
+						clickCount = 0;
+						layer.prompt({
+							title: '请输入管理密码',
+							formType: 1,
+							shadeClose: false
+						}, function(val, index) {
+							if (checkUserAuth(val)) {
+								backdesk();
+								layer.close(index);
+							}
+						});
+					}
+					if (clickTimeout) {
+						clearTimeout(clickTimeout);
+					}
+					clickTimeout = setTimeout(function() {
+						clickCount = 0;
+					}, 1000);
+				})
+			})
+			/* 获取班级信息 */
+			function GetEcbInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetEcbInfo",
+						"id": placeId
+					},
+					success: function(msg) {
+						if (msg.data) {
+							$(".class-name").html("绑定地点：" + msg.data[0].Name);
+						}
+					}
+				});
+			}
+			/* 返回桌面 */
+			function backdesk() {
+				if (!plus) return;
+				plus.runtime.quit();
+			}
+
+			function hasChache() {
+				// 				plus.cache.calculate(function(size) {
+				// 					if (size > 0) {
+				// 						swiperCard('cleancache');
+				// 					} else {
+				// 						layer.msg("无需清理缓存");
+				// 					}
+				// 				})
+				swiperCard('cleancache');
+			}
+
+			function cleanCache() {
+				plus.cache.calculate(function(size) {
+					plus.nativeUI.confirm("是否确认恢复出厂设置?", function(event) {
+						var tapIndex = event.index;
+						switch (tapIndex) {
+							case 0:
+								plus.cache.clear(function() {
+									//清除设备的绑定
+									$.ajax({
+										type: "get",
+										url: url + "/api/ecb/api.ashx?type=EcbInfo",
+										data: {
+											"action": "DeleteEcb",
+											"seriaNo": getUUID()
+										},
+										success: function(msg) {
+											if (msg.code) {
+												localStorage.clear();
+												plus.storage.clearAsync(function() {},
+													function() {});
+												parent.window.location.href =
+													"../theme3/ecb-auth.html";
+												plus.faceHelper.deleteLocalFaceInfo();
+											} else {
+												alert(msg.msg);
+											}
+										}
+									});
+								});
+								break;
+							case 1:
+								break;
+							default:
+								break;
+						}
+					}, {
+						"title": "恢复出厂",
+						"buttons": ["确认", "取消"],
+					});
+				});
+			}
+		</script>
+	</body>
+
+</html>

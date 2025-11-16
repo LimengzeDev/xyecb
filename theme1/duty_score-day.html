@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+     
+    <style>
+        .duty-title {
+            text-align: center;
+            height: 90px;
+            position: relative;
+        }
+
+        .duty-title-bg {
+            background: rgba(255, 255, 255, 1);
+            opacity: 0.15;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .duty-title span {
+            line-height: 90px;
+            font-size: 30px;
+            font-family: MicrosoftYaHei-Bold;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .left-arrow {
+            display: inline-block;
+            position: relative;
+            width: 36px;
+            height: 36px;
+        }
+
+        .left-arrow::after {
+            display: inline-block;
+            content: " ";
+            height: 18px;
+            width: 18px;
+            border-width: 0 0 4px 4px;
+            border-color: #A4EFD6;
+            border-style: solid;
+            transform: matrix(0.71, 0.71, -0.71, 0.71, 0, 0);
+            position: absolute;
+            top: 40%;
+            right: 6px;
+        }
+
+        .right-arrow {
+            display: inline-block;
+            position: relative;
+            width: 36px;
+            height: 36px;
+        }
+
+        .right-arrow::after {
+            display: inline-block;
+            content: " ";
+            height: 18px;
+            width: 18px;
+            border-width: 4px 4px 0 0;
+            border-color: #A4EFD6;
+            border-style: solid;
+            transform: matrix(0.71, 0.71, -0.71, 0.71, 0, 0);
+            position: absolute;
+            top: 40%;
+            left: 6px;
+        }
+
+        .duty-grade {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            top: 15px;
+            right: 30px;
+            line-height: 60px;
+            background-color: #fff;
+            color: #2F6553;
+            border-radius: 5px;
+            font-size: 24px;
+        }
+
+        .duty-content {
+            height: 738px;
+            overflow-y: auto;
+        }
+
+        .duty-content table {
+            text-align: center;
+            margin-top: 3px;
+			width: 100%;
+        }
+
+        .duty-content table tr:first-child th {
+            width: 10%;
+        }
+
+        .duty-content table th,
+        .duty-content table td {
+            font-size: 28px;
+            padding: 36px 15px 32px 15px;
+            white-space: nowrap;
+        }
+
+        .duty-content table th {
+            border-bottom: 1px solid #b1b1b1;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .duty-content table td {
+            font-size: 30px;
+        }
+
+        .nodata {
+            text-align: center;
+        }
+
+        .nodata img {
+            margin-top: 177px;
+        }
+
+        .nodata div {
+            font-size: 24px;
+            color: #358B6E;
+            font-weight: 400;
+            margin-top: 60px;
+        }
+    </style>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+						
+						<script src="../js/config.js"></script>
+						<script src="js/Common.js"></script>
+						<script src="../js/layer/layer.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+    <script type="text/javascript" charset="utf-8">
+ 
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+
+				initTime();
+
+				$(".left-arrow").click(function() {
+					i++;
+					initTime();
+				});
+
+				$(".right-arrow").click(function() {
+					if(i == 0) {
+						layer.msg("不可超过当前周次");
+					} else {
+						i--;
+						initTime();
+					}
+				});
+
+				$(".duty-grade").click(function() {
+					location.href = "duty_score.html";
+				})
+			})
+
+			function getTable(classid, start) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=XWRZ',
+					data: {
+						"action": "GetTotalTable",
+						"id": classid,
+						"start": start
+					},
+					dataType: "json",
+					success: function(msg) {
+						if(msg && msg.code) {
+							$(".duty").show();
+							$(".nodata").hide();
+							$(".duty-content").html(msg.data.replace(/.00/g, ""));
+						} else {
+							$(".duty").hide();
+							$(".nodata").show();
+							if(msg.msg == null) {
+								$(".nodata-content").text("暂无数据");
+							} else {
+								$(".nodata-content").text(msg.msg);
+							}
+						}
+					}
+				})
+			}
+
+			var i = 0;
+
+			function initTime() {
+				var day = new Date().getDay() || 7;
+				//上周开始
+				startWeek = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + (1 - day) - 7 * i);
+				//上周结束
+				endWeek = new Date(new Date(startWeek).getFullYear(), new Date(startWeek).getMonth(), new Date(startWeek).getDate() + 6);
+				$('.ico span').text(timeFormat(startWeek) + " 至 " + timeFormat(endWeek));
+				getTable(classid, dateFormat(startWeek));
+			}
+
+			//格式化日期
+			function timeFormat(date) {
+				//alert(date)
+				if(date != null) {
+					var date = new Date(Date.parse(date));
+					var y = date.getFullYear();
+					var m = date.getMonth() + 1;
+					var d = date.getDate();
+					m = m > 9 ? m : '0' + m;
+					d = d > 9 ? d : '0' + d;
+					return y + '-' + m + '-' + d;
+				}
+			}
+			//格式化日期
+			function dateFormat(date) {
+				//alert(date)
+				if(date != null) {
+					var date = new Date(Date.parse(date));
+					var y = date.getFullYear();
+					var m = date.getMonth() + 1;
+					var d = date.getDate();
+					m = m > 9 ? m : '0' + m;
+					d = d > 9 ? d : '0' + d;
+					return y + '-' + m + '-' + d;
+				}
+			}
+
+			 
+    </script>
+</head>
+
+<body class="plus">
+    <div class="content">
+        <div class="head bc">
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle bbcr1">
+            <div class="duty-title ico">
+                <div class="duty-title-bg"></div>
+                <div class="left-arrow"></div>
+                <span></span>
+                <div class="right-arrow"></div>
+                <div class="duty-grade">
+                    年级排名
+                </div>
+            </div>
+            <div class="duty pr" style="display: block;">
+                <div class="duty-content scrollbar">
+                </div>
+            </div>
+            <div class="nodata" style="display: none;">
+                <img src="images/nodata.png" />
+                <div class="nodata-content"> </div>
+            </div>
+            <!--班级评比-->
+        </div>
+        <div class="btn-back">
+        	    返回上一级
+        	    <div class="back-img"></div>
+        	</div>
+    </div>
+</body>
+
+</html>

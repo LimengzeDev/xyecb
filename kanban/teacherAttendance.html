@@ -1,0 +1,448 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教师考勤</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+
+		<style>
+			@media (max-width:768px) {
+				.head {
+					padding-top: 13%
+				}
+
+				.head-bottom {
+					margin-top: 7%;
+					padding-bottom: 1%
+				}
+			}
+
+			.middle {
+				width: 1793px;
+				height: 858px;
+				background: rgba(15, 41, 54, 1);
+				border: 1px solid rgba(91, 255, 218, 1);
+				border-radius: 10px;
+			}
+
+			/*内容头部*/
+			.middle-title {
+				margin-left: 770px;
+				color: #5BFFDA;
+				font-size: 30px;
+			}
+
+			.middle-grade {
+				width: 175px;
+				height: 50px;
+				margin: 20px;
+				box-shadow: none;
+			}
+
+			#ddlGrade {
+				width: 100px;
+			}
+
+			option {
+				background: #152f3c;
+			}
+
+			.noDate {
+				display: block;
+				width: 100%;
+				height: 530px;
+				text-align: center;
+				line-height: 530px;
+				color: #2393E3;
+			}
+
+			.loading {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+			}
+
+			/* 统计图 */
+			#teacherAttendance {
+				height: 765px;
+				width: 96%;
+				padding: 0 2%;
+				padding-top: 20px;
+				background: rgba(21, 47, 60, 0.7);
+			}
+
+			/* 弹窗 */
+			#attendance {
+				width: 1126px;
+				height: 643px;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 20px;
+				display: none;
+			}
+
+			#attendance .title {
+				font-size: 46px;
+				font-family: Microsoft YaHei;
+				font-weight: bold;
+				color: #0F5F5C;
+				text-align: center;
+				padding: 30px 0px;
+			}
+
+			#attendance .attend {
+				margin: 20px 40px 20px 60px;
+				display: block;
+				justify-content: space-around;
+				height: 490px;
+				overflow: auto;
+				position: relative;
+				line-height: 38px;
+				color: #000000;
+			}
+
+			.kejie {
+				width: 100%;
+				clear: both;
+				display: block
+			}
+
+			.classNum {
+				color: #035348
+			}
+
+			.type {
+				width: 6%;
+				margin-left: 4%
+			}
+
+			.lack {
+				color: #ff2433;
+				font-size: 20px;
+			}
+
+			.late {
+				color: #ffa800;
+				font-size: 20px;
+			}
+
+			.teaName {
+				width: 88%;
+				font-size: 20px;
+			}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="middle-title fl"></div>
+				<div class="middle-grade fr">
+					<div class="fl">
+						<select id="ddlGrade"></select>
+					</div>
+				</div>
+				<div class="cb"></div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+				<!-- 统计图 -->
+				<div id="teacherAttendance"></div>
+			</div>
+			<div class="menu">
+				<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+				<div class="menu2">
+					<ul>
+						<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="school-note-list.html">校园<br />动态</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="studentAttendance.html">学生<br />考勤</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="teacherAttendance.html">教师<br />考勤</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="classRating.html">班级<br />评比</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="class-active.html">活跃<br />统计</a></span></li>
+						<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span>
+						</li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="classBrande.html">设备<br />监控</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;">
+								<a href="guestbook-exam.html">考场<br />留言</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="system.html">系统<br />设置</a></span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- 考勤详情弹窗 -->
+		<div id="attendance">
+			<div class="title">教师到课异常考勤</div>
+			<div class="attend">
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				RedirectTimer(30000);
+				BindGrade();
+				highcharts();
+				//年级
+				$('#ddlGrade').change(function() {
+					highcharts();
+					$('.middle-title').html($("#ddlGrade option:selected").text() + " 教师课堂考勤统计");
+				});
+			})
+			//绑定年级
+			function BindGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XWRZ",
+					async: false,
+					data: {
+						"action": "GetGradeInfo",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$("#ddlGrade").append("<option value='" + this.ID + "'>全校</option>");
+							$('.middle-title').html("全校 教师课堂考勤统计");
+							$(msg.data).each(function(n, m) {
+								$("#ddlGrade").append("<option value='" + this.ID + "'>" + this.GradeName +
+									"</option>");
+							});
+						}
+					}
+				});
+			}
+			//统计图
+			function highcharts() {
+				$(".loading").show();
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getTeacherAttendanceHighcharts",
+						"columnId": columnId,
+						"gradeId": $("#ddlGrade").val()
+					},
+					success: function(msg) {
+						// console.log(JSON.stringify(msg))
+						if (msg.xdata.length > 0 && msg.ydata.length > 0) {
+							Highcharts.chart('teacherAttendance', {
+								chart: {
+									type: 'column',
+									backgroundColor: 'transparent',
+									// 滑动
+									panning: true,
+									pinchType: 'x',
+									resetZoomButton: {
+										position: {
+											y: -1000
+										}
+									}
+								},
+								colors: ['#FF8B93', '#EFC648', '#2393E3'],
+								title: {
+									text: null
+								},
+								credits: {
+									enabled: false
+								}, //右下角版权信息
+								exporting: {
+									enabled: false
+								}, //右上角打印及导出功能
+								legend: {
+									symbolPadding: 20,
+									symbolRadius: 0, //正方形图例
+									squareSymbol: true,
+									align: 'right',
+									verticalAlign: 'top',
+									x: -10,
+									y: -10,
+									reversed: true,
+									itemDistance: 40, //图例间距
+									itemStyle: {
+										color: '#FFFFFF',
+										fontSize: '22px',
+										fontWeight: 0,
+									},
+								},
+								xAxis: {
+									categories: msg.xdata,
+									tickWidth: 0, //不显示刻度线
+									labels: {
+										style: {
+											color: '#FFF',
+											fontSize: '22px'
+										},
+										tickWidth: 1,
+										lineColor: '#ffffff', //设置坐标颜色  
+										lineWidth: 1, //设置坐标宽度  
+									}
+								},
+								yAxis: {
+									allowDecimals: false,
+									gridLineWidth: 0,
+									min: 0,
+									title: { //Y轴单位
+										text: '人数',
+										align: 'high',
+										offset: 0, //偏移
+										y: -40,
+										rotation: 0,
+										style: {
+											color: '#FFF',
+											fontSize: '22px'
+										}
+									},
+									labels: {
+										style: {
+											color: '#ffffff', //颜色
+											fontSize: '22px' //字体
+										}
+									},
+									gridLineWidth: 0,
+									lineWidth: 1,
+									tickWidth: 0,
+								},
+								tooltip: {
+									followTouchMove: false, //是否跟随手指移动
+									formatter: function() {
+										return '<b>' + this.x + '</b><br/>' +
+											this.series.name + ': ' + this.y + '<br/>' +
+											'总人数: ' + this.point.all + '';
+									}
+								},
+								plotOptions: {
+									column: {
+										maxPointWidth: 118,
+										stacking: 'normal',
+										borderColor: "rgba(21, 47, 60, 1)",
+										dataLabels: {
+											enabled: true,
+											verticalAlign: 'top', //垂直居中
+											color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) ||
+												'white',
+											style: {
+												// 如果不需要数据标签阴影，可以将 textOutline 设置为 'none'
+												textOutline: 'none',
+												fontSize: '20px'
+											}
+										},
+										events: {
+											click: function(e) {
+												// console.log(e.point.date)
+												attendanceDetail(e.point.date);
+											}
+										}
+									}
+								},
+								series: msg.ydata
+							}, function(c) {
+								//拖动显示
+								if (msg.xdata.length > 8) {
+									// 动态改变 x 轴范围即可实现拖动
+									c.xAxis[0].setExtremes(0, 6);
+								}
+							});
+						} else {
+							$('#teacherAttendance').addClass("noDate").html("暂无数据");
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+
+			//获取考勤详情
+			function attendanceDetail(date) {
+				//打开考勤详情页面
+				layer.open({
+					type: 1,
+					title: false,
+					shadeClose: true,
+					closeBtn: 0, //不显示关闭按钮
+					// time: 20000,
+					shift: 2,
+					area: ['1126px', '643px'], //宽高
+					content: $("#attendance")
+				});
+				// 获取考勤详情
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getTeacherAttendanceInfo",
+						"columnId": columnId,
+						"date": date,
+						"gradeId": $("#ddlGrade").val()
+					},
+					dataType: 'html',
+					success: function(msg) {
+						$("#attendance .attend").html("");
+						$("#attendance .title").html(
+							"教师到课异常考勤<span style='padding-left:100px; font-size:28px;color: #888888;'>" +
+							timeStamp2String(new Date(date)) + "</span>");
+						if (msg && msg != null) {
+							$("#attendance .attend").append(msg);
+						} else {
+							$('#attendance .attend').removeClass("attend").addClass("noDate").html("暂无异常考勤数据！");
+						};
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+
+
+			//在Jquery里格式化Date日期时间数据
+			function timeStamp2String(time) {
+				var datetime = new Date();
+				datetime.setTime(time);
+				var year = datetime.getFullYear();
+				var month = datetime.getMonth() + 1 < 10 ? "0" + (datetime.getMonth() + 1) : datetime.getMonth() + 1;
+				var date = datetime.getDate() < 10 ? "0" + datetime.getDate() : datetime.getDate();
+				var hour = datetime.getHours() < 10 ? "0" + datetime.getHours() : datetime.getHours();
+				var minute = datetime.getMinutes() < 10 ? "0" + datetime.getMinutes() : datetime.getMinutes();
+				var second = datetime.getSeconds() < 10 ? "0" + datetime.getSeconds() : datetime.getSeconds();
+				return month + "-" + date;
+			}
+		</script>
+	</body>
+
+</html>

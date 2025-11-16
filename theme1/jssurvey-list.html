@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>满意度调查</title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			/*透明背景*/
+			
+			i {
+				font-style: normal;
+			}
+			/*满意度调查 begin*/
+			
+			.jssurvey_student {
+				height: 100%;
+			}
+			
+			.jssurvey_student p {
+				font-size: 36px;
+				padding: 30px 0px 30px 40px;
+				margin: 0;
+			}
+			/*满意度调查项目*/
+			
+			.jssurvey-list {
+			}
+			
+			.jssurvey-list ul {
+				overflow-y: auto;
+				height: 110px;
+			}
+			
+			.jssurvey-list li {
+				padding: 12px;
+				margin: 0 0 10px 0;
+				overflow: hidden;
+			}
+			
+			.jssurvey-list li:nth-last-of-type(1) {
+				margin: 0;
+			}
+			
+			.jssurvey-list li span {
+				float: left;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				width: 850px;
+				overflow: hidden;
+				margin-left: 30px;
+			}
+			
+			.jssurvey-list li i {
+				float: right;
+			}
+			/*被评价老师*/
+			
+			.teachers-list {
+			}
+			
+			.teachers-list ul {
+				overflow-y: auto;
+				padding-left: 45px;
+				height: 535px;
+				margin-top: -20px;
+			}
+			
+			.teachers-list li {
+				float: left;
+				height: 242px;
+				text-align: center;
+				border: none;
+				margin-top: 20px;
+				padding-right: 60px;
+			}
+			
+			.teachers-list .img {
+				position: relative;
+			}
+			
+			.teachers-list li.done i {
+				background: url(images/check.png) center no-repeat;
+				background-size: 60px;
+			}
+			
+			.teachers-list li i {
+				position: absolute;
+				right: -35px;
+				bottom: -20px;
+				width: 60px;
+				height: 70px;
+			}
+			
+			.teachers-list .img div {
+				width: 180px;
+				height: 180px;
+				background: no-repeat;
+				background-size: 100% 100%;
+			}
+			
+			.teachers-list li label {
+				display: block;
+				line-height: 1.3;
+			}
+			/*满意度调查 end*/
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!-- <img class="img-weather fl" src="" /> -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bc bbcr1">
+
+				<div class="jssurvey_student" style="display: block;">
+					<p>
+						学生评教项目
+					</p>
+					<div class="jssurvey-list">
+						<ul></ul>
+					</div>
+					<p>
+						被评价教师
+					</p>
+					<div class="teachers-list">
+						<ul></ul>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back">
+				返回上一级
+				<div class="back-img"></div>
+			</div>
+		</div>
+					<script src="../js/jquery-1.11.3.min.js"></script>
+					<script src="../js/layer/layer.js"></script>
+					
+					<script src="../js/config.js"></script>
+					
+					<script src="js/jssurvey.js"></script>
+			 
+					 <script src="../js/baguetteBox/baguetteBox.js"></script>
+		<script type="text/javascript" charset="utf-8">
+ 
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(60000);
+				//获取满意度调查
+				GetJSSurvey();
+			})
+			 
+		</script>
+	</body>
+
+</html>

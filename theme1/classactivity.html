@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layui/layui.js"></script>
+    <script src="js/classactivity.js"></script>
+    <script src="../js/baguetteBox/baguetteBox.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>-->
+
+		<title>班级风采</title>
+		<style>
+			.middle-left {
+				width: 60%;
+				padding-right: 20px;
+				display: inline-block;
+				float: left;
+				box-sizing: border-box;
+			}
+
+			.middle-left .title {
+				font-size: 30px;
+				line-height: 30px;
+				padding-top: 20px;
+			}
+
+			.middle-right {
+				width: 40%;
+				display: inline-block;
+				float: left;
+			}
+
+			.title {
+				text-align: center;
+				font-size: 30px;
+				line-height: 80px;
+			}
+
+			/*时间轴*/
+			.layui-timeline-axis {
+				left: -2px;
+				width: 15px;
+				height: 15px;
+			}
+
+			h3.layui-timeline-title {
+				color: #fff;
+				font-size: 24px;
+				margin-top: 0;
+			}
+
+			/*班级风采*/
+			.classActivity {
+				padding: 10px;
+				height: 788px;
+				overflow: auto;
+			}
+
+			.Content ul li {
+				list-style-type: none;
+				float: left;
+				width: 33%;
+				padding: 10px;
+				box-sizing: border-box;
+			}
+
+			.Content ul li img {
+				width: 100%;
+				height: 225px;
+				box-shadow: 1px 1px 11px 1px #333;
+			}
+
+			/*班级荣誉*/
+			.classHoner {
+				padding: 10px;
+				height: 760px;
+				overflow-y: auto;
+			}
+
+			.classHoner ul li {
+				list-style-type: none;
+				float: left;
+				width: 50%;
+				padding: 10px;
+				box-sizing: border-box;
+			}
+
+			.classHoner ul li img {
+				width: 100%;
+				height: 225px;
+				box-shadow: 1px 1px 11px 1px #333;
+			}
+
+			/*时间线*/
+			.layui-timeline-item:before {
+				top: 4px;
+			}
+
+			.layui-timeline-axis {
+				top: 4px;
+			}
+
+			.layui-layer-imgbar,
+			.layui-layer-imguide {
+				display: inherit !important;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content_extent">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="middle ">
+				<div class="middle-left">
+					<div class="bbcr3 title">班级风采照片</div>
+					<div class="classActivity bbcr1 scrollbar">
+						<ul class="layui-timeline"></ul>
+					</div>
+				</div>
+				<div class="middle-right">
+					<div class="bbcr3 title">班级荣誉照片</div>
+					<div class="classHoner bbcr1 scrollbar">
+						<ul></ul>
+					</div>
+
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							 <script src="../js/layui/layui.js"></script>
+							 <script src="js/classactivity.js"></script>
+							
+							 <script src="../js/baguetteBox/baguetteBox.js"></script>
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							 <script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/faceHelper.js"></script>
+ 
+	</body>
+</html>

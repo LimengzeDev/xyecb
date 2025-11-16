@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		<style>
+			*{box-sizing:border-box;}
+			.middle {
+				padding: 0 30px;
+				font-size: 26px;
+			}
+
+			.userinfo {
+				line-height: 48px;
+				margin-left: 300px;
+				margin-top: 20px;
+				letter-spacing: 2.6px;
+			}
+
+			.studentName {
+				margin-right: 150px;
+			}
+
+			.yuyue {
+				margin-top: 50px;
+				margin-left: 300px;
+			}
+
+			input::placeholder {
+				text-align: right;
+			}
+
+			input {
+				font-size: 30px;
+				background-color: inherit;
+				border: none;
+				outline: none;
+				text-align: right;
+				padding: 0 20px;
+				line-height: 50px;
+				color: #1AA1F5;
+				border-bottom: 1px solid #DCDCDC;
+				width: 200px;
+			}
+
+			select {
+				height: 50px;
+				line-height: 50px;
+				background: 0 0;
+				border: none;
+				font-size: 26px;
+				padding: 0 20px;
+				color: #1AA1F5;
+				min-width: 50px;
+				outline: 0;
+				appearance: none;
+				-moz-appearance: none;
+				-webkit-appearance: none;
+				position: relative;
+				text-align: center;
+				border-bottom: 1px solid #DCDCDC;
+				width: 200px;
+			}
+
+			.yuyue li {
+				height: 50px;
+				line-height: 50px;
+				padding-right: 50px;
+				float: left;
+				font-size: 26px;
+				position: relative;
+				margin-right: 200px;
+			}
+
+			.yuyue li.select::before {
+				content: "";
+				position: absolute;
+				bottom: 14px;
+				right: 10px;
+				border-left: 14px solid transparent;
+				border-right: 14px solid transparent;
+				border-top: 15px solid #ccc;
+			}
+
+			.timetable {
+				height: 400px;
+				background: rgba(255, 255, 255, .2);
+				border-radius: 16px;
+				overflow: auto;
+				width: 80%;
+				margin-left: 10%;
+				margin-top: 50px;
+			}
+
+			.timetable-title {
+				color: #F9A00B;
+				line-height: 36px;
+				letter-spacing: 0.65px;
+				height: 26px;
+				font-size: 26px;
+			}
+
+			.timetable-title>div {
+				margin: 45px 0;
+				width: 20%;
+				text-align: center;
+				float: left;
+			}
+
+			.timetable-content li>div {
+				width: 20%;
+				height: 60px;
+				line-height: 60px;
+				float: left;
+				text-align: center;
+			}
+
+			.timetable-content .option {
+				background: url("../images/option.png") no-repeat center center;
+			}
+
+			.timetable-content li.sel .option {
+				background: url("../images/sel.png") no-repeat center center;
+			}
+
+			.timetable-content li {
+				height: 60px;
+			}
+
+			.timetable-content li.sel {
+				background: #F9A00B;
+				border-radius: 30px;
+				color: #fff;
+			}
+
+			.gray {
+				background: #b8b8b8;
+				color: #fff;
+			}
+
+			.btn-yy {
+				position: absolute;
+				right: 20px;
+				top: 20px
+			}
+		</style>
+	</head>
+	<body class="plus">
+		<div class="content ">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bbcr1">
+				<div class="content-title">
+					预约
+					<div class="btn-yy btn" onclick="preSubmit()">提交</div>
+				</div>
+
+				<div class="userinfo">
+					<div class="fl"> 姓名：</div>
+					<div class="fl studentName">张三</div>
+					<div class="fl"> 班级：</div>
+					<div class="fl className">三（1）班</div>
+					<div class="cl"></div>
+				</div>
+				<ul class="yuyue">
+					<li class="select">
+						<div class="fl">老师：</div>
+						<select class="Teacher fr">
+
+						</select>
+					</li>
+					<li class="select">
+						<div class="fl"> 日期：</div>
+						<input class="Date fr" type="text" placeholder="请选择" />
+					</li>
+
+				</ul>
+				<div class="cl"></div>
+				<div class="timetable">
+					<div class="timetable-title">
+						<div>请选择</div>
+						<div>上课日期</div>
+						<div>上课时间</div>
+						<div>上课老师</div>
+						<div>预约人数</div>
+					</div>
+					<div class="cl"></div>
+					<ul class="timetable-content">
+
+					</ul>
+				</div>
+			</div>
+			<div class="btn-back">
+				返回上一级
+				<div class="back-img"></div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script>
+			var id = $.getUrlParam("id");
+			$(function() {
+				InitPage();
+			})
+
+			function preSubmit() {
+				if ($('.btn-title-1').hasClass('gray')) {
+					return false
+				}
+				if ($('.Date').val() == "") {
+					layer.msg('请选择日期');
+					return false;
+				}
+				if ($(".Teacher").val() == "") {
+					layer.msg("请选择老师");
+					return false;
+				}
+				if ($('.timetable-content li.sel').length == 0) {
+					layer.msg("请选择预约课程");
+					return false;
+				}
+				layer.open({
+					type: 2,
+					title: false,
+					shadeClose: false,
+					closeBtn: false,
+					move: false,
+					shift: 2,
+					area: ['1400px', '800px'],
+					content: "yuyue-alert.html",
+					end: function() {
+						Submit();
+					}
+				})
+			}
+
+			function Submit() {
+				var li = $('.timetable-content li.sel');
+				var date = new Date($('.Date').val()).Format("yyyy-MM-dd ");
+				layer.load(1);
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=addReservation&type=XinLi',
+					data: {
+						"columnId": columnId,
+						"userId": userId,
+						"startTime": date + li.attr("startTime"),
+						"endTime": date + li.attr("endTime"),
+						"teacherId": $(".Teacher").val(),
+						"number": li.attr("num")
+					},
+					success: function(result) {
+						if (result.code) {
+							swal({
+									title: "请预约者牢记预约编号" + result.data,
+									text: '',
+									confirmButtonText: "好的"
+								},
+								function(isConfirm) {
+									redirect("index.html");
+								});
+						} else {
+							swal({
+									title: result.msg,
+									text: '',
+									confirmButtonText: "好的"
+								},
+								function() {});
+						}
+					},
+					complete() {
+						layer.closeAll('loading');
+					}
+				});
+			}
+
+			function InitPage() {
+				//加载教师
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					data: {
+						"action": "getXinLiTeacherTimeTable",
+						"columnId": columnId,
+						"userId": userId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function(i) {
+								var option = $("<option value='" + this.TeacherId + "'>" + this.CName +
+									"</option>");
+								if (id == this.TeacherId) {
+									option = $("<option value='" + this.TeacherId + "' selected>" + this
+										.CName +
+										"</option>");
+								}
+								$(".Teacher").append(option);
+							});
+							$('.studentName').html(msg.obj1);
+							$('.className').html(msg.obj);
+							InitTimeTable();
+							$(".Teacher").change(function() {
+								InitTimeTable();
+							})
+						}
+					}
+				});
+
+				$('.Date').mobiscroll().date({
+					theme: "android-holo-light",
+					mode: "scroller",
+					display: "center",
+					lang: "zh",
+					rows: 6,
+					height: 60,
+					width: 200,
+					onSet: function(event, inst) {
+						var millSeconds = Math.abs(new Date()) + (15 * 24 * 60 * 60 * 1000);
+						var start = new Date($(".Date").val());
+						var now = new Date(new Date().Format("yyyy/MM/dd"));
+						var end = new Date(millSeconds);
+						if (start < now) {
+							layer.msg(" 预约日期必须</br>大于今天")
+							return
+						}
+						if (start > end) {
+							layer.msg("预约日期超过15天</br>不可预约")
+							return
+						}
+						InitTimeTable();
+					}
+				});
+				// var tomorrow_millSeconds = Math.abs(new Date()) + (24 * 60 * 60 * 1000);
+				$('.Date').val(new Date().Format("yyyy/MM/dd"));
+			}
+
+			function InitTimeTable() {
+				$('.timetable-content').empty();
+				//加载功能室
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					data: {
+						"action": "getXinLiTeacherTimeTable",
+						"userId": userId,
+						"columnId": columnId,
+						"teacherId": $(".Teacher").val(),
+						"reservationDate": $('.Date').val()
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function(i) {
+								var li = $("<li></li>");
+								var times = this.Time.split('-');
+								if (times.length == 2) {
+									li.attr("num", this.Number).attr("startTime", times[0]).attr("endTime",
+										times[1]);
+								}
+								li.append("<div class='option'></div>");
+								li.append("<div>" + $('.Date').val() + "</div>");
+								li.append("<div>" + this.Time + "</div>");
+								li.append("<div>" + this.CName + "</div>");
+								li.append("<div>" + this.ReservationNum + "</div>");
+								if (this.ReservationNum == '已约满') {
+									li.attr("man", true);
+								}
+								$('.timetable-content').append(li);
+							});
+							$('.timetable-content li').click(function() {
+								$('.timetable-content li').removeClass('sel');
+								$(this).addClass('sel');
+								if ($(this).attr("man")) {
+									$('.btn-title-1').addClass('gray');
+								} else {
+									$('.btn-title-1').removeClass('gray');
+								}
+							})
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

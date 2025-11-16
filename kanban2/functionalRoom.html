@@ -1,0 +1,193 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>功能室</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			@media (max-width:768px){.head{padding-top:13%}.head-bottom{margin-top:7%;padding-bottom:1%}}
+			.middle{width:1793px;
+			height:858px;
+			border-radius:10px;}
+			.highcharts-title{text-align:center;height: 70px;line-height: 100px;    margin-bottom: 50px;}
+			.highcharts-title h4{padding:0;margin:0}
+			.statistics{margin:10px 0;text-align:center;font-size:16px;position: absolute;right: 123px; top: 140px}
+			.noDate{display: block;width: 100%; height: 580px; text-align: center; line-height: 580px;color: #2393E3;}
+			.loading{position: absolute; left: 50%;top: 50%;}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="title">
+					各功能室使用率
+					<div class="statistics">
+						累计使用次数：<span id="leijiCount" style="padding: 0px 10px;color: #222;"></span>
+						累计使用率：<span id="leijiSum" style="padding: 0px 10px;color: #222;"></span>
+					</div>
+				</div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+				<div id="functionRoom" style="height:730px;width: 90%; margin-left: 5%;"></div>
+			</div>
+			<div class="btn-back">返回</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		 <script src="../js/layui/layui.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/highcharts.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			
+
+			$(function(){
+				RedirectTimer(30000);
+				highcharts();
+			})
+
+			//统计图
+			function highcharts() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getFunctionRoomUtilization",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.leijiCount && msg.leijiSum) {
+							$('#leijiCount').html(msg.leijiCount);
+							$('#leijiSum').html(msg.leijiSum + " %");
+						} else {
+							$('#leijiCount').html("0");
+							$('#leijiSum').html("0 %");
+						}
+						if (msg.ydata.length > 0) {
+							Highcharts.chart('functionRoom', {
+								chart: {
+									zoomType: 'xy',
+									backgroundColor: 'transparent'
+								},
+								colors: ['#2393E3', '#FFF100', '#ED561B', '#DDDF00'],
+								title: {
+									text: null
+								},
+								plotOptions: {
+									areaspline: {
+										fillOpacity: 0.1
+									},
+									column: {
+										borderColor: "rgba(21, 47, 60, 1)"
+									}
+								},
+								credits: {
+									enabled: false
+								}, //右下角版权信息
+								legend: {
+									itemStyle: {
+										color: '#222',
+										fontWeight: 'bold'
+									}
+								},
+								exporting: {
+									enabled: false
+								}, //右上角打印及导出功能
+								xAxis: [{
+									categories: msg.xdata,
+									labels: {
+										style: {
+											color: '#222', //颜色
+										},
+										tickWidth: 1,
+										lineColor: '#222', //设置坐标颜色  
+										lineWidth: 1, //设置坐标宽度  
+									},
+									crosshair: true
+								}],
+								yAxis: [{ // Secondary yAxis
+									title: {
+										text: '使用率',
+										style: {
+											color: '#222'
+										}
+									},
+									labels: {
+										format: '{value}',
+										style: {
+											color: '#222', //颜色
+											fontSize: '12px' //字体
+										}
+									},
+									opposite: true,
+									gridLineWidth: 0,
+									lineWidth: 1,
+									tickWidth: 1,
+								}, {
+									title: {
+										text: '使用次数',
+										style: {
+											color: '#222'
+										}
+									},
+									labels: {
+										style: {
+											color: '#222', //颜色
+											fontSize: '12px' //字体
+										}
+									},
+									gridLineWidth: 0,
+									lineWidth: 1,
+									tickWidth: 1,
+								}],
+								tooltip: {
+									shared: true
+								},
+								series: msg.ydata
+							});
+						} else {
+							$('#functionRoom').addClass("noDate").html("暂无数据");
+						}
+
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+			 
+		</script>
+
+	</body>
+
+</html>

@@ -1,0 +1,19 @@
+/*中部样式 begin*/
+.middle {color: #fff;}
+.middle-title {  display: inline-block; width: 1800px; height: 80px; border-top-left-radius: 5px; border-top-right-radius: 5px; font-size: 36px; font-weight: bold; line-height: 230%; }
+
+.div-newslist { width: 1800px; height: 745px;  border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; padding-top: 15px;padding-bottom: 35px;overflow:auto;  }
+
+.div-newslist ul { padding:0;margin:0;list-style-type:none;}
+.div-newslist ul li{ list-style-type:none; float:left;width:50%;display:inline-block;}
+
+.div-newslist .tab-news { margin: auto; margin-top: 28px;  width: 763px;table-layout: fixed;border-bottom: 1px solid #ffffff; }
+.div-newslist .topnews_img { padding:11px 16px 25px 0; }
+.div-newslist .topnews_img div { box-shadow: 1px 1px 11px 1px #333; background:no-repeat; background-size:100% 100%; width:260px; height:180px; display:inline-block;}
+
+.div-newslist .news_title { font-size: 30px;overflow: hidden; white-space: nowrap;  word-break: break-all;text-overflow: ellipsis; }
+
+.div-newslist .news_content { font-size: 20px; word-wrap: break-word; word-break: break-all; white-space: normal;padding: 5px 4px 0 4px;    height: 108px; }
+
+.div-newslist .news_time { font-size: 20px;    padding-bottom: 22px; }
+/*中部样式 end*/

@@ -1,0 +1,332 @@
+/*中部样式 begin*/
+
+.middle {
+	background-color: transparent;
+}
+
+.middle>div {
+	display: flex;
+	justify-content: space-between;
+	flex: 1;
+}
+
+.middle .up {}
+
+.middle .up>div {
+	background-color: #f3ffee;
+
+}
+
+.middle .down {}
+
+.middle .down>div {
+	background-color: #f3ffee;
+	margin-top: 20px;
+}
+
+/* 功能室简介 */
+.info {
+	width: 288px;
+	height: 428px;
+}
+
+.info .title {
+	color: #138e49;
+	margin-top: 60px;
+	letter-spacing: 1.7px;
+	font-size: 34px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.info .info-content {
+	font-size: 24px;
+	color: #000;
+	letter-spacing: 1.8px;
+	padding: 30px;
+	overflow: hidden;
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 8;
+	-webkit-box-orient: vertical;
+	height: 300px;
+	line-height: 1.4;
+}
+
+/* 功能室简介  end*/
+.swiper-container {
+	width: 677px;
+	height: 428px;
+}
+
+.swiper-container img {
+	width: 677px;
+	height: 428px;
+}
+
+.carousel_shade {
+	position: absolute;
+	bottom: 0;
+	right: 20px;
+	height: 70px;
+	line-height: 70px;
+	display: none;
+}
+
+.carousel_shade_bg {
+	opacity: 0.6;
+	background-color: #000;
+	height: 70px;
+	width: 100%;
+	bottom: 0;
+	position: absolute;
+	display: none;
+}
+
+.statistics {
+	margin-top: 30px;
+}
+
+.statistics_title {
+	font-size: 40px;
+	color: #2E922C;
+	text-align: center;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: bold;
+}
+
+.statistics_content {
+	overflow: hidden;
+	margin-top: 45px;
+}
+
+.statistics_content li {
+	float: left;
+	width: 25%;
+	color: #1E1E1E;
+	font-size: 24px;
+	border-right: 1px solid #329930;
+	text-align: center;
+}
+
+.statistics_content li:last-child {
+	border-right: 0;
+}
+
+.statistics_content li p.num {
+	color: #47ACFA;
+	font-size: 46px;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: bold;
+}
+
+.record,
+.attendce_record {
+	color: #329930;
+	font-size: 24px;
+	text-align: right;
+	margin-top: 15px;
+	padding-right: 25px;
+}
+
+.course_now {
+	height: 428px;
+	width: 777px;
+	overflow: hidden;
+}
+
+.course_now .swiper-slide {
+	position: relative;
+}
+
+.course_now .swiper-slide .btn-attence {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+
+.coursetime {
+	color: #FF3514;
+}
+
+.now_status {
+	font-size: 46px;
+	font-weight: 700;
+	letter-spacing: 9.2px;
+	text-align: center;
+	margin: 30px 50px
+}
+
+.inclass {
+	font-size: 40px;
+	font-weight: 700;
+	text-align: center;
+	color: #2e922c;
+	letter-spacing: 2px;
+}
+
+.course_title_now {
+	font-size: 40px;
+	color: #2E922C;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: bold;
+	text-align: center;
+	padding-top: 30px;
+	letter-spacing: 10px;
+	overflow: hidden;
+	white-space: nowrap;
+	width: 100%;
+}
+
+.course_tName_now {
+	font-size: 30px;
+	color: #222222;
+	margin-top: 28px;
+	letter-spacing: 2px;
+	text-align: center;
+}
+
+.attendance {
+	overflow: hidden;
+	margin-top: 40px;
+	display: flex;
+	justify-content: space-evenly;
+}
+
+.attendance li {
+	width: 125px;
+	height: 92px;
+	text-align: center;
+	font-size: 24px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	border-right: 1px solid #ccc;
+}
+
+.attendance li:first-child {
+	width: 180px;
+}
+
+.attendance li:last-child {
+	border-right: 0
+}
+
+.attendance li p {
+	color: #1E1E1E;
+	margin: 0;
+}
+
+.attendance li p.num {
+	font-size: 44px;
+	font-weight: 700;
+	margin: 0 0 10px 0;
+}
+
+.attendance li p.Leave {
+	color: #ffae01;
+}
+
+.attendance li p.Lack {
+	color: #FF4A4A;
+}
+
+.attendance li p.Late,
+.attendance li p.Actual {
+	color: #409EFF;
+}
+
+.nodata {
+	height: 428px;
+	width: 777px;
+	line-height: 428px;
+	color: #2E922C;
+	font-size: 64px;
+	font-family: MicrosoftYaHei-Bold;
+	font-weight: bold;
+	text-align: center;
+	letter-spacing: 10px;
+
+}
+
+.function_list {
+	width: 982px;
+	height: 388px;
+	text-align: center;
+	color: #000;
+		
+}
+.function_list .list-content{
+	overflow: hidden;
+	overflow-x: auto;
+	margin:30px 50px 0 50px;
+	height:inherit;
+}
+.function_list ul{
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	height:inherit;
+}
+.function_list li {
+	width: 170px;
+	margin-bottom: 50px;
+}
+
+.function_list li img {
+	display: block;
+	margin: auto;
+	margin-bottom: 13px;
+}
+
+.course_later_title {
+	font-size: 40px;
+	font-weight: 700;
+	text-align: center;
+	color: #2e922c;
+	letter-spacing: 2px;
+	margin-top: 30px;
+	margin-bottom: 70px;
+}
+
+.course_later {
+	width: 777px;
+	height: 388px;
+	color: #000;
+	font-size: 24px;
+	line-height: 150%;
+	margin-top: 30px;
+	overflow: hidden;
+}
+
+.course_later .swiper-wrapper {}
+
+.course_later .swiper-slide {
+	line-height: 50px;
+	padding: 0 20px;
+	overflow: hidden;
+	white-space: nowrap;
+	width: 100%;
+	text-align: center;
+}
+
+.course_later .swiper-slide+.swiper-slide {
+	/* margin-left: 75px; */
+}
+
+.course_later_name {
+	font-size: 32px;
+	font-weight: bold;
+	color: #222222;
+	letter-spacing: 1.6px;
+	margin-bottom: 30px;
+}
+
+.course_later_key {
+	color: #666666;
+	font-size: 24px;
+}
+
+.course_later_time {
+	margin-right: 60px;
+}

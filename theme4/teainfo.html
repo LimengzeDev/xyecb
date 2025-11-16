@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教师详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../css/swiper.min.css" />
+
+		<style>
+			.middle-left {
+				width: 330px;
+				border-right: 1px solid #7BB29F;
+				height: 1080px;
+				border-bottom: 1px solid #7BB29F;
+			}
+
+			.middle-left-top {
+				padding-top: 35px;
+			}
+
+			.photo {
+				width: 176px;
+				height: 206px;
+				margin: 0 auto 20px;
+			}
+
+			.middle-left-bottom {
+				padding: 0 10px;
+			}
+
+			.middle-left-top li {
+				float: left;
+			}
+
+			.middle-left-top li a {
+				width: 109px;
+				height: 107px;
+				display: inline-block;
+			}
+
+			.middle-left-top li .ico {
+				background-position: center center;
+				background-repeat: no-repeat;
+				height: 55px;
+				margin-top: 20px;
+			}
+
+			.middle-left-top li .name {
+				text-align: center;
+				font-size: 20px;
+			}
+
+			.middle-right {
+				width: calc(100% - 330px);
+			}
+
+			.middle-right-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 90px;
+				margin: 0;
+			}
+
+			.middle-right-top {
+				height: 1080px;
+				border-bottom: 1px solid #7BB29F;
+				overflow: auto;
+			}
+
+			.middle-right-bottom {
+				float: left;
+				width: 100%;
+			}
+
+			.middle-bottom-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 115px;
+				margin: 0;
+			}
+
+			/*任教科目,班级*/
+
+			.tea-class,
+			.tea-subject {
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+				margin-bottom: 20px;
+				font-size: 26px;
+			}
+
+			.tea-class {
+				height: 58px;
+			}
+
+			/*个人简介*/
+
+			.profile {
+				line-height: 1.5;
+				padding: 0 35px;
+				overflow-y: auto;
+				height: 830px;
+				letter-spacing: 2px;
+			}
+
+			.pic {
+				height: 250px;
+				margin: 0 10px;
+				display: block;
+			}
+
+			.pic img {
+				height: 100%;
+			}
+
+			.swiper-slide {
+				width: auto !important;
+			}
+
+			.foot {
+				width: 1050px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="middle-left fl">
+					<div class="middle-left-top tc blg1">
+
+						<div class="photo"></div>
+
+						<p class="teaname">教师：<b></b></p>
+
+						<ul>
+							<li>
+								<a href="homework.html">
+									<div class="ico" style="background-image:url(images/homework.png);"></div>
+									<div class="name">作业查交 </div>
+								</a>
+							</li>
+							<li>
+								<a href="repair.html">
+									<div class="ico" style="background-image:url(images/repair.png);"></div>
+									<div class="name">物品报修 </div>
+								</a>
+							</li>
+							<li>
+								<a href="duty.html">
+									<div class="ico" style="background-image:url(images/duty.png);"></div>
+									<div class="name">值日生 </div>
+								</a>
+							</li>
+							<li>
+								<a href="xwrz.html">
+									<div class="ico" style="background-image:url(images/xwrz.png);"></div>
+									<div class="name">班级评比 </div>
+								</a>
+							</li>
+							<li>
+								<a href="jssurvey-my.html">
+									<div class="ico" style="background-image:url(images/jssurvey.png);"></div>
+									<div class="name">学生评教 </div>
+								</a>
+							</li>
+							<li>
+								<a href="goodsApply.html">
+									<div class="ico" style="background-image:url(images/goodsApply.png);"></div>
+									<div class="name">物品申领 </div>
+								</a>
+							</li>
+							<li>
+								<a href="tea_attendance.html">
+									<div class="ico" style="background-image:url(images/attendance.png);"></div>
+									<div class="name">我的考勤 </div>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="middle-right fl">
+					<div class="middle-right-top">
+						<div class="middle-right-title tc bbcr3">
+							个人简介
+						</div>
+						<div class="tea-subject"></div>
+						<div class="tea-class"></div>
+						<div class="profile fl">
+
+						</div>
+					</div>
+				</div>
+				<div class="middle-right-bottom">
+					<p class="middle-bottom-title">个人风采</p>
+					<div class="swiper-container">
+
+						<div class="swiper-wrapper works">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a href="personal.html" class="sel">
+								我的
+							</a>
+						</td>
+						<td>
+							<a href="index.html">
+								首页
+							</a>
+						</td>
+						<td>
+							<a href="class.html">
+								班级
+							</a>
+						</td>
+						<td>
+							<a href="classtable.html">
+								课程
+							</a>
+						</td>
+						<td>
+							<a href="honer.html">
+								荣誉墙
+							</a>
+						</td>
+						<td>
+							<a href="classactivity.html">
+								风采
+							</a>
+						</td>
+						<td>
+							<a href="school.html">
+								校园
+							</a>
+						</td>
+						<td>
+							<a href="system.html">
+								设置
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/teainfo.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/imagesloaded.pkgd.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script>
+			var flow;
+			$(function() {
+				lazyimg("images/backimg.jpg");
+				GetTeacherInfo();
+				getTeacherWork();
+				$("body").on("click", function(e) {
+					//刷新登陆时间
+					var loginTime = localStorage.getItem("loginTime");
+					if (loginTime) {
+						localStorage.setItem("loginTime", new Date());
+					}
+				});
+
+				RedirectTimer(30000);
+				//退出登录
+				$(".logout").click(function() {
+					localStorage.removeItem("userId");
+					localStorage.removeItem("userType");
+					localStorage.removeItem("loginTime");
+					localStorage.removeItem("cardNo");
+					localStorage.removeItem("xwrzIndex");
+					location.href = "index.html";
+				});
+			})
+		</script>
+	</body>
+
+</html>

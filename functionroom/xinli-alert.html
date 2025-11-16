@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<style>
+			.title {
+				color: #000;
+				line-height: 140px;
+				height: 140px;
+				letter-spacing: 4.6px;
+				font-size: 46px;
+				text-align: center;
+				position: relative;
+			}
+			body {
+				background-color: #fff;
+				margin:0;
+			}
+
+			.rule-content {
+				line-height: 60px;
+				font-size: 32px;
+				letter-spacing: 2.8px;
+				text-indent: 2em;
+				padding: 0 40px;
+				height: 530px;
+				overflow: auto;
+				color: #000;
+			}
+
+			.btn-ok {
+				width: 200px;
+				height: 60px;
+				background: linear-gradient(75deg, #4facfe 0%, #0a9ef2 100%);
+				border-radius: 30px;
+				color: #fff;
+				text-align: center;
+				font-size: 26px;
+				line-height: 60px;
+				margin: 35px auto;
+			}
+
+			.noclick {
+				background: #b8b8b8;
+			}
+		</style>
+		<script>
+			$(function() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"pageSize": 1,
+						"currentPageIndex": 1,
+						"callname": "baomizhidu",
+						"IsShowECB": 2
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							$('.rule-content').html(msg.data[0].Content );
+						}
+					},
+					complete() {
+						var timeNum = 15;
+						var timer;
+						var setText = function() {
+							$('.btn-ok').html(timeNum + "s");
+							timeNum--;
+							if (timeNum <= 0) {
+								clearInterval(timer);
+								$('.btn-ok').html("确认").removeClass('noclick');
+							}
+						};
+						setText();
+						timer = setInterval(setText, 1000);
+					}
+				});
+				$('.btn-ok').click(function(){
+					if(!$(this).hasClass('noclick')){
+						var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+						parent.layer.close(index); //关闭
+					}
+				})
+			})
+		</script>
+	</head>
+	<body>
+		<div>
+			<div class="title">
+				保密制度
+			</div>
+			<div class="rule-content">
+
+			</div>
+			<div>
+				<div class="btn-ok noclick">确认</div>
+			</div>
+		</div>
+	</body>
+</html>

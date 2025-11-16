@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>班级上传内容统计</title>
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<!-- <link href="css/classBrande.css" rel="stylesheet" /> -->
+		 
+		<style>
+			.noDate{display: block;width: 100%; height: 580px; text-align: center; line-height: 580px;color: #2393E3;}
+			.middle{width:1793px;height:858px;background:rgba(21,47,60,1);border:1px solid rgba(91,255,218,1);border-radius:10px;}
+			.category{margin-bottom: 30px;}
+			.category ul{list-style-type:none;margin-top:20px;text-align:center;}
+			.category ul li{display:inline-block;font-size:26px;line-height:56px;text-align: left;padding: 0px 0px 0px 65px;margin-left: 50px;}
+			.category ul li:first-child{ background-image: url(images/uploadcontent.png); background-repeat: no-repeat; background-position-y: 10px;background-position-x: 15px;}
+			.category ul li:last-child{ background-image: url(images/classactive.png); background-repeat: no-repeat;background-position-y: 10px;}
+			.category ul li.sel{color: #5BFFDA; border-bottom: 1px solid #40BBA5;}
+			.category ul li:first-child.sel{background-image: url(images/uploadcontentsel.png);}
+			.category ul li:last-child.sel{background-image: url(images/classactivesel.png);}
+					.up{
+						background-image: url(images/up.png);
+						background-repeat: no-repeat;
+						padding-left: 20px;
+						color:#46C066 ;
+					}
+					.down{
+						background-image: url(images/down.png);
+						background-repeat: no-repeat;
+						padding-left: 20px;
+						color:#DA3E63 ;
+						background-position-y: center;
+					}
+					.tips{
+						font-size: 20px;
+						color: #40BBA5;
+					    position: absolute;
+					    bottom: 100px;
+					    left: 12%;
+					}
+
+				text.highcharts-drilldown-axis-label {
+				color: #b01f1f !important;
+				text-decoration: unset !important;
+				fill: #8DE0FF !important;
+				font-weight: normal !important;
+				}
+				.highcharts-label.highcharts-data-label.highcharts-tracker.highcharts-drilldown-data-label span {
+					color: #FFFFFF !important;
+					text-decoration: unset !important;
+					}
+					.highcharts-drillup-button{
+						/* background: url(images/title.png) no-repeat center; */
+					}
+					rect.highcharts-button-box {
+						height: 53px;
+						width: 180px;
+						x: -13;
+						Y: -8;
+						stroke-width: 0.1;
+					}
+					rect.highcharts-point {
+						stroke: transparent;
+					}
+					.loading{    position: absolute; left: 50%;top: 50%;}
+					.activetips{display: none;}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="category">
+					<ul>
+						<li class="sel" onclick="changechart(this,0);">上传内容统计</li>
+						<li onclick="changechart(this,1);" >班级活跃指数</li>
+					</ul>
+				</div>
+				<div class="loading"><img src="images/index/loading1.gif" /></div>
+				<div class="tips"><span class="activetips">班级活跃指数统计规则：基础分1+连续奖励分N天。</span><br />
+					统计内容：1、班级风采 2、荣誉 (学生荣誉 班级荣誉) 3、学生作品 4、学生表扬</div>
+				<div id="container" style="height:680px;width: 95%;"></div>
+				<div class="menu">
+					<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+					<div class="menu2">
+						<ul>
+							<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a href="school-note-list.html">校园<br />动态</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a href="studentAttendance.html">学生<br />考勤</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a href="teacherAttendance.html">教师<br />考勤</a></span></li>
+							<li class="menu1"><span span style="display: block;margin-top: 23px;"><a href="classRating.html">班级<br />评比</a></span></li>
+							<li class="menu1"><span span style="display: block;margin-top: 23px;"><a href="class-active.html">活跃<br />统计</a></span></li>
+							<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a href="classBrande.html">设备<br />监控</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+										href="guestbook-exam.html">考场<br />留言</a></span></li>
+							<li class="menu1"><span style="display: block;margin-top: 23px;"><a href="system.html">系统<br />设置</a></span></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<input id="hidtype" type="hidden" value="" />
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/highcharts.js"></script>
+		 <script src="../js/drilldown.js"></script>
+		 <script src="../js/highcharts-zh_CN.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var xdata = [];
+			var ydata = [];
+			var series = [];
+			var xdata1 = [];
+			var series1 = "";
+			var drillseries = "";
+			var chart = null;
+
+
+			$(function(){
+				RedirectTimer(30000);
+				$(".loading").show();
+				$.getUrlParam = function(name) {
+					var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+					var r = window.location.search.substr(1).match(reg);
+					if (r != null && r != undefined) return unescape(r[2]);
+					return null;
+				};
+				Bindcontent();
+				chart = Highcharts.chart('container', {
+					lang: {
+						drillUpText: '返回 内容条目'
+					},
+					chart: {
+						type: 'bar',
+						backgroundColor: 'transparent',
+						style: {
+							fontSize: '20px',
+						},
+						marginTop: 61,
+						panning: true,
+						pinchType: 'x',
+						resetZoomButton: {
+							position: {
+								y: -1000
+							}
+						},
+					},
+					title: {
+						text: "<div></div>",
+						useHTML: true,
+						style: {
+							color: '#00C0FF',
+							fontSize: '30px'
+						},
+						y: 18
+					},
+					credits: {
+						enabled: false
+					},
+					exporting: {
+						enabled: false
+					}, //右上角打印及导出功能
+					xAxis: {
+						type: 'category',
+						lineColor: '#0084FF',
+						tickColor: 'transparent',
+						labels: {
+							style: {
+								color: '#8DE0FF',
+								fontSize: '20px',
+							}
+						},
+						title: {
+							text: '班级',
+							align: 'high',
+							x:110,
+							rotation: 360,
+							style: {
+								color: '#FFFFFF'
+							}
+						},
+					},
+					yAxis: {
+						min: 0,
+						minRange: 50,
+						labels: {
+							style: {
+								color: '#8DE0FF',
+								fontSize: '20px',
+							}
+						},
+						title: {
+							text: '内容数（条）',
+							align: 'high',
+							y: -38,
+							style: {
+								color: '#FFFFFF'
+							}
+						},
+						lineColor: '#0084FF',
+						tickAmount: 10,
+						lineWidth: 1,
+						gridLineWidth: 0,
+						showLastLabel: false,
+						stroke: 'transparent'
+					},
+					tooltip: {
+						headerFormat: '<span style="font-size:20px;padding-left:20px;">{point.key}</span><br>',
+						shadow: false,
+						borderRadius: 10,
+						backgroundColor: '#FFFFFF',
+						useHTML: true,
+						style: {
+							fontSize: "18px",
+							lineHeight: '30px'
+						},
+						followTouchMove: false
+					},
+					plotOptions: {
+						bar: {
+							pointWidth: 40, //柱子宽度
+							dataLabels: {
+								enabled: true,
+								allowOverlap: false, // 允许数据标签重叠
+								color: '#FFFFFF !important',
+								align: 'center',
+								useHTML: true,
+								x: -20,
+								style: {
+									fontSize: '20px',
+								}
+							}
+						},
+						column: {
+							maxPointWidth: 20 // 设置最大宽度
+						},
+					},
+					legend: {
+						enabled: false
+					},
+					series: [{
+						name: '内容条目',
+						// colorByPoint: true,
+						// colors:['#DA3E63','#EC9813','#46C066','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF'],
+						data: series1
+					}],
+					drilldown: {
+						activeAxisLabelStyle: {
+							textDecoration: 'none',
+							color: '#ffffff'
+						},
+						activeDataLabelStyle: {
+							textDecoration: 'none',
+							color: '#ffffff'
+						},
+						drillUpButton: {
+							relativeTo: 'spacingBox',
+							position: {
+								y: 50,
+								x: -100
+							},
+							theme: {
+								fill: '#EA8432',
+								relativeTo: 'spacingBox',
+								stroke: '#EA8432',
+								r: 0,
+								states: {
+									hover: {
+										fill: '#EA8432'
+									},
+								},
+								style: {
+									color: '#FFFFFF',
+									fontSize: '22px'
+								}
+							}
+						},
+						series: drillseries
+					}
+				}, function(c) {
+					// 动态改变 x 轴范围即可实现拖动
+					if (drillseries.length > 7) {
+						c.xAxis[0].setExtremes(1, 4);
+					}
+				});
+				//绑定数据
+				function Binddata() {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=ClassInfo",
+						async: false,
+						data: {
+							"action": "getClassUseHeat",
+							"columnId": columnId,
+						},
+						success: function(msg) {
+							if (msg.code) {
+								$(msg.data).each(function() {
+									xdata.push(this.ClassName);
+									series.push({y:this.totalscore,color:this.color});
+									ydata.push(this.compare);
+								});
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+							}
+						},
+						complete: function() {
+							$(".loading").hide();
+						}
+					});
+				}
+				//绑定数据
+				function Bindcontent() {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=ClassInfo",
+						async: false,
+						data: {
+							"action": "getClassContentRank",
+							"columnId": columnId,
+						},
+						success: function(msg) {
+							var ColumnId = [];
+							if (msg.code) {
+								series1 = msg.obj;
+								$.ajax({
+									type: "get",
+									url: url + "/api/ecb/api.ashx?type=ClassInfo",
+									async: false,
+									data: {
+										"action": "getClassContentCount",
+										"columnId": columnId,
+									},
+									success: function(msg) {
+										if (msg.code) {
+											drillseries = msg.data;
+										}
+									}
+								});
+
+							} else {
+								$('#container').addClass("noDate").html("暂无数据");
+							}
+						},
+						complete: function() {
+							$(".loading").hide();
+							Binddata();
+						}
+					});
+				}
+			})
+			 
+
+			function changechart(obj, type) {
+				$('#hidtype').val(type);
+				$(obj).parent().find("li").removeClass("sel");
+				$(obj).addClass("sel");
+				if ($('#hidtype').val() == "1") {
+					$('.activetips').show();
+					$('.tips').css('line-height', '36px');
+					// var xdata = [];
+					// var ydata = [];
+					// var series = [];
+					// Binddata();
+					chart = Highcharts.chart('container', {
+						chart: {
+							type: 'bar',
+							backgroundColor: 'transparent',
+							style: {
+								fontSize: "20px",
+							},
+							panning: true,
+							pinchType: 'x',
+							resetZoomButton: {
+								position: {
+									y: -1000
+								}
+							}
+						},
+						title: {
+							text: "<div></div>",
+							useHTML: true,
+							style: {
+								color: '#00C0FF',
+								fontSize: '30px'
+							},
+							y: 18
+						},
+						subtitle: {
+							text: "<div style='display:flex;font-size:20px;height:36px;'><span class='up'>排名上升</span><span style='margin-left:39px;' class='down'>排名下降</span></div>",
+							align: 'right',
+							x: -10,
+							y: 30,
+							useHTML: true,
+						},
+						credits: {
+							enabled: false
+						},
+						exporting: {
+							enabled: false
+						}, //右上角打印及导出功能
+						xAxis: {
+							categories: xdata,
+							lineColor: '#0084FF',
+							tickColor: 'transparent',
+							labels: {
+								style: {
+									color: '#8DE0FF',
+									fontSize: "20px",
+								}
+							},
+							title: {
+								text: '班级',
+								align: 'high',
+								x: 110,
+								rotation: 360,
+								style: {
+									color: '#FFFFFF'
+								}
+							},
+						},
+						yAxis: {
+							min: 0,
+							minRange: 50,
+							labels: {
+								style: {
+									color: '#8DE0FF',
+									fontSize: "20px",
+								}
+							},
+							title: {
+								text: '活跃指数',
+								align: 'high',
+								y: -38,
+								style: {
+									color: '#FFFFFF'
+								}
+							},
+							lineColor: '#0084FF',
+							tickAmount: 10,
+							lineWidth: 1,
+							gridLineWidth: 0,
+							showLastLabel: false
+						},
+						tooltip: {
+							headerFormat: '<span style="font-size:20px;padding-left:20px;">{point.x}</span><br>',
+							shadow: false,
+							borderRadius: 10,
+							backgroundColor: '#FFFFFF',
+							useHTML: true,
+							style: {
+								fontSize: "18px",
+								lineHeight: '30px'
+							},
+							followTouchMove: false
+						},
+						plotOptions: {
+							bar: {
+								pointWidth: 40, //柱子宽度
+								dataLabels: {
+									enabled: true,
+									allowOverlap: true, // 允许数据标签重叠
+									useHTML: true,
+									color: '#FFFFFF',
+									align: 'center',
+									formatter: function() {
+										if (ydata[this.point.index] != 0) {
+											return "<div style='display:flex;font-size:20px;'><p style='margin-right:30px;'>" + this.y +
+												"</p>" + (ydata[this.point.index] > 0 ? "<p class='down'>" + ydata[this.point.index] + "</p>" :
+													"<p class='up'>" + Math.abs(ydata[this.point.index]) + "</p>") + "</div>";
+										} else {
+											return "<div style='display:flex;font-size:20px;'><p style='margin-right:30px;'>" + this.y +
+												"</p></div>";
+										}
+									}
+								}
+							},
+							// series: {
+							// 	colorByPoint: true,
+							// 	colors:['#DA3E63','#EC9813','#46C066','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF'],
+							// }
+						},
+						legend: {
+							enabled: false
+						},
+						series: [{
+							name: "活跃指数",
+							data: series,
+						}]
+					}, function(c) {
+						// 动态改变 x 轴范围即可实现拖动
+						if (xdata.length > 7) {
+							c.xAxis[0].setExtremes(1, 4);
+						}
+					});
+				} else {
+					$('.activetips').hide();
+					$('.tips').css('line-height', '72px');
+					// var xdata1 = [];
+					// var series1 = "";
+					// var drillseries = "";
+					// Bindcontent();
+					chart = Highcharts.chart('container', {
+						lang: {
+							drillUpText: '返回 内容条目'
+						},
+						chart: {
+							type: 'bar',
+							backgroundColor: 'transparent',
+							style: {
+								fontSize: '20px',
+							},
+							marginTop: 61,
+							panning: true,
+							pinchType: 'x',
+							resetZoomButton: {
+								position: {
+									y: -1000
+								}
+							},
+						},
+						title: {
+							text: "<div></div>",
+							useHTML: true,
+							style: {
+								color: '#00C0FF',
+								fontSize: '30px'
+							},
+							y: 18
+						},
+						credits: {
+							enabled: false
+						},
+						exporting: {
+							enabled: false
+						}, //右上角打印及导出功能
+						xAxis: {
+							type: 'category',
+							lineColor: '#0084FF',
+							tickColor: 'transparent',
+							labels: {
+								style: {
+									color: '#8DE0FF',
+									fontSize: '20px',
+								}
+							},
+							title: {
+								text: '班级',
+								align: 'high',
+								x:110,
+								rotation: 360,
+								style: {
+									color: '#FFFFFF'
+								}
+							},
+						},
+						yAxis: {
+							min: 0,
+							minRange: 50,
+							labels: {
+								style: {
+									color: '#8DE0FF',
+									fontSize: '20px',
+								}
+							},
+							title: {
+								text: '内容数（条）',
+								align: 'high',
+								y: -38,
+								style: {
+									color: '#FFFFFF'
+								}
+							},
+							lineColor: '#0084FF',
+							tickAmount: 10,
+							lineWidth: 1,
+							gridLineWidth: 0,
+							showLastLabel: false,
+							stroke: 'transparent'
+						},
+						tooltip: {
+							headerFormat: '<span style="font-size:20px;padding-left:20px;">{point.key}</span><br>',
+							shadow: false,
+							borderRadius: 10,
+							backgroundColor: '#FFFFFF',
+							useHTML: true,
+							style: {
+								fontSize: "18px",
+								lineHeight: '30px'
+							},
+							followTouchMove: false
+						},
+						plotOptions: {
+							bar: {
+								pointWidth: 40, //柱子宽度
+								dataLabels: {
+									enabled: true,
+									allowOverlap: false, // 允许数据标签重叠
+									color: '#FFFFFF !important',
+									align: 'center',
+									useHTML: true,
+									x: -20,
+									style: {
+										fontSize: '20px',
+									}
+								}
+							},
+							column: {
+								maxPointWidth: 20 // 设置最大宽度
+							}
+						},
+						legend: {
+							enabled: false
+						},
+						series: [{
+							name: '内容条目',
+							// colorByPoint: true,
+							// colors:['#DA3E63','#EC9813','#46C066','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF','#2094EF'],
+							data: series1
+						}],
+						drilldown: {
+							activeAxisLabelStyle: {
+								textDecoration: 'none',
+								color: '#ffffff'
+							},
+							activeDataLabelStyle: {
+								textDecoration: 'none',
+								color: '#ffffff'
+							},
+							drillUpButton: {
+								relativeTo: 'spacingBox',
+								position: {
+									y: 50,
+									x: -100
+								},
+								theme: {
+									fill: '#EA8432',
+									relativeTo: 'spacingBox',
+									stroke: '#EA8432',
+									r: 0,
+									states: {
+										hover: {
+											fill: '#EA8432'
+										},
+									},
+									style: {
+										color: '#FFFFFF',
+										fontSize: '22px'
+									}
+								}
+							},
+							series: drillseries
+						}
+					}, function(c) {
+						// 动态改变 x 轴范围即可实现拖动
+						if (drillseries.length > 7) {
+							c.xAxis[0].setExtremes(1, 4);
+						}
+					});
+				}
+			}
+			
+		</script>
+	</body>
+</html>

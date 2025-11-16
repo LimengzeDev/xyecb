@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<style>
+			.layui-layer-TipsT {
+				display: none;
+			}
+
+			.list {
+				gap: 30px 30px;
+				padding: 0 70px;
+				display: grid;
+				height: 740px;
+				grid-template-columns: 526px 526px 526px;
+				overflow: auto;
+			}
+
+			.item {
+				width: 525px;
+				height: 350px;
+				background: #77C1F0;
+				color:#113952;
+				padding: 30px;
+				display: flex;
+				justify-content: center;
+			}
+
+			.photo {
+				background: url('images/admin.png') no-repeat center center/cover;
+				margin-right: 30px;
+				width: 225px;
+				height: 300px;
+			}
+
+			.name {
+				font-weight: 700;
+				font-size: 30px;
+				margin-top: 100px;
+				margin-bottom: 34px;
+			}
+
+			.desc {
+				line-height: 30px;
+				letter-spacing: 1.2px;
+				height: 150px;
+				overflow-y: auto;
+				    width: 200px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="title">专家介绍<div class="btn-title-back">返回</div>
+				</div>
+				<div class="list">
+				</div>
+			</div>
+			<div class="clone none">
+				<div class="item">
+					<div class="photo"></div>
+					<div class="lr">
+						<div class="name">王晓宇</div>
+						<div class="desc">心理协会专家会员</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script>
+			$.ajax({
+				type: "get",
+				url: url + "/api/ecb/api.ashx?type=XinLi",
+				data: {
+					"action": "getXinLiProfessorList",
+					"columnId": columnId,
+					"yuyue": 1
+				},
+				success: function(msg) {
+					if (msg.code && msg.data.length > 0) {
+						$(".list").empty();
+						$(msg.data).each(function(i, n) {
+							var item = $(".clone .item").clone();
+							item.find(".name").html(this.CName);
+							item.find(".desc").html(this.UserTitle);
+							item.attr("nid", this.UserId);
+							if (this.Photo) {
+								item.find('.photo').css("background-image", "url(" + (webUrl + this
+									.Photo) + ")");
+							}
+							$(".list").append(item);
+						})
+						$(".list .item").click(function() {
+							redirect("professor-yuyue.html?id=" + $(this).attr("nid"));
+						})
+					}
+				}
+			});
+		</script>
+	</body>
+</html>

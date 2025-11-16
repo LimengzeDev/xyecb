@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<link href="<%templateskin%>/css/style.css" rel="stylesheet" />
+	<title>向上学生</title>
+	<style>
+		html {
+			height: 100%;
+		}
+
+		body {
+			height: 100%;
+			margin: 0;
+			box-sizing: border-box;
+			background-image: linear-gradient(to right, #6B3FBF, #475BD4);
+			padding: 22px;
+		}
+
+		.content {
+			display: flex;
+			flex-direction: column;
+			background-color: #fff;
+			height: 100%;
+
+		}
+
+		.content>* {
+			flex: none;
+		}
+
+		.head {
+			background: url('<%templateskin%>/images/head-student.png') center center no-repeat;
+			background-size: 66%;
+			height: 130px;
+		}
+
+		.foot {
+			background: url('<%templateskin%>/images/foot.png') center center no-repeat;
+			background-size: 60%;
+			height: 90px
+		}
+
+		/* 新增的Tab样式 */
+		.tab-container {
+			overflow: auto;
+		}
+
+		.tab-container ul {
+			display: flex;
+			padding: 0 40px;
+			justify-content: center;
+		}
+
+		.tab-item {
+			padding: 10px 15px;
+			margin-right: 15px;
+			font-size: 18px;
+			border: 1px solid #ff4a4a;
+			border-radius: 19.33px;
+			color: #FF4A4A;
+			flex: none;
+		}
+
+		.tab-item.active {
+			color: #fff;
+			background: #ff4a4a;
+
+		}
+
+		.content-container {
+			margin-top: 20px;
+			overflow: auto;
+			color: #000;
+			flex: auto;
+			padding: 20px 40px;
+		}
+
+		.tea-content {
+			display: none;
+		}
+
+		.tea-content.active {
+			display: block;
+		}
+
+		.tea-content pre {
+			white-space: normal;
+			font-size: 18px;
+		}
+
+		li {
+			list-style-type: none;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="content">
+		<div class="head">
+
+		</div>
+		<div class="tab-container">
+			<ul>
+				<%set DataTable dtProducts=get_category_list("news", "student" )%>
+					<%foreach(DataRow dr in dtProducts.Rows)%>
+						<li class="tab-item">{dr[title]}</li>
+						<%/foreach%>
+			</ul>
+		</div>
+
+		<div class="content-container">
+			<%foreach(DataRow dr in dtProducts.Rows)%>
+				<div class="tea-content">
+					<pre>{dr[content]}</pre>
+				</div>
+				<%/foreach%>
+		</div>
+		<div class="foot">
+
+		</div>
+	</div>
+	<script type="text/javascript" src="{config.webpath}scripts/jquery/jquery-1.11.2.min.js"></script>
+	<script>
+		$(function () {
+			// 添加tab点击事件
+			$(".tab-item").click(function () {
+				// 移除所有active类
+				$(".tab-item").removeClass("active");
+				$(".tea-content").removeClass("active");
+				$(this).addClass("active");
+				//通过li的index,选择对应index的tea-content
+				var index = $(this).index();
+				$(".tea-content").eq(index).addClass("active");
+			});
+			$(".tab-item").eq(0).click();
+		})
+	</script>
+</body>
+
+</html>

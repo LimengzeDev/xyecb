@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+		<title></title>
+		<link rel="stylesheet" href="css/mui.min.css">
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<style>
+			.user_list {
+				width: 710px;
+				height: 100%;
+				border-right: 1px solid #fff;
+			}
+
+			input::-webkit-input-placeholder {
+				color: rgba(220, 220, 220, 1);
+			}
+
+			.user_list .title {
+				font-size: 32px;
+				color: rgba(235, 185, 16, 1);
+			}
+
+			.name {
+				text-align: center;
+				font-size: 20px;
+				margin-top: 10px;
+			}
+
+			.family {
+				padding: 30px;
+				height: 275px;
+				overflow: auto;
+			}
+
+			.family ul li {
+				display: inline-block;
+				width: 110px;
+				margin: 25px 9px 0px 9px;
+				margin-right: 18px;
+				vertical-align: top;
+				position: relative;
+			}
+
+			.family .photo {
+				border-radius: 50%;
+				height: 110px;
+			}
+
+			.family .sel .shade {
+				position: absolute;
+				top: 0;
+				left: 0;
+				border-radius: 50%;
+				height: 110px;
+				background: rgba(0, 0, 0, 0.6) url(images/gou.png) no-repeat center center;
+				width: 100%;
+			}
+
+			.teacher {
+				padding: 30px;
+				height: 562px;
+				overflow: auto;
+			}
+
+			.teacher ul li {
+				display: inline-block;
+				width: 110px;
+				margin: 25px 9px 0px 9px;
+				vertical-align: top;
+				position: relative;
+			}
+
+			.teacher .photo {
+				height: 110px;
+			}
+
+			.teacher .sel .shade {
+				position: absolute;
+				top: 0;
+				left: 0;
+				height: 110px;
+				background: rgba(0, 0, 0, 0.6) url(images/gou.png) no-repeat center center;
+				width: 100%;
+			}
+
+			.msg_list {
+				width: 1010px;
+				height: 100%;
+				padding: 45px;
+				position: relative;
+			}
+
+			.pull-top {
+				display: none;
+				position: absolute;
+				height: 50px;
+				width: 50px;
+				left: 400px;
+				border-radius: 50%;
+				background: #fff url(images/loading-2.gif) no-repeat center center;
+				z-index: 999;
+			}
+
+			.record_list {
+				height: 550px;
+				overflow: hidden;
+				overflow-y: auto;
+				position: relative;
+			}
+
+			.record_list li {
+				margin-bottom: 30px;
+			}
+
+			.record_list .title {
+				color: rgba(135, 225, 195, 1);
+				margin-bottom: 15px;
+				letter-spacing: 2px;
+			}
+
+			.video_content {
+				max-width: 300px;
+				height: 50px;
+				border-radius: 6px;
+				background: #fff url(images/play.png) no-repeat 10px center;
+				padding: 10px;
+				text-align: right;
+				color: #000;
+			}
+
+			.video_content.play-state {
+				background: #fff url(images/playing.gif) no-repeat 10px center;
+			}
+
+			.send-area {
+				margin-top: 30px;
+			}
+
+			.send-msg>div {
+				float: left;
+				vertical-align: top;
+			}
+
+			.send-msg .mic {
+				background: url(images/mic.png) no-repeat center center;
+				height: 56px;
+				width: 32px;
+				margin-right: 10px;
+			}
+
+			.send-msg #txtContent {
+				width: 312px;
+				height: 56px;
+				border: 1px solid rgba(255, 255, 255, 1);
+				border-radius: 4px;
+				background: none;
+				line-height: 56px;
+			}
+
+			.send-msg .send-voice {
+				width: 312px;
+				height: 56px;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 4px;
+				text-align: center;
+				color: rgba(23, 83, 63, 1);
+				line-height: 56px;
+			}
+
+			.soundAlert {
+				position: absolute;
+				bottom: 400px;
+				right: 540px;
+				width: 260px;
+				height: 290px;
+				background: rgba(0, 0, 0, 0.6) url(images/audio.png) no-repeat center 86px;
+			}
+
+			.soundAlert .tips {
+				color: #ccc;
+				text-align: center;
+				position: absolute;
+				bottom: 0;
+				width: 100%;
+				padding: 10px;
+			}
+
+			.soundAlert .circle_frame {
+				position: absolute;
+				top: 76px;
+				border: 2px solid #fff;
+				width: 110px;
+				left: 74px;
+				height: 110px;
+				border-radius: 50%;
+			}
+
+			.soundAlert .circle {
+				position: absolute;
+				border-radius: 50%;
+				opacity: 0;
+				top: 76px;
+				left: 74px;
+			}
+
+			/* 波纹效果 */
+
+			.soundAlert .circle {
+				width: 110px;
+				/* 减去边框的大小 */
+				height: 110px;
+				/* 减去边框的大小 */
+				border: 2px solid #fff;
+			}
+
+			.soundAlert .circle:first-child {
+				animation: circle-opacity 3s infinite;
+				-webkit-animation: circle-opacity 3s infinite;
+			}
+
+			.soundAlert .circle:nth-child(2) {
+				animation: circle-opacity 3s infinite;
+				-webkit-animation: circle-opacity 3s infinite;
+				animation-delay: 1s;
+				-webkit-animation-delay: 1s;
+			}
+
+			.soundAlert .circle:nth-child(3) {
+				animation: circle-opacity 3s infinite;
+				-webkit-animation: circle-opacity 3s infinite;
+				animation-delay: 2s;
+				-webkit-animation-delay: 2s;
+			}
+
+			.soundAlert .circle {
+				border-color: #fff;
+			}
+
+			@-webkit-keyframes circle-opacity {
+				0% {
+					opacity: .5;
+					transform: scale(1);
+				}
+
+				100% {
+					opacity: 0;
+					transform: scale(2.3);
+				}
+			}
+
+			.soundAlert .tips.cancel {
+				background-color: darkred;
+			}
+
+			input,
+			input[type=button] {
+				font-size: 24px;
+				vertical-align: top;
+			}
+
+			.btn {
+				height: 56px;
+				line-height: 56px;
+				width: 86px;
+				padding: 0;
+			}
+
+			.yellow {
+				color: rgba(235, 185, 16, 1);
+			}
+
+			.plus .virtualkeyboard {
+				top: 58%;
+				left: 64%;
+			}
+
+			.photograph {
+				background: url(images/Photograph.png) no-repeat;
+				width: 66px;
+				height: 66px;
+				margin-left: 12px;
+				float: right;
+			}
+
+			.send-img {
+				display: none;
+				background: #ffffff;
+				width: 854px;
+				height: 500px;
+			}
+
+			.send-img .imgShow {
+				margin: 0px auto;
+				width: 770px;
+				height: 430px;
+				padding: 30px 0px;
+			}
+
+			.send-img .btn {
+				margin-top: 10px;
+				border-radius: 0px;
+				width: 50%;
+				float: left;
+				border-bottom: none;
+				border-left: none;
+				font-size: 30px;
+			}
+
+			.img_content img {
+				width: 532px;
+				height: 299px;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="user_list fl">
+					<div class="family">
+						<div class="title">给家长留言</div>
+						<ul></ul>
+					</div>
+					<div class="teacher">
+						<div class="title">给教师留言</div>
+						<ul></ul>
+					</div>
+				</div>
+				<div class="msg_list fl">
+					<div class="pull-top">
+					</div>
+					<div class="record_list">
+						<ul></ul>
+					</div>
+					<div class="soundAlert" style="display:none ;">
+						<div class="circle"></div>
+						<div class="circle"></div>
+						<div class="circle"></div>
+						<div class="circle_frame"></div>
+						<div class="tips">手指上划，取消发送</div>
+					</div>
+					<div class="send-area">
+						<div style="color:rgba(135,225,195,1);margin-bottom: 20px;">发送留言</div>
+						<div class="send-msg">
+							<div class="mic"></div>
+							<div class="send-text">
+								<input type="text" id="txtContent" placeholder="请输入留言内容" />
+								<input type="button" value="发送" class="btn" id='btnSend' />
+								<div class="photograph"></div>
+							</div>
+							<div class="send-voice" style="display: none;">长按说话</div>
+						</div>
+					</div>
+					<div class="send-img">
+						<div class="imgShow"></div>
+						<input type="button" value="取消" class="btn" id='btnClear' />
+						<input type="button" value="发送" style="color:#009944;" class="btn" id='btnSendImg' />
+					</div>
+				</div>
+				<div class='btn-back'></div>
+
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/mui.zoom.js"></script>
+		<script src="../js/mui.previewimage.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+		<script>
+			var recordCancel = false;
+			var recorder = null;
+			var player = null;
+			var startTimestamp = null;
+			var stopTimestamp = null;
+			var stopTimer = null;
+			var recording = false;
+			var MIN_SOUND_TIME = 1000;
+			var imgPath = '';
+			var imgLayer;
+			var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+			var files = []; //记录每张图片的路径，用于上传时
+
+			$(function() {
+				lazyimg("images/backimg1.png");
+				RedirectTimer(60000);
+				getParentTeacher();
+				getMsgList(true);
+				mui.init({
+					gestureConfig: {
+						tap: true, //默认为true
+						doubletap: true, //默认为false
+						longtap: true, //默认为false
+						swipe: true, //默认为true
+						drag: true, //默认为true
+						hold: true, //默认为false，不监听
+						release: true //默认为false，不监听
+					}
+				});
+				//				mui.plusReady(function() {
+				//					plus.webview.currentWebview().setStyle({
+				//						softinputMode: "adjustResize"
+				//					});
+				//				})
+				//发送模式切换
+				$('.send-msg .mic').click(function() {
+					$('.send-voice').toggle();
+					$('.send-text').toggle();
+					ScrollEnd();
+				})
+				//选择拍照
+				$('.photograph').click(function() {
+					var touid = $('.user_list li.sel').attr('uid');
+					var toname = $('.user_list li.sel .name').html();
+					if (!touid) {
+						layer.msg('请选择左边人员再发送留言！');
+						return;
+					}
+					getImage(toname);
+				})
+				//发送文字信息
+				$('#btnSend').click(function() {
+					var content = $('#txtContent').val();
+					if (content.trim().length > 0) {
+						var touid = $('.user_list li.sel').attr('uid');
+						var name = $('.user_list li.sel .name').html();
+						if (!touid) {
+							layer.msg('请选择左边人员再发送留言！');
+							return
+						}
+						$.ajax({
+							type: "get",
+							url: url + "/api/ecb/api.ashx?type=GuestBook",
+							data: {
+								"action": "sendTextMsg",
+								"uid": userId,
+								"touid": touid,
+								"msg": content
+							},
+							success: function(msg) {
+								if (msg.code) {
+									$('<li><div class="title">我给' + name + '的留言 (' + new Date()
+										.Format("yyyy-MM-dd HH:mm") +
+										')</div><div class="msg_content">' + content +
+										'</div></li>').appendTo('.msg_list ul');
+									$('#txtContent').val('');
+									ScrollEnd();
+								}
+							}
+						})
+					}
+				})
+				//发送图片
+				$('#btnSendImg').click(function() {
+					if (imgPath != '') {
+						sendImgMsg(imgPath);
+					} else {
+						layer.msg('请重新拍照！');
+						return
+					}
+				})
+				//取消发送图片
+				$('#btnClear').click(function() {
+					layer.close(imgLayer);
+				})
+
+				//播放语音消息
+				$(document).on("click", ".video_content", function() {
+					var item = $(this);
+					if (player) {
+						player.stop();
+					}
+					if (!item.hasClass('play-state')) {
+						$('.video_content').removeClass('play-state');
+						var path = item.attr("video_path");
+						player = plus.audio.createPlayer(path);
+						item.addClass('play-state');
+						player.play(function() {
+							item.removeClass('play-state');
+						}, function(e) {
+							item.removeClass('play-state');
+						});
+					} else {
+						$('.video_content').removeClass('play-state');
+					}
+				})
+				var audio_tips = document.querySelector('.soundAlert .tips');
+				//开始录音
+				document.querySelector('.send-voice').addEventListener('hold', function(event) {
+					var touid = $('.user_list li.sel').attr('uid');
+					if (!touid) {
+						layer.msg('请选择左边人员再发送留言！');
+						recordCancel = true;
+						return
+					}
+					layer.closeAll();
+					recording = true;
+					recordCancel = false;
+					if (stopTimer) clearTimeout(stopTimer);
+					audio_tips.innerHTML = "手指上划，取消发送";
+					$('.soundAlert').show();
+					recorder = plus.audio.getRecorder();
+					if (recorder == null) {
+						plus.nativeUI.toast("不能获取录音对象");
+						return;
+					}
+					startTimestamp = (new Date()).getTime();
+					recorder.record({
+						filename: "_doc/audio/"
+					}, function(path) {
+						if (recordCancel) return;
+						//保存录音
+						sendVoiceMsg(path);
+					}, function(e) {
+						plus.nativeUI.toast("录音时出现异常: " + e.message);
+					});
+				}, false);
+				//松开取消
+				document.addEventListener('drag', function(event) {
+					if (recording) {
+						//console.log('drag');
+						if (Math.abs(event.detail.deltaY) > 50) {
+							if (!recordCancel) {
+								recordCancel = true;
+								if (!audio_tips.classList.contains("cancel")) {
+									audio_tips.classList.add("cancel");
+								}
+								audio_tips.innerHTML = "松开手指，取消发送";
+							}
+						} else {
+							if (recordCancel) {
+								recordCancel = false;
+								if (audio_tips.classList.contains("cancel")) {
+									audio_tips.classList.remove("cancel");
+								}
+								audio_tips.innerHTML = "手指上划，取消发送";
+							}
+						}
+					}
+
+				}, false);
+				//结束录音
+				document.querySelector('.send-voice').addEventListener('release', function(event) {
+					//console.log('release');
+					if (audio_tips.classList.contains("cancel")) {
+						audio_tips.classList.remove("cancel");
+						audio_tips.innerHTML = "手指上划，取消发送";
+					}
+					recording = false;
+					//
+					stopTimestamp = (new Date()).getTime();
+					if (stopTimestamp - startTimestamp < MIN_SOUND_TIME) {
+						audio_tips.innerHTML = "录音时间太短";
+						recordCancel = true;
+						stopTimer = setTimeout(function() {
+							$('.soundAlert').hide();
+						}, 800);
+					} else {
+						$('.soundAlert').hide();
+					}
+					if (recorder) {
+						recorder.stop();
+					}
+
+				}, false);
+				//下拉刷新效果
+				document.querySelector('.record_list').addEventListener("swipedown", function(e) {
+					if (Math.abs(event.detail.deltaY) > 50 && $(".record_list").scrollTop() == 0) {
+						$('.pull-top').show().animate({
+							top: '50px'
+						}, "fast");
+						getMsgList(false);
+					}
+				})
+				document.querySelector('.send-voice').addEventListener("touchstart", function(e) {
+					e.preventDefault();
+				});
+
+			})
+
+			//获取消息列表
+			function getMsgList(pageload) {
+				var bookId = '';
+				if ($('.msg_list li').length > 0) {
+					bookId = $('.msg_list li').eq(0).attr('bid');
+				}
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=GuestBook",
+					data: {
+						"action": "getMsgList",
+						"uid": userId,
+						"bookId": bookId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function() {
+								//文字消息
+								if (this.MsgType == 1) {
+									$('<li bid="' + this.ID + '"><div class="title">' + this.Title + ' (' +
+										this.SendTime + ')</div><div class="msg_content">' + this
+										.Content + '</div></li>').prependTo('.msg_list ul');
+								}
+								//语音消息
+								else if (this.MsgType == 0) {
+									var timespan = '';
+									var width = 200;
+									if (this.TimeSpan > 0) {
+										timespan = this.TimeSpan + 's';
+										width = 50 + this.TimeSpan * 30;
+									}
+
+									$('<li bid="' + this.ID + '"><div class="title">' + this.Title + ' (' +
+										this.SendTime +
+										')</div><div class="video_content" video_path="' + webUrl + this
+										.Content + ' " style="width:' + width + 'px;">' + timespan +
+										'</div></li>').prependTo('.msg_list ul');
+								}
+								//图片消息
+								else if (this.MsgType == 2) {
+									$('<li bid="' + this.ID + '"><div class="title">' + this.Title + ' (' +
+										this.SendTime +
+										')</div><div class="img_content"><a ><img  data-preview-group="1" data-preview-src=""  alt="First image" src="' +
+										webUrl + this.Content + '" /></a></div></li>').prependTo(
+										'.msg_list ul');
+
+								}
+							});
+							//							mui('.record_list').pullRefresh().endPulldownToRefresh();
+							if (!bookId) {
+								ScrollEnd();
+							}
+							mui.previewImage();
+						} else {
+							//							mui('.record_list').pullRefresh().endPulldownToRefresh(true);
+							if (!pageload) {
+								layer.msg('没有更多消息啦');
+							}
+						}
+					}
+				})
+				$('.pull-top').animate({
+					top: '0px'
+				}, "fast", function() {
+					$('.pull-top').hide();
+				});
+			}
+			//发送语音消息
+			function sendVoiceMsg(path) {
+				// 上传文件
+				var server = url + "/api/ecb/api.ashx?type=GuestBook&action=sendVoiceMsg";
+				var name = $('.user_list li.sel .name').html();
+				var time = parseInt((stopTimestamp - startTimestamp) / 1000);
+				var width = 50 + time * 30;
+				var wt = plus.nativeUI.showWaiting();
+				var task = plus.uploader.createUpload(server, {
+						method: "POST",
+						timeout: 3
+					},
+					function(t, status) { //上传完成
+						if (status == 200) {
+							$('<li><div class="title">我给' + name + '的留言 (' + new Date().Format("yyyy-MM-dd HH:mm") +
+								')</div><div class="video_content" style="width:' + width + 'px;" video_path="' + path +
+								'">' + time + 's</div></li>').appendTo('.msg_list ul');
+							$('#txtContent').val('');
+							ScrollEnd();
+							wt.close(); //关闭等待提示按钮
+						} else {
+							layer.msg('发送错误');
+							wt.close(); //关闭等待提示按钮
+						}
+					}
+				);
+				//添加其他参数
+				task.addData("uid", userId);
+				task.addData("timespan", time.toString());
+				task.addData("touid", $('.user_list li.sel').attr('uid'));
+				task.addFile(path, {
+					key: "msg"
+				});
+				task.start();
+			}
+
+			function ScrollEnd() {
+				var scrollHeight = $('.record_list').prop("scrollHeight");
+				$('.record_list').scrollTop(scrollHeight);
+			}
+			//获取家长,教师信息
+			function getParentTeacher() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getParentTeacher",
+						"id": userId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							//家长
+							$.each(msg.data, function() {
+								var $li = $(
+									'<li><div class="photo"></div><div class="name"></div><div class="shade"></div></li>'
+									);
+								$li.attr('uid', this.UserId).find('.name').html(this.DictText == "" ? this
+									.Name : this.DictText);
+								var photo = "images/index/menu_teacher1.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo;
+								}
+								$li.find('.photo').css('background-image', 'url(' + photo + ')');
+								$('.family ul').append($li);
+							})
+							//教师
+							$.each(msg.obj, function() {
+								var $li = $(
+									'<li><div class="photo"></div><div class="name"></div><div class="shade"></div></li>'
+									);
+								$li.attr('uid', this.UserId).find('.name').html(this.TName + "老师");
+								var photo = "images/index/menu_teacher1.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo;
+								}
+								$li.find('.photo').css('background-image', 'url(' + photo + ')');
+								$('.teacher ul').append($li);
+							})
+							$('.user_list li').click(function() {
+								if ($(this).hasClass('sel')) {
+									$(this).removeClass('sel');
+								} else {
+									$('.user_list li').removeClass('sel');
+									$(this).addClass('sel');
+								}
+							})
+						} else {
+							layer.msg(msg.msg);
+						}
+					}
+				});
+			}
+			//拍照
+			function getImage(toname) {
+				var mobileCamera = plus.camera.getCamera();
+				mobileCamera.captureImage(function(e) {
+					plus.io.resolveLocalFileSystemURL(e, function(entry) {
+						var dWidth;
+						var dHeight;
+						var path = entry.toLocalURL(); //图片的路径
+						var img = new Image();
+						img.src = path;
+						img.onload = function() {
+							var realWidth = img.width;
+							var realHeight = img.height;
+							console.log(realWidth, realHeight)
+							if (realWidth > realHeight) {
+								if (realWidth > 1920) {
+									dHeight = Math.round(realHeight *= 1920 / realWidth);
+									dWidth = 1920;
+								}
+							} else {
+								if (dHeight > 1080) {
+									dWidth = Math.round(realWidth *= 1080 / dHeight);
+									dHeight = 1080;
+								}
+							}
+							var dstname = "_doc/" + new Date().valueOf() + ".jpg"; //设置压缩后图片的路径
+							compressImage(path, dstname, dWidth, dHeight, toname);
+						}
+
+
+
+					}, function(e) {
+						console.log("读取拍照文件错误：" + e.message);
+					});
+				}, function(e) {
+					console.log("error：" + e);
+				}, {
+					filename: '_doc/head.png',
+					index: 2 // 默认打开前置摄像头
+				});
+			}
+			//发送图片留言
+			function sendImgMsg(path) {
+				// 上传文件
+				var server = url + "/api/ecb/api.ashx?type=GuestBook&action=sendImgMsg";
+				var name = $('.user_list li.sel .name').html();
+				var wt = plus.nativeUI.showWaiting();
+				var task = plus.uploader.createUpload(server, {
+						method: "POST",
+						timeout: 3
+					},
+					function(t, status) { //上传完成
+						if (status == 200) {
+							$('<li><div class="title">我给' + name + '的留言 (' + new Date().Format("yyyy-MM-dd HH:mm") +
+								')</div><div class="img_content"><img data-preview-group="1" data-preview-src="" src="' +
+								path + '" /></div></li>').appendTo('.msg_list ul');
+							mui.previewImage();
+							layer.close(imgLayer);
+							ScrollEnd();
+							wt.close(); //关闭等待提示按钮
+						} else {
+							layer.msg('发送错误');
+							wt.close(); //关闭等待提示按钮
+						}
+					}
+				);
+				//添加其他参数
+				task.addData("uid", userId);
+				task.addData("touid", $('.user_list li.sel').attr('uid'));
+				task.addFile(path, {
+					key: "msg"
+				});
+				task.start();
+			}
+			//压缩图片，这个比较变态的方法，无法return
+			function compressImage(src, dstname, dWidth, dHeight, toname) {
+				plus.zip.compressImage({
+						src: src,
+						dst: dstname,
+						overwrite: true,
+						quality: 40, //压缩大小 1-100 数值越小 图片大小越小
+						width: dWidth,
+						height: dHeight
+					},
+					function(event) {
+						//console.log("Compress success:" + event.target);
+						var temp = '<img style="width:100%; height:100%;" src="' + event.target +
+							'" data-preview-src="" data-preview-group="1" />';
+						$('.send-img div.imgShow').html(temp);
+						imgPath = event.target;
+						appendfile(event.target);
+						imgLayer = layer.open({
+							type: 1,
+							title: '发送给' + toname + '?',
+							closeBtn: false,
+							shadeClose: true,
+							move: false,
+							area: ['854px', '550px'],
+							content: $('.send-img'),
+							end: function() {
+								$('.send-img div.imgShow').html("");
+								imgPath = '';
+							}
+						});
+					},
+					function(error) {
+					});
+
+			}
+
+			function appendfile(p) {
+				files.push({
+					name: "uploadkey", //这个值服务器会用到，作为file的key
+					path: p
+				});
+			}
+		</script>
+	</body>
+</html>

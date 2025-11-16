@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<style>
+			.btn-index {
+				background: url('images/index.png') no-repeat;
+				position: absolute;
+				right: 32px;
+				bottom: 18px;
+				width: 106px;
+				height: 113px;
+				z-index: 99;
+			}
+			
+			html {
+				height: 100%;
+			}
+			
+			body {
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				margin: 0;
+				background-color: #000;
+				padding-top: 0px;
+			}
+			
+			.swiper-slide {
+				width: 100%;
+				height: 100%;
+				border: none;
+				background: no-repeat center center;
+				background-size: contain;
+			}
+		</style>
+		<script>
+			$(function() {
+				InitPage();
+			})
+
+			function InitPage() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getSchoolSpread&type=EcbInfo',
+					data: {
+						"columnid":columnId
+					},
+					success: function(msg) {
+						if(msg.code && msg.data) {
+							var imgJson = eval('(' + msg.data + ')');
+							if(imgJson) {
+								$.each(imgJson.hengban[0].split('|'), function(i, n) {
+									if(n.length > 0) {
+										var src = webUrl + n;
+										var item = $("<div class='swiper-slide'></div>");
+										item.css("background-image", "url(" + src + ")");
+										$(".swiper-wrapper").append(item);
+									}
+								});
+								if($(".swiper-wrapper .swiper-slide").length > 1) {
+									var swiper = new Swiper('body', {
+										effect: 'fade',
+										fadeEffect: {
+											crossFade: true,
+										},
+										spaceBetween: 0,
+										loop: true,
+										autoplay: {
+											delay: 10000,
+											disableOnInteraction: false,
+										},
+									});
+								}
+								if(msg.obj){
+									$('.btn-index').hide();
+								}
+							}
+						}
+					},
+					error:function(){
+						setTimeout(InitPage, 10000);
+					}
+				});
+			}
+		</script>
+	</head>
+
+	<body>
+		<div class="swiper-wrapper">
+		</div>
+		<div class="btn-index"></div>
+	</body>
+
+</html>

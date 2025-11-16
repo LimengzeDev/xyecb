@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/previewimage.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="../js/mobiscroll.custom-3.0.0-beta6.min.css" rel="stylesheet" />
+		 
+		<style>
+			/*请假 begin*/
+			.input-calendar {
+			    height: 50px !important;
+			    background: transparent !important;
+				margin-bottom: 0 !important;
+				border-radius: 0 !important;
+				border: none !important;
+				border-bottom: 1px solid #ffffff !important;
+			    background: url(images/calendar.png) no-repeat !important;
+			    background-position: right 10px !important;
+			    font-size: 24px !important;
+			    color: #fff !important;
+				width: 372px !important;
+				margin: 30px 18px;
+				line-height: 50px !important;
+				padding-bottom: 0 !important;
+			}
+			.layui-layer-page .layui-layer-content {
+				border-radius: 10px;
+			}
+			
+			.middle-right-title {
+				line-height: 90px;
+				background-color: rgba(255, 255, 255, 0.1);
+				font-size: 36px;
+				font-weight: bold;
+			}
+			
+			.stu-leave {
+				height: 800px;
+				position: relative;
+				text-align: center;
+				overflow-y: scroll;
+			}
+			
+			.leave-content {
+				width: 1140px;
+				display: inline-block;
+				text-align: left;
+				margin-top: 22px;
+			}
+			
+			.stu-leave p {
+				padding: 20px 0px;
+			}
+			
+			.stu-leave p i {
+				color: yellow;
+			}
+			
+			.stu-leave .input-date {
+				/* padding: 0 100px; */
+				font-size: 24px;
+			}
+
+		/* 	.stu-leave .input-date input::-webkit-input-placeholder {
+				color: #f7f2f2;
+				font-size: 20px;
+			} */
+			
+			.stu-leave .leave-type {
+				overflow: hidden;
+				padding: 0 100px;
+			}
+			
+			.stu-leave .leave-type li {
+				float: left;
+				width: 139px;
+				height: 56px;
+				line-height: 56px;
+				text-align: center;
+				border: 1px solid #ffffff;
+			}
+			
+			.stu-leave .leave-type li.sel {
+				background: #FFF;
+				color: #17533F;
+			}
+			
+			.stu-leave .leave-reason {
+				background-color: transparent;
+				border-radius: 0 !important;
+				border: none !important;
+				border-bottom: 1px solid #ffffff !important;
+				margin: 31px 18px;
+				font-size: 34px;
+				color: #ffffff;
+				resize: none;
+				width: 986px;
+				height: 50px;
+				line-height: 50px !important;
+				font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+			}
+			.honor-item{display: flex;justify-content:space-between;}
+			.HonorName,.HonorDept{
+			    background-color: transparent !important;
+				border-radius: 0 !important;
+				border: none !important;
+			    border-bottom: 1px solid #ffffff !important;
+			    margin: 31px 18px !important;
+			    color: #ffffff !important;
+			    width: 372px !important;
+			    height: 50px !important;
+			    font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+				line-height: 50px !important;
+				padding-bottom: 0 !important;
+			}
+			.input-type{
+				height: 55px;
+			    line-height: 55px;
+			    background: transparent;
+			    border: 1px solid #ccc;
+			    background-position: right 10px center;
+			    padding: 5px 10px;
+			    font-size: 24px;
+			    color: #fff;
+			}
+			.stu-leave .leave-reason::-webkit-scrollbar {
+				display: none;
+			}
+			
+			.stu-leave .leave-alert {
+				margin-top: 25px;
+			}
+			
+			.stu-leave .list-btn {
+				position: absolute;
+				right: 50px;
+				top: 100px;
+			}
+			
+			#list {
+				display: none;
+				padding: 30px;
+				background-color: #fff;
+				color: #222222;
+			}
+			
+			#list .list-content {
+				overflow-y: auto;
+				height: 400px;
+			}
+			
+			#list table {
+				width: 100%;
+				table-layout:fixed;
+			}
+			
+			#list table tr {
+				height: 50px;
+				line-height: 50px;
+			}
+			
+			#list table td,
+			#list table th {
+				text-align: center;
+				padding: 0 10px;
+				text-overflow:ellipsis;-moz-text-overflow:ellipsis;overflow:hidden;white-space: nowrap;
+			}
+			/*请假 end*/
+			/* 下拉选择 */
+			.mbsc-control {
+			    height: 50px !important;
+			    background: transparent !important;
+				border-radius: 0 !important;
+				border: none !important;
+				border-bottom: 1px solid #ffffff !important;
+				margin: 30px 18px !important;
+			    background: url(images/arrow.png) no-repeat !important;
+			    background-position: right 25px !important;
+				line-height: 50px !important;
+				padding-bottom: 0 !important;
+			    font-size: 24px !important;
+			    color: #888 !important;
+				width: 372px !important;
+			}
+			.honortype,.honorlevel,.honorclass {
+			    margin: 0 100px;
+				background:none !important;
+			}
+			.imgdel{background: url(images/close.png) no-repeat center;
+				position: absolute; width: 30px;height: 30px;
+			    border-radius: 50%;
+				right: -15px;
+				top: -45px;
+				background-color: #17533F;
+					   }
+				#itemlist img{
+					width: 105px;
+					height: 105px;
+				}
+			.blg5 {}
+		</style>
+		<script src="../js/mui.min.js"></script>
+							 <script src="../js/mui.zoom.js"></script>
+							 <script src="../js/mui.previewimage.js"></script>
+							<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							 <script src="../js/mobiscroll.custom-3.0.0-beta6.min.js"></script>
+							 <script src="../js/layui/layui.js"></script>
+							 <script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var honortype = [{
+				value: -1,
+				text: '请选择获奖类别'
+			}];
+			var honorlevel = [{
+				value: -1,
+				text: '请选择获奖级别'
+			}];
+			var honorclass = [{
+				value: -1,
+				text: '请选择获奖等级'
+			}];
+			
+			var files = []; //记录每张图片的路径，用于上传时
+
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				layui.use(['flow', 'layer'], function() {
+					var layer = layui.layer;
+					flow = layui.flow;
+					//查看
+					$(".list-btn").click(function() {
+						$('#list .list-content tbody').empty();
+						layer.open({
+							type: 1,
+							content: $('#list'),
+							area: ['1020px'],
+							shadeClose: true,
+							anim: 2,
+							title: false,
+							closeBtn: 0,
+							move: true
+						});
+						flow.load({
+							elem: '#list .list-content ', //流加载容器
+							end: ' ',
+							scrollElem: '#list .list-content',
+							done: function(page, next) { //执行下一页的回调
+								GetLeaveList(page, next);
+							}
+						});
+					})
+				})
+				getBind();
+				getLeave();
+			})
+
+			function getLeave() {
+				var htype = -1;
+				var hlevel = -1;
+				var hclass = -1;
+				//开始时间
+				$('.txtBxDate').mobiscroll().datetime({
+					theme: 'android-holo-light',
+					mode: "scroller",
+					display: "center",
+					lang: "zh",
+					max: new Date(),
+					stepMinute: 10,
+					rows: 6,
+					height: 60,
+					width: 160,
+					controls: ['calendar', 'date']
+				});
+				$('.honortype').mobiscroll().select({
+					theme: 'android-holo-light',
+					display: 'center',
+					mode: 'scroller',
+					headerText: '选择类别',
+					lang: "zh",
+					minWidth: 300,
+					data: honortype,
+
+					onSet: function(event, inst) {
+						htype = inst.getVal();
+						$('.mbsc-control').eq(0).css("cssText","color:#fff !important");
+					}
+				});
+				$('.honorlevel').mobiscroll().select({
+					theme: 'android-holo-light',
+					display: 'center',
+					mode: 'scroller',
+					headerText: '选择级别',
+					lang: "zh",
+					minWidth: 300,
+					data: honorlevel,
+					onSet: function(event, inst) {
+						hlevel = inst.getVal();
+						$('.mbsc-control').eq(1).css("cssText","color:#fff !important");
+					}
+				});
+				$('.honorclass').mobiscroll().select({
+					theme: 'android-holo-light',
+					display: 'center',
+					mode: 'scroller',
+					headerText: '选择等级',
+					lang: "zh",
+					minWidth: 300,
+					data: honorclass,
+					onSet: function(event, inst) {
+						hclass = inst.getVal();
+						$('.mbsc-control').eq(2).css("cssText","color:#fff !important");
+					}
+				});
+				$('.leave-content').show();
+				$("#showActionSheet").click(function() {
+					clickCamera(); //拍照
+				})
+				//提交请假
+				$(".leave-btn").click(function() {
+						var start = $(".txtBxDate").val();
+						var hreason = $(".leave-reason").val();
+						var hName = $(".HonorName").val();
+						var hunit = $(".HonorDept").val();
+						
+						if (hName == "") {
+							swal({
+								title: "请填写荣誉名称！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (hunit == "") {
+							swal({
+								title: "请填写授奖单位！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (htype == "-1") {
+							swal({
+								title: "请选择获奖类别！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (hlevel == "-1") {
+							swal({
+								title: "请选择获奖级别！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (hclass == "-1") {
+							swal({
+								title: "请选择获奖等级！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (start == "") {
+							swal({
+								title: "请填写获奖时间！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (hreason == "") {
+							swal({
+								title: "请填写荣誉描述！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+						if (files.length <= 0) {
+							swal({
+								title: "请添加荣誉图片！",
+								text: "",
+								timer: 1000
+							});
+							return;
+						}
+
+						//询问框
+						swal({
+							title: "荣誉",
+							text: "确定添加荣誉？",
+							type: "warning",
+							showCancelButton: true,
+							confirmButtonText: "确定",
+							confirmButtonColor: "#FF8383",
+							cancelButtonText: "取消",
+							closeOnConfirm: false
+						}, function() {
+							var apiurl = url + "/api/ecb/api.ashx?action=addHonors&type=Parise";
+							var task = plus.uploader.createUpload(apiurl, {
+									method: "POST",
+									blocksize: 0, //204800,
+									priority: 100
+								},
+								function(t, status) {
+									plus.uploader.clear();
+									// 提交成功
+									if (JSON.parse(t.responseText).code) {
+										swal({
+											title: "成功！",
+											text: "添加成功！",
+											type: "success"
+										}, function() {
+											$(".list-btn").click();
+										});
+										ClearLeave();
+									} else {
+										swal("失败！", "添加失败。", "error");
+									}
+								}
+							);
+							task.addData("AwardsName", hName);
+							task.addData("AwardsDesc", hreason);
+							task.addData("TypeCode", htype);
+							task.addData("LeveCode", hlevel);
+							task.addData("RankCode", hclass);
+							task.addData("AwardsDate", start);
+							task.addData("ToAwardsUnit", hunit);
+							task.addData("UserId", userId);
+							for (var i = 0; i < files.length; i++) {
+								if (files[i].path != "") {
+									var fff = files[i];
+								}
+								task.addFile(fff.path, {
+									key: fff.name
+								});
+							}
+							task.start();
+						});
+					});
+				}
+
+				function ClearLeave() {
+					$(".txtBxDate").val("");
+					$(".leave-reason").val("");
+					$(".HonorName").val("");
+					$(".HonorDept").val("");
+					var itemlist = document.getElementById("itemlist");
+					itemlist.innerHTML="";
+					files = [];
+					$('.honortype').mobiscroll('clear')
+					$('.honorlevel').mobiscroll('clear')
+					$('.honorclass').mobiscroll('clear')
+					htype = -1;
+					hlevel = -1;
+					hclass = -1;
+				}
+
+				function GetLeaveList(page, next) {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?action=getHonorslists&type=Parise",
+						data: {
+							"userId": userId,
+							"pageSize": 8,
+							"currentPageIndex": page
+						},
+						dataType: "json",
+						cache: false,
+						success: function(msg) {
+							if (msg.code && msg.data.length > 0) {
+								$(msg.data).each(function() {
+									var tr = $("<tr>");
+									tr.append("<td>" + this.AwardsName + "</td>")
+									tr.append("<td>" + this.AwardsDate + "</td>")
+									tr.append("<td>" + this.DictText + "</td>");
+									tr.append("<td>" + this.RankText + "</td>");
+									// console.log(this.IsPassTeacher)
+									if(this.TeacherPassTime)
+									{
+										if(this.IsPassTeacher)
+										{
+											tr.append("<td>已通过</td>");
+										}
+										else
+										{
+											tr.append("<td>未通过</td>");
+										}
+									}
+									else//未审核
+									{
+										tr.append("<td>待审核</td>");
+									}
+									
+									$("#list table").append(tr);
+								})
+								//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+								//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+								next("", page < msg.pageCount);
+								if (page < msg.pageCount) {
+									$("#list a cite").addClass("blg1");
+								}
+							} else {
+								next("", false);
+							}
+						},
+						error: function() {
+							next("", false);
+						}
+					});
+				}
+
+				function getBind() {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?action=getHonorsTypes&type=Parise",
+						data: {},
+						dataType: "json",
+						cache: false,
+						async: false,
+						success: function(msg) {
+							if (msg.code) {
+								//类别
+								for (var i in msg.data) {
+									honortype.push({
+										value: msg.data[i].DictValue,
+										text: msg.data[i].DictText,
+									});
+								}
+								//级别
+								for (var i in msg.obj) {
+									honorlevel.push({
+										value: msg.obj[i].DictValue,
+										text: msg.obj[i].DictText,
+									});
+								}
+								//等级
+								for (var i in msg.obj1) {
+									honorclass.push({
+										value: msg.obj1[i].DictValue,
+										text: msg.obj1[i].DictText,
+									});
+								}
+							}
+						},
+						error: function() {
+							swal("失败！", "获取信息失败！", "error");
+						}
+					});
+				}
+				// 拍照
+				function clickCamera() {
+					var dWidth;
+					var dHeight;
+					plus.camera.getCamera().captureImage(function(e) {
+						plus.io.resolveLocalFileSystemURL(e, function(entry) {
+							var img = new Image();
+							img.src = path;
+							img.onload = function() {
+								var realWidth = img.width;
+								var realHeight = img.height;
+								console.log(realWidth, realHeight)
+								if (realWidth > realHeight) {
+									if (realWidth > 1920) {
+										dHeight = Math.round(realHeight *= 1920 / realWidth);
+										dWidth = 1920;
+									}
+								} else {
+									if (dHeight > 1080) {
+										dWidth = Math.round(realWidth *= 1080 / dHeight);
+										dHeight = 1080;
+									}
+								}
+							}
+							var path = entry.toLocalURL(); //图片的路径
+							//当图片数量小于3张时才可以添加图片
+							var dstname = "_doc/" + getUid() + ".jpg"; //设置压缩后图片的路径
+							compressImage(path, dstname, dWidth, dHeight);
+							mui.previewImage();
+						}, function(e) {
+							swal("失败！", "读取拍照文件错误。", "error");
+						});
+					});
+				};
+
+				function compressImage(src, dstname, dWidth, dHeight) {
+					var itemlist = document.getElementById("itemlist");
+
+					plus.zip.compressImage({
+							src: src,
+							dst: dstname,
+							overwrite: true,
+							quality: 40, //压缩大小 1-100 数值越小 图片大小越小
+							width: dWidth,
+							height: dHeight
+						},
+						function(event) {
+							//console.log("Compress success:" + event.target);
+							var temp = '<li style="padding:0 20px;"><a href="#" style="position: relative;">' +
+								'<img  src="' + event.target +
+								'" data-preview-src="" data-preview-group="1" /><i class="imgdel"  onclick="imgdel(this)"></i></a></li>';
+							// console.log(itemlist.innerHTML);
+							itemlist.innerHTML = itemlist.innerHTML + temp;
+							appendfile(event.target);
+						},
+						function(error) {
+						});
+					mui.previewImage();
+				}
+				//添加文件
+				var index = 1;
+
+				function appendfile(p) {
+					files.push({
+						name: "uploadkey" + index, //这个值服务器会用到，作为file的key
+						path: p
+					});
+					index++;
+				}
+				// 产生一个随机数
+				function getUid() {
+					return Math.floor(Math.random() * 100000000 + 10000000).toString();
+				}
+
+				function imgdel(obj) {
+					var value = parseInt($(obj).attr("value"));
+					files.splice(value, 1);
+					$(obj).parent().parent().remove();
+				}
+				//毫秒转化
+				function formatDuring(mss) {
+					var date = "";
+					var days = parseInt(mss / (1000 * 60 * 60 * 24));
+					date += days != 0 ? days + " 天 " : "";
+					var hours = parseInt((mss % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+					date += hours != 0 ? hours + " 小时 " : "";
+					var minutes = parseInt((mss % (1000 * 60 * 60)) / (1000 * 60));
+					date += minutes != 0 ? minutes + " 分钟 " : "";
+					var seconds = (mss % (1000 * 60)) / 1000;
+					return date;
+				}
+				 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!-- <img class="img-weather fl" src="" /> -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="stu-leave bbcr1">
+					<div class="middle-right-title tc bbcr3">
+						我的荣誉
+					</div>
+					<div class="leave-content" style="display: none;">
+						<div class="honor-item">
+							<div class="honor-item">
+								<p><i>* </i>荣誉名称</p>
+								<input type="text" name="HonorName" class="HonorName" placeholder="请输入荣誉名称"  />
+							</div>
+							<div class="honor-item">
+								<p><i>* </i>授奖单位</p>
+								<input type="text" name="HonorDept" class="HonorDept" placeholder="请输入授奖单位" />
+							</div>
+						</div>
+						<div class="honor-item">
+							<div class="honor-item">
+								<p><i>* </i>获奖类别</p>
+								<select class="honortype"></select>
+							</div>
+							<div class="honor-item">
+								<p><i>* </i>获奖级别</p>
+								<select class="honorlevel"></select>
+							</div>
+						</div>
+						<div class="honor-item">
+							<div class="honor-item">
+								<p><i>* </i>获奖等级</p>
+								<select class="honorclass"></select>
+							</div>
+							<div class="honor-item">
+								<p>
+									<i>* </i>获奖时间
+									<!-- <i class="time-interval"></i> -->
+								</p>
+								<div class="input-date">
+									<input type="text" name="txtBxDate" placeholder="请选择获奖时间" autocomplete="off" class="txtBxDate input-calendar">
+								</div>
+							</div>
+						</div>
+						<div class="honor-item">
+							<p><i>* </i>荣誉描述</p>
+							<input type="text" class="leave-reason" />
+						</div>
+						<div class="honor-item">
+							<p>
+								<i>* </i>荣誉图片
+								<!-- <i class="time-interval"></i> -->
+							</p>
+							<div class="input-date" style="display: flex;width: 986px;padding-top: 20px;">
+								<img src="images/imgupload.png" style="width: 105px;height: 105px;" id="showActionSheet">
+								<div id="itemlist" style="display: flex;">
+								</div>
+							</div>
+						</div>
+
+						<div style="text-align:center;margin-top: 15px;">
+							<div class="bbcr2 tc btn leave-btn">
+								提交
+							</div>
+						</div>
+						<div class="list-btn bbcr2 tc btn">
+							历史荣誉
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div id="list" style="display: none;">
+				<div class="list-content">
+					<table>
+						<thead>
+							<tr>
+								<th style="width: 340px;">获奖名称</th>
+								<th>获奖时间</th>
+								<th>获奖类型</th>
+								<th>获奖等级</th>
+								<th>审核状态</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<div class="btn-back">
+				    返回上一级
+				    <div class="back-img"></div>
+				</div>
+		</div>
+	</body>
+
+</html>

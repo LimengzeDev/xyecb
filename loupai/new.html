@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>新闻列表</title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/layer/theme/default/layer.css" rel="stylesheet" />
+
+		<style>
+			
+			.middle {
+				display: flex;
+				flex-direction: column;
+			}
+			
+			.middle>div {
+				flex: none;
+			}
+			.category{    width: 100%;
+    overflow: auto;}
+	 .category::-webkit-scrollbar {
+	            display: none;
+	        }
+			.category ul {
+				margin : 14px;
+				text-align: center;
+				color: #475BD4;
+				display: flex
+				;
+			}
+
+			.category ul li {
+				display: inline-block;
+				flex: none;
+				cursor: pointer;
+				 width: 143px;
+				white-space: nowrap;
+				overflow: hidden;
+				font-size: 22px;
+				height: 43px;
+				line-height: 43px;
+				border-top: 1px solid #475BD4;
+				border-bottom: 1px solid #475BD4;
+			}
+
+			.category ul li:first-child {
+				border-top-left-radius: 28px;
+				border-bottom-left-radius: 28px;
+				border-left: 1px solid #475BD4;
+			}
+
+			.category ul li:last-child {
+				border-top-right-radius: 28px;
+				border-bottom-right-radius: 28px;
+				border-right: 1px solid #475BD4;
+			}
+
+			.category ul li.sel {
+				background-color: #475BD4;
+				color: #FFFFFF;
+			}
+
+			.middle .div-newslist {
+				flex:auto;
+				border-bottom-left-radius: 5px;
+				border-bottom-right-radius: 5px;
+				overflow: auto;
+				color: #222;
+			}
+
+			.div-newslist ul {
+				padding: 0;
+				margin: 0;
+				list-style-type: none;
+			}
+
+			.div-newslist ul li {
+				list-style-type: none;
+				float: left;
+				width: 100%;
+				display: inline-block;
+			}
+
+			.div-newslist .tab-news {
+				margin: 12px auto;
+				width: 95%;
+				table-layout: fixed;
+			}
+
+			/*.div-newslist .topnews_img {
+				padding: 0;
+				width: 267px;
+				height: 167px;
+			}*/
+
+			.div-newslist .topnews_img div {
+				background-size: 100% 100%;
+				width: 253px;
+				height: 167px;
+				display: inline-block;
+			}
+
+			.div-newslist .news_title {
+				font-weight: bold;
+				font-size: 26px;
+				overflow: hidden;
+				white-space: nowrap;
+				word-break: break-all;
+				text-overflow: ellipsis;
+			}
+
+			.div-newslist .news_content {
+				font-size: 24px;
+				word-wrap: break-word;
+				word-break: break-all;
+				white-space: normal;
+				padding: 5px 4px 0 4px;
+				line-height: 150%;
+				height: 130px;
+			}
+
+			.div-newslist .news_time {
+				font-size: 18px;
+				padding-bottom: 15px;
+			}
+
+			.layui-flow-more {
+				display: none;
+			}
+
+			/*中部样式 end*/
+
+			@media (min-width: 1200px) {
+				.div-newslist ul li {
+					width: 50%;
+				}
+
+				.div-newslist .tab-news {
+					/*width: 763px;*/
+					width: 39.74vw;
+					margin: 1.11vh auto;
+				}
+
+ 
+
+				.div-newslist .topnews_img div {
+					/*width: 13.177vw;
+					height: 15.5vh;*/
+				}
+
+				.div-newslist .news_title {
+					font-size: 1.354vw;
+				}
+
+				.div-newslist .news_content {
+					font-size: 1.25vw;
+					height: 12vh;
+				}
+
+				.div-newslist .news_time {
+					font-size: 0.9375vw;
+					padding-bottom: 1.389vh;
+				}
+			}
+
+ 
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>校园新闻</span>
+				</div>
+				<div class="category">
+					<ul></ul>
+				</div>
+				<div class="div-newslist scrollbar">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<div class="clone">
+			<table class="tab-news" style="display:none;">
+				<tr>
+					<td rowspan="3" class="topnews_img" style="width:260px; height:180px;">
+						<div></div>
+					</td>
+					<td class="news_title"></td>
+				</tr>
+				<tr>
+					<td class="news_content"></td>
+				</tr>
+				<tr>
+					<td class="news_time"></td>
+				</tr>
+			</table>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var nextfun;
+
+
+
+			$(function() {
+				layui.use(['flow', 'layer'], function() {
+					var flow = layui.flow;
+					layer = layui.layer;
+					flow.load({
+						elem: '.div-newslist', //流加载容器
+						end: ' ',
+						scrollElem: '.div-newslist',
+						done: function(page, next) { //执行下一页的回调
+							nextfun = next;
+							GetCategory()
+							GetTopNew(page, next);
+						}
+					});
+				});
+
+				RedirectTimer(30000);
+			})
+
+			//获取新闻
+			function GetTopNew(page, next) {
+				var categoryId = '';
+				if ($('.category ul').find('li.sel').length > 0) {
+					categoryId = $('.category ul').find('li.sel')[0].id;
+				}
+
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"pageSize": 6,
+						"currentPageIndex": page,
+						"categoryId": categoryId
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//$(".middle-middle-top").empty();
+							$(msg.data).each(function() {
+								var content = this.Content.stripHTML();
+								if ($('.content').width() == 720) {
+									if (content.length > 30) {
+										content = content.substring(0, 30) + "...";
+									}
+								} else {
+									if (content.length > 55) {
+										content = content.substring(0, 55) + "...";
+									}
+								}
+
+								var li = $("<li>").append($(".clone table").clone().show());
+								li.find(" .news_title").html(this.Title);
+								li.find(".news_content").html(content);
+								li.find(" .news_time").html("发布于： " + new Date(this.AddTime).Format(
+									"yyyy-MM-dd HH:mm"));
+								li.find(".topnews_img div").css("background-image", "url(" + (webUrl + this
+									.ImgUrl) + ")");
+								li.find("table").attr("nid", this.Id);
+								$(".div-newslist ul").append(li);
+							})
+							$(".div-newslist ul").append("<div class='cb'></div>");
+							$(".div-newslist ul li table").click(function() {
+								openWindow(layer, "newDetails.html?id=" + $(this).attr("nid"));
+							})
+
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if (page < msg.pageCount) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			}
+
+			function GetCategory() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getNewsCategory",
+						"columnId": columnId,
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							$('.category ul').empty();
+							$(msg.data).each(function() {
+								$('.category ul').append('<li id="' + this.Id + '">' + this.Name + '</li>')
+							})
+						}
+						$('.category ul li').click(function() {
+							if ($(this).hasClass("sel")) {
+								$(this).removeClass("sel").siblings().removeClass("sel");
+								$(".div-newslist ul").empty();
+							} else {
+								$(this).addClass("sel").siblings().removeClass("sel");
+								$(".div-newslist ul").empty();
+							}
+
+							GetTopNew(1, nextfun);
+						})
+					}
+				})
+			}
+		</script>
+	</body>
+
+</html>

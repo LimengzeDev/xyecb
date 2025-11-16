@@ -1,0 +1,73 @@
+.content { height: 1080px; }
+
+/*中部 begin*/
+.middle { overflow: hidden; }
+a:focus{outline:none;}
+/*头部*/
+.middle-top { width: 100%; height: 80px; border-radius: 5px;  padding-left: 46px; font-size: 36px; font-weight: bold; line-height: 80px; }
+
+
+/*中部*/
+.middle-middle { width: 100%; height: 380px; margin-top: 20px; }
+
+.middle-middle-left, .middle-middle-right { height: inherit; }
+
+.middle-middle-left { width: 5.5%; }
+
+    .middle-middle-left span { display: inline-block; font-size: 30px; margin: 120px 32px; }
+
+.middle-middle-right { width: 94.5%; }
+
+/*滑动样式 begin*/
+
+/*教师*/
+.slide-left-tea { width: 26px; height: 42px; margin: 9.9% 0 10% 1.7%; background: url('../images/pic_icon.png') 0px -443px no-repeat; }
+
+.slide-right-tea { width: 26px; height: 42px; margin: 9.9% 1.7% 10% 22px; background: url('../images/pic_icon.png') -48px -443px no-repeat; }
+/*学生*/
+.slide-left-stu { width: 26px; height: 42px; margin: 8.7% 0 8.8% 1.6%; background: url('../images/pic_icon.png') 0px -443px no-repeat; }
+
+.slide-right-stu { width: 26px; height: 42px; margin: 8.7% 1.6% 8.8% 15px; background: url('../images/pic_icon.png') -48px -443px no-repeat; }
+
+/*滑动样式 end*/
+
+.middle-middle-right-middle { margin-top: 1.2%; width: 90.5%; margin-left: 29px; }
+
+    .middle-middle-right-middle ul { display: -webkit-box; overflow-x: auto; }
+
+        .middle-middle-right-middle ul::-webkit-scrollbar { display: none; }
+
+    .middle-middle-right-middle li { text-align: center; margin-right: 22px; width: 201px; height: 345px; }
+
+    .middle-middle-right-middle .course { font-size: 18px; padding: 13px; margin: 0px; }
+
+    .middle-middle-right-middle .teaname { font-size: 24px; margin: 0px; }
+
+    .middle-middle-right-middle img { width: 200px; height: 280px; }
+
+/*底部*/
+.middle-bottom { width: 100%; height: 340px; margin-top: 20px; }
+
+.middle-bottom-left, .middle-bottom-right { height: inherit; }
+
+.middle-bottom-left { width: 5.5%; }
+
+    .middle-bottom-left span { display: inline-block; font-size: 30px; margin: 100px 32px; }
+
+.middle-bottom-right { width: 94.5%; }
+
+.middle-bottom-right-middle { width: 91%; margin-left: 29px; overflow-x: auto; font-size:24px; }
+
+    .middle-bottom-right-middle::-webkit-scrollbar { display: none; }
+
+    .middle-bottom-right-middle img { width: 90px; height: 90px; border-radius: 100%; }
+
+    .middle-bottom-right-middle ul { height: 335px; }
+
+        .middle-bottom-right-middle ul.slide-ul > li { float: left; width: 1548px; }
+
+        .middle-bottom-right-middle .photo { border-radius: 50%; padding-bottom: 100%; }
+        .middle-bottom-right-middle  .stuName { margin-top:20px;}
+        .middle-bottom-right-middle ul.slide-ul ul li { text-align: center; float: left; margin: 31px 12px 0 8px; width: 84px; }
+
+/*中部 end*/

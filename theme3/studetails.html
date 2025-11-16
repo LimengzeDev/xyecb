@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>学生详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../css/swiper.min.css" />
+		<style>
+			.middle-top {
+				height: 380px;
+				border-bottom: 1px solid #fff;
+			}
+
+			.middle-top>div {
+				float: left;
+				height: 100%;
+			}
+
+			.middle-top .info {
+				width: 360px;
+				border-right: 1px solid #fff;
+			}
+
+			.middle-top .info .stuname {
+				font-weight: bold;
+				text-align: center;
+			}
+
+			.middle-right {
+				width: 1360px;
+				padding: 0px 70px;
+				line-height: 2em;
+				overflow-y: auto;
+			}
+
+			.middle-right-title {
+				text-align: center;
+				font-weight: bold;
+				font-size: 36px;
+				line-height: 84px;
+			}
+
+			.photo {
+				width: 157px;
+				height: 180px;
+				padding: 0;
+				margin: auto;
+				margin-top: 50px;
+				border-radius: 6px;
+			}
+
+			.position {
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+			}
+
+			.motto {
+				margin: auto;
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+			}
+
+			.middle-bottom {
+				position: relative;
+			}
+
+			.middle-bottom-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 115px;
+				margin: 0;
+			}
+
+			.pic {
+				height: 300px;
+				margin: 0 10px;
+				display: block;
+			}
+
+			.pic img {
+				height: 250px;
+			}
+
+			.swiper-slide {
+				width: auto !important;
+			}
+
+			.swiper-container {
+				overflow: auto;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="middle-top">
+					<div class="info">
+
+						<div class="photo"></div>
+
+						<p class="stuname">
+							<b>
+								<!--刘佳晨-->
+							</b>
+						</p>
+						<p class="position">
+
+						</p>
+					</div>
+
+					<div class="middle-right">
+						<div class="middle-right-title tc bbcr3">
+							个人简介
+						</div>
+						<div class="motto">
+						</div>
+						<div class="profile fl">
+
+						</div>
+					</div>
+				</div>
+				<div class="middle-bottom">
+					<p class="middle-bottom-title">个人风采</p>
+					<div class="swiper-container">
+						<div class="swiper-wrapper works">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+
+		<div class="btn-back"></div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var swiper, currentPage = 1;
+			$(function() {
+				lazyimg("images/backimg1.png");
+				getStudentWorks();
+				RedirectTimer(30000);
+				GetStudentInfo();
+			})
+			//学生信息
+			function GetStudentInfo(userId) {
+				var userId = $.getUrlParam("stuid");
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							$(".stuname ").html(result.data.studentName); //姓名
+							//头像
+							if (result.data.photo.length > 0) {
+								$(".photo").css("background-image", "url(" + webUrl + result.data.photo + ")");
+							} else {
+								$(".photo").css("background-image", "url(images/index/student_photo.png)");
+							}
+							if (result.data.Motto.length > 0) {
+								$(".motto").html('座右铭：' + result.data.Motto);
+							}
+							if (result.data.SelfIntroduction.length > 0) {
+								$(".profile").html(result.data.SelfIntroduction);
+							}
+							$('.position').html(result.data.ClassLeader);
+						}
+					}
+				});
+			}
+
+			//获取学生荣誉
+			function getStudentWorks() {
+				var userId = $.getUrlParam("stuid");
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getStudentFenCai&type=StudentInfo',
+					data: {
+						"id": userId,
+						pageSize: 10,
+						currentPageIndex: currentPage
+					},
+					success: function(msg) {
+						$(".works").html("");
+						if (msg.code) {
+							if (msg.data.length > 0) {
+								currentPage++;
+								//填充数据
+								$.each(msg.data, function(i, n) {
+									if (n.FilePath) {
+										var item = $(
+											'<li class="swiper-slide pic"><img  src="' + (
+												webUrl + n.FilePath) +
+											'" /><div style="text-align:center;display:block;margin-top: 10px">' +
+											n.Title + '</div></div>').appendTo('.works');
+									}
+								});
+								$('.works img').click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).attr("src")
+											}]
+										}
+									});
+								})
+							}
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

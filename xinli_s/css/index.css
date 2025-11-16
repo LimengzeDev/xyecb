@@ -1,0 +1,132 @@
+.content {
+	background-image: url('../images/index/index_bg.jpg');
+}
+
+.middle {
+	background-color: transparent;
+	margin-top: 0;
+}
+
+.left-up {
+	padding: 30px 35px;
+	height: 618px;
+	background: url('../images/index/index_bg1.png') center center no-repeat;
+}
+
+.left-up .img {
+	width: 100%;
+	height: 420px;
+	margin: auto;
+	margin-bottom: 20px;
+	background: url("../images/index/img_default.jpg") no-repeat center center;
+	background-size: cover;
+}
+
+.left-up .info {
+	height: 138px;
+	overflow: auto;
+	font-size: 26px;
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.left-down {
+	background: url('../images/index/index_bg2.png') no-repeat center center;
+	;
+	height: 310px;
+	margin-top: 20px;
+	padding: 50px 30px;
+}
+
+.left-down .swiper-slide {}
+
+.left-down .swiper-slide img {
+	width: 100%;
+	height: 205px;
+}
+
+.right-up {
+	background: url('../images/index/index_bg3.png') no-repeat center center;
+	height: 310px;
+	margin-top: 20px;
+	font-size: 30px;
+	padding: 60px 30px 0 30px;
+}
+
+.ComeNum {
+	display: inline-block;
+	width: 400px;
+	text-align: center;
+	vertical-align: top;
+	line-height: 40px;
+}
+
+.green {
+	color: #219E3B !important;
+}
+
+.TeaAttend {
+	width: calc(100% - 420px);
+	display: inline-block;
+}
+
+.TeaAttend>div {
+	display: inline-block;
+	line-height: 40px;
+	vertical-align: top;
+}
+
+.TeaNum {
+	margin: 0 20px;
+}
+
+.TeaName {
+	width: 350px;
+	white-space: normal;
+	word-wrap: break-word;
+	max-height: 82px;
+	overflow: auto;
+}
+
+.TeaName>span {
+	margin: 0 20px;
+	line-height: 1.2em;
+	color: #888888;
+	display: inline-block;
+}
+
+.today-title {
+	width: 218px;
+	height: 54px;
+	background: linear-gradient(-84deg, rgba(250, 204, 34, 1.00) 0%, #f88c00 100%);
+	border-radius: 27px;
+	margin: auto;
+	font-size: 30px;
+	line-height: 54px;
+	color: #fff;
+	text-align: center;
+	margin-bottom: 60px;
+}
+
+.right-down {
+	height: 310px;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	margin-top: 20px;
+	background: url('../images/index/index_bg4.png') no-repeat center center;
+}
+
+.right-down div {
+	width: 140px;
+	height: 200px;
+	text-align: center;
+	font-size: 30px;
+}
+
+.right-down div img {
+	margin: auto;
+	margin-bottom: 20px;
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html style="height: 100%;">
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+
+		<style>
+
+		</style>
+				<script src="js/config.js"></script>
+		<script src="js/faceHelper.js"></script>
+	</head>
+	<body style="height: 100%;margin: 0;position: relative;">
+		<script>
+			var w;
+			var first = null;
+			if (window.plus) {
+				plusReady();
+			} else {
+				console.log("无plus");
+				document.addEventListener('plusready', plusReady, false);
+			}
+
+			function clickButton1() {
+				console.log("点击关闭");
+			}
+
+			function clickButton() {
+				w.canBack(function(e) {
+					if (e.canBack) {
+						w.back();
+					}
+				})
+			}
+
+			function plusReady() {
+				console.log("plusReady");
+				var url_rule;
+				var urls = "https://www.sina.com.cn|12312|sina.com.cn"
+				urls = urls.split('|');
+				for (var i = 0; i < urls.length; i++) {
+					var host = getDomainFromUrl(urls[i]);
+					if (host && host.includes(".")) {
+						if (url_rule) {
+							url_rule = url_rule + "|(*" + host.replace('.', '\.') + "/.*)";
+						} else {
+							url_rule = "(*" + host.replace('.', '\.') + "/.*)";
+						}
+					}
+				}
+				w = plus.webview.create("https://www.sina.com.cn", '', {
+					'titleNView': {
+						style: 'transparent',
+						autoBackButton: true,
+						backButton: {
+							title: "后退"
+						},
+						buttons: [{
+							text: '关闭',
+							type: 'close',
+							float: 'right',
+							onclick: clickButton1
+						}]
+					},
+					subNViews: [{
+						id: 'subnview1',
+						styles: {
+							left: '90%',
+							bottom:'97px',
+							height: '113px',
+							width:'106px',
+							backgroundColor: 'rgba(255,255,255,0)'
+						},
+						tags: [{
+							tag: 'img',
+							id: 'font',
+							src:'theme3/images/attence.png'
+						}]
+					}]
+				});
+
+				w.show();
+				plus.key.addEventListener('backbutton', clickButton);
+				setTimeout(function() {
+					w.onloaded = () => {
+						// 拦截所有页面跳转，可使用参数拦截weibo.com域名之外的跳转（{mode:'allow',match:'.*weibo\.com/.*'}）
+						w.overrideUrlLoading({
+							mode: 'allow',
+							match: url_rule
+						}, function(e) {
+							console.log('************url: ' + e.url);
+						});
+					};
+				}, 1000); //如果是页面初始化调用时，需要延时一下 
+				var view = plus.nativeObj.View.getViewById('subnview1');
+				if (view) {
+					console.log("找到View");
+					plus.nativeUI.toast("再按一次退出模式", {
+						duration: 'short'
+					});
+					view.addEventListener("click", faceAttendce, false);
+				}else{
+					console.log("找不到View");
+				}
+
+			}
+
+			function faceAttendce() {
+				plus.faceHelper.FaceRecognitionExtend(url, placeId, 1, "", getUUID(), function() {
+					close();
+				}, function() {});
+			}
+
+			function getDomainFromUrl(strurl) {
+				// try{
+				// 	// 创建 URL 对象
+				// 	var parsedUrl = new URL(url);
+				// 	// 如果 hostname 以 "www." 开头，则去除它
+				// 	var domain = parsedUrl.hostname.startsWith("www.") ? parsedUrl.hostname.slice(4) : parsedUrl.hostname;
+				// 	// 返回域名
+				// 	return domain;
+				// }catch(e){
+				// 	return "";
+				// }
+				// 匹配域名的正则表达式，排除了开头的 "www."
+				var domainRegex = /(?:https?:\/\/)?(?:www\.)?([^\/]+)/;
+				// 从 URL 中提取域名
+				var matches = strurl.match(domainRegex);
+				// 返回匹配的域名
+				return matches && matches[1];
+
+			}
+		</script>
+	</body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<title>异常信息情况</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+	</head>
+	<style>
+		.loading {
+			position: fixed;
+			left: 48%;
+			top: 48%;
+		}
+
+		.content-c {
+			margin: 57px auto;
+			width: 1740px;
+			height: 860px;
+			background: rgba(17, 47, 44, 0.40);
+			border: 1px solid #0c5254;
+		}
+
+		.content-c .title {
+			height: 120px;
+			text-align: center;
+			line-height: 120px;
+		}
+
+		.content-c .type {
+			float: left;
+		}
+
+		#container {
+			width: 98%;
+			height: 700px;
+			margin: 0px auto;
+			text-align: center;
+			overflow: auto;
+		}
+
+		#container span {
+			line-height: 700px;
+		}
+
+		#container li {
+			float: left;
+			list-style: none;
+			width: 40%;
+			line-height: 84px;
+			margin: 0px 5%;
+			padding-left: 3%;
+			border-bottom: 1px dashed #57C3C6;
+			text-align: left;
+		}
+
+		li.report {
+			display: none;
+		}
+
+		.title span {
+			color: #fff;
+			padding: 2px;
+		}
+
+		.title span.current {
+			color: #57C3C6;
+			border-bottom: 2px solid #11fbe8;
+		}
+	</style>
+
+	<body class="default">
+		<div class="loading"><img src="images/loading.gif" /></div>
+		<div class="content" style="min-height: 1080px;">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/tongzhi.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="fl hera-title">
+					<span></span>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="content-c">
+				<div class="title"><span type='attent' class="current">考勤异常</span> / <span type='report'>上报异常</span>
+				</div>
+				<div id="container">
+
+				</div>
+			</div>
+			<div class="cb"></div>
+		</div>
+		</div>
+		<div class="btn-back">返回</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				ecbBind();
+				RedirectTimer(30000);
+				$(".title span").click(function() {
+					$(".title span").removeClass("current");
+					$(this).addClass("current");
+					var _type = $(this).attr("type");
+					if (_type == "attent") {
+						$("li.attent").show();
+						$("li.report").hide();
+					} else {
+						$("li.attent").hide();
+						$("li.report").show();
+					}
+				})
+			})
+
+			function ecbBind() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					dataType: 'json',
+					data: {
+						"action": "getWarning",
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$("#container").html(msg.data);
+						} else {
+							$("#container").html("<span>无数据</span>");
+						}
+					},
+					complete: function() {
+						$(".loading").hide();
+					}
+				});
+			}
+		</script>
+	</body>
+
+</html>

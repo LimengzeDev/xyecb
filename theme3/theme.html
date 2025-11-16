@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<!-- <link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" /> -->
+		<!-- <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" /> -->
+		 
+		<style>
+			.category {
+			    display: flex;
+			    justify-content: center;
+			}
+			
+			.category ul {
+			    list-style-type: none;
+			    margin: 30px;
+				margin-bottom: 60px;
+			    text-align: center;
+			    -webkit-user-select: none;
+			    display: flex;
+			}
+			
+			.category ul li {
+			    display: inline-block;
+			    width: 480px;
+			    cursor: pointer;
+			    font-size: 36px;
+			    line-height: 80px;
+			    border-top: 1px solid #fff;
+			    border-bottom: 1px solid #fff;
+			    margin-left: -2px;
+			}
+			
+			.category ul li:not(:last-child) {
+			    border-right: 1px solid #FFF;
+			}
+			
+			.category ul li:first-child {
+			    border-radius: 28px 0px 0px 28px;
+			    border-left: 1px solid #fff;
+			}
+			
+			.category ul li:last-child {
+			    border-radius: 0px 28px 28px 0px;
+			    border-right: 1px solid #fff;
+			}
+			
+			.category ul li.sel {
+			    background-color: #fff;
+			    color: #276852;
+			}
+			.theme>div{margin: 0 72px;display: inline-block;}
+			.background{width: 710px;height: 400px;border-radius: 20px;background-size: cover;}
+			.background .content{height: 100%;}
+			.theme .des{text-align: center;line-height: 80px;margin-top: 20px;}
+			/* 青春风默认主题 */
+			.theme1 .background{background: url(../images/theme/theme5.jpg) no-repeat center/cover;}
+			.theme1 .background .content{background: url(../images/theme/theme1_pre.png) no-repeat center/cover;}
+			/* 黑板风默认主题 */
+			.theme3 .background{background: url(../images/theme/theme32.jpg) no-repeat center/cover;}
+			.theme3 .background .content{background: url(../images/theme/theme3_pre.png) no-repeat center/cover;height: 100%;}
+			.sel_txt{display: none;}
+			.sel .sel_txt{display:inline-block;color: #7FCDB2;}
+			.sel .background{box-shadow: 6px 6px 15px #fff;}
+			/* 背景图选择 */
+			.backimg>div{float: left;width: 50%;}
+			.backimg .background{margin: 120px auto}
+			.backimg .background .content{background: url(../images/theme/theme3_pre.png) no-repeat center/cover;}
+			.img_list{height: 655px;overflow: auto;}
+			.img_list li{display: inline-block;width: 44%;margin-right: 45px;margin-bottom: 30px;position: relative;}
+			.img_list li img{width: 100%;border-radius: 20px;}
+			.img_list li .img_des{text-align: center;line-height: 40px;} 
+			.img_list li.sel:after {
+				content: '';
+				position: absolute;
+				bottom: 52px;
+				    right: 15px;
+				    width: 58px;
+				    height: 58px;
+				background-size: contain;
+				background: url(../images/selected.png) no-repeat;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bbcr2">
+				<div class="category">
+					<ul>
+						<li id="theme" class="sel">主题</li>
+						<li id="backimg">背景</li>
+					</ul>
+				</div>
+				<div class="theme">
+					<div class="theme1" theme="theme15">
+						<div class="background">
+							<div class="content">
+
+							</div>
+						</div>
+						<div class="des">
+							青春风<span class="sel_txt">（当前主题）</span>
+						</div>
+					</div>
+					<div class="theme3" theme="theme32">
+						<div class="background">
+							<div class="content">
+
+							</div>
+						</div>
+						<div class="des">
+							黑板风<span class="sel_txt">（当前主题）</span>
+						</div>
+					</div>
+				</div>
+				<div class="backimg" style="display: none;">
+					<div>
+						<div class="background">
+							<div class="content">
+
+							</div>
+						</div>
+					</div>
+					<div>
+						<ul class="img_list">
+							<li theme="theme30">
+								<img src='../images/theme/theme0.jpg' />
+								<div class="img_des">中秋</div>
+							</li>
+							<li theme="theme31">
+								<img src='../images/theme/theme1.jpg' />
+								<div class="img_des">香芋</div>
+							</li>
+							<li theme="theme32">
+								<img src='../images/theme/theme32.jpg' />
+								<div class="img_des">甜橙</div>
+							</li>
+							<li theme="theme33">
+								<img src='../images/theme/theme3.jpg' />
+								<div class="img_des">春雨</div>
+							</li>
+							<li theme="theme34">
+								<img src='../images/theme/theme4.jpg' />
+								<div class="img_des">端午</div>
+							</li>
+							<li theme="theme35">
+								<img src='../images/theme/theme5.jpg' />
+								<div class="img_des">青春</div>
+							</li>
+							<li theme="theme36">
+								<img src='../images/theme/theme6.jpg' />
+								<div class="img_des">秋日</div>
+							</li>
+							<li theme="theme37">
+								<img src='../images/theme/theme7.jpg' />
+								<div class="img_des">沙滩</div>
+							</li>
+							<li theme="theme38">
+								<img src='../images/theme/theme38.jpg' />
+								<div class="img_des">荒漠</div>
+							</li>
+							<li theme="theme39">
+								<img src='../images/theme/theme9.jpg' />
+								<div class="img_des">冬日</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="btn-back" url='system.html'></div>
+			<script src="../js/jquery-1.11.3.min.js"></script>
+			 <script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+			
+			<script src="../js/config.js"></script>
+			<script src="js/Common.js"></script>
+			 <script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+			<script src="../js/layer/layer.js"></script>
+			<script type="text/javascript" charset="utf-8">
+				var plus = window.plus || parent.window.plus || parent.parent.window.plus;
+
+ 
+				var theme = localStorage.getItem("theme");
+
+				$(function(){
+					RedirectTimer(30000);
+					getTheme();
+				})
+
+				function getTheme() {
+					// 默认主题选中
+					var li = $(".img_list li[theme='" + theme + "']");
+					if (li.length > 0) {
+						$(li[0]).addClass('sel');
+						$('.backimg .background').css("background-image", "url('" + $(li[0]).find('img').attr("src") + "')");
+					}
+					// 默认背景选中
+					$(".theme>div").each(function() {
+						if (theme.indexOf(this.className) > -1) {
+							$(this).addClass('sel');
+						}
+					})
+					//切换功能
+					$('.category li').click(function() {
+						if (!$(this).hasClass('sel')) {
+							$(this).siblings().removeClass('sel');
+							$(this).addClass('sel');
+							$('.category').siblings().hide();
+							$('.' + this.id).show();
+						}
+					})
+					//选择主题
+					$(".theme>div:not(.sel)").click(function() {
+						theme = $(this).attr("theme");
+						layer.confirm('是否切换主题？', {
+							icon: 3,
+							title: false,
+							closeBtn: 0,
+							btn: ['确定', '取消'],
+							area: ['430px', '130px']
+						}, function(index) {
+							localStorage.setItem("theme", theme);
+							window.parent.ChangeTheme(true);
+						});
+					})
+					//选择背景
+					$('.img_list li').click(function() {
+						theme = localStorage.getItem("theme");
+						if (theme != $(this).attr("theme")) {
+							theme = $(this).attr("theme");
+							localStorage.setItem("theme", theme);
+							$(this).siblings().removeClass();
+							$(this).addClass('sel');
+							$('.backimg .background').css("background-image", "url('" + $(this).find('img').attr("src") + "')");
+							window.parent.ChangeTheme();
+						}
+					})
+				}
+				 
+			</script>
+	</body>
+</html>

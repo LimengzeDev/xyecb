@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>学生到校考勤统计</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			/*考勤 begin*/
+			html {
+				color: #FDFDFD;
+			}
+			
+			/*标题*/
+			.attendance-title {
+				text-align: center;
+				height: 90px;
+				position: relative;
+			}
+			.attendance-title span {
+				line-height: 90px;
+				font-size: 36px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				color: rgba(255, 255, 255, 1);
+			}
+			.attendance-title-bg{
+			    width: 100%;
+			    height: 100%;
+			    position: absolute;
+			    left: 0;
+			    top: 0;
+			}
+			/*头部*/
+			.attendance-date ul {
+				overflow: hidden;
+			}
+
+			.attendance-date ul li {
+				float: left;
+				font-size: 26px;
+				width: 194.5px;
+				height: 90px;
+				text-align: center;
+				border-bottom: 1px solid rgba(225, 225, 225, 0.2);
+			}
+
+			.attendance-date ul li.blg1 {
+				background: rgba(255, 255, 255, 0.3);
+				border-radius: 8px;
+			}
+
+			.attendance-date ul li.date {
+				font-size: 20px;
+				line-height: 40px;
+			}
+
+			.attendance-date ul li.date .week {
+				font-size: 26px;
+				line-height: 45px;
+				color: #FDC20C;
+				display: block;
+			}
+
+			.timetable ul li.date {
+				padding: 15px 43px;
+			}
+			/*上下周*/
+			#back-btn,
+			#next-btn {
+				line-height: 90px;
+				width: 185px;
+			}
+
+			#next-btn {
+				border-right: 0px solid #b1b1b1;
+			}
+
+			#back-btn span,
+			#next-btn span {
+				padding: 16px 20px;
+				color:rgba(255, 255, 255, 1);
+				border-radius: 5px;
+			}
+			/*考勤 begin*/
+			.attendance-content {
+				height: 647px;
+				overflow-y: auto;
+				font-weight: 400;
+			}
+
+
+
+			/*考勤 end*/
+			table {
+				border-collapse: collapse;
+				margin: 10px;
+				width: 100%;
+			}
+
+			table td {
+				padding: 10px;
+				border: 1px solid #fff;
+				vertical-align: middle;
+			}
+
+			table td.stage {
+				text-align: center;
+				width: 70px;
+			}
+
+			table td.user div {
+				display: inline-block;
+				margin: 5px 10px;
+			}
+
+			table td.title {
+				white-space: nowrap;
+				width: 145px;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							<script src="../js/layer/layer.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var tableMsg = "";
+
+
+
+			$(function(){
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+
+				Attendance();
+				//日期点击事件
+				$(".attendance-date ul li[week]").click(function() {
+					if (!$(this).hasClass("blg1")) {
+						$(this).siblings().removeClass("blg1");
+						$(this).addClass("blg1");
+						//获取考勤
+						getStuSchoolAttendance($(this).attr("date"));
+					}
+				});
+			})
+			var now = new Date();
+			//我的考勤
+			function Attendance() {
+				getWeek(now, 0);
+				$("#back-btn").click(function() {
+					var li = $(".attendance-date ul").find("li[week='1']");
+					getWeek(new Date(li.attr("date")), -7);
+				});
+				$("#next-btn").click(function() {
+					var end = $(".attendance-date ul").find("li[week='0']").attr("date");
+					if (new Date(end) >= now) {
+						layer.msg("不可超过当前周次");
+					} else {
+						var li = $(".attendance-date ul").find("li[week='1']");
+						getWeek(new Date(li.attr("date")), 7);
+					}
+				});
+			}
+
+			//获取每周日期
+			function getWeek(date, num) {
+				var nowDayOfWeek = date.getDay() || 7; //本周的第几天
+				var nowDay = date.getDate(); //当前日
+				var nowMonth = date.getMonth();
+				var nowYear = date.getYear(); //当前年
+				nowYear += (nowYear < 2000) ? 1900 : 0; //
+				//本周开始时间
+				var weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + num);
+				//是否当天
+				var isNow = false;
+				for (var i = 0; i < 7; i++) {
+					var day = new Date(weekStartDate.setDate(weekStartDate.getDate() + 1));
+					var li = $(".attendance-date ul").find("li[week='" + day.getDay() + "']");
+					li.find("div").html(day.Format("yyyy-MM-dd"));
+					li.attr("date", day.Format("yyyy-MM-dd"));
+					if (now.Format("yyyy-MM-dd") == li.attr("date")) {
+						li.addClass("blg1").siblings().removeClass("blg1");
+						getStuSchoolAttendance(li.attr("date"));
+						isNow = true;
+					}
+				}
+				//获取每周第一天和最后一天
+				var start = $(".attendance-date ul").find("li[week='1']").attr("date");
+				var end = $(".attendance-date ul").find("li[week='0']").attr("date");
+				//不存在当前天,默认星期一
+				if (!isNow) {
+					li = $(".middle-attence-title ul").find("li[week='1']");
+					li.addClass("blg1").siblings().removeClass("blg1");
+					getStuSchoolAttendance(li.attr("date"));
+				}
+			}
+
+			//考勤
+			function getStuSchoolAttendance(date) {
+				$('.attendance-content').html('');
+				setAjaxLoading();
+				var ajaxurl = "";
+				ajaxurl = url + '/api/ecb/api.ashx?action=getStudentSchoolAttendance&type=Attendance';
+				$.ajax({
+					type: "get",
+					url: ajaxurl,
+					data: {
+						"id": classid,
+						"date": date
+					},
+					dataType: "json",
+					cache: false,
+					success: function(msg) {
+						if (msg && msg.code) {
+							var table = $("<table></table>")
+							$(msg.data).each(function(n, item) {
+								var tr_lack = $("<tr><td class='stage' rowspan='3' >" + item.Name +
+									"</td><td class='title'>缺卡</td><td class='user'></td></tr>");
+								var tr_late = $("<tr><td class='title'>迟到</td><td class='user'></td></tr>");
+								var tr_leave = $("<tr><td class='title'>请假</td><td class='user'></td></tr>");
+								var lackNum = 0,
+									lateNum = 0,
+									LeaveNum = 0;
+								$(item.lstUser).each(function(i, user) {
+									switch (user.KQStatus) {
+										case 4: //请假
+											tr_leave.find(".user").append("<div>" + user
+												.StudentName + "</div>");
+											LeaveNum++;
+											break;
+										case 3: //缺卡
+											tr_lack.find(".user").append("<div>" + user.StudentName +
+												"</div>");
+											lackNum++;
+											break;
+										case 2: //迟到
+											tr_late.find(".user").append("<div>" + user.StudentName +
+												"</div>");
+											lateNum++;
+											break;
+									}
+								})
+								tr_leave.find(".title").html("请假(" + LeaveNum + "人)");
+								tr_late.find(".title").html("迟到(" + lateNum + "人)");
+								tr_lack.find(".title").html("缺卡(" + lackNum + "人)");
+								table.append(tr_lack).append(tr_late).append(tr_leave);
+							})
+							$('.attendance-content').append(table);
+						}
+					}
+				});
+			}
+
+			 
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="attendance pr bbcr1">
+					<div class="attendance-title">
+						<div class="attendance-title-bg"></div>
+						<span>学生到校考勤</span>
+					</div>
+					<div class="attendance-date">
+						<ul>
+							<li id="back-btn">
+								<span>上一周</span>
+							</li>
+							<li week="1" class="date">
+								<span class="week">星期一</span>
+								<div></div>
+							</li>
+							<li week="2" class="date">
+								<span class="week">星期二</span>
+								<div></div>
+							</li>
+							<li week="3" class="date">
+								<span class="week">星期三</span>
+								<div></div>
+							</li>
+							<li week="4" class="date">
+								<span class="week">星期四</span>
+								<div></div>
+							</li>
+							<li week="5" class="date">
+								<span class="week">星期五</span>
+								<div></div>
+							</li>
+							<li week="6" class="date">
+								<span class="week">星期六</span>
+								<div></div>
+							</li>
+							<li week="0" class="date">
+								<span class="week">星期日</span>
+								<div></div>
+							</li>
+							<li id="next-btn">
+								<span>下一周</span>
+							</li>
+						</ul>
+					</div>
+					<!--到校考勤-->
+					<div class="attendance-content scrollbar"></div>
+				</div>
+			</div>
+			<div class="btn-back">
+				返回上一级
+				<div class="back-img"></div>
+			</div>
+		</div>
+	</body>
+
+</html>

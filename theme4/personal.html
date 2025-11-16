@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>-->
+		<style>
+			.foot {
+				width: 1050px;
+			}
+
+			.middle {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+			}
+
+			.card_tips {
+				font-size: 40px;
+			}
+
+			/*扫码/帐号*/
+
+			.username {
+				margin: auto;
+				color: #fff;
+			}
+
+			.login_area .icon-user,
+			.login_area .icon-key {
+				background-image: url(images/user_1.png);
+				background-size: 100% 100%;
+				background-position: center;
+				background-repeat: no-repeat;
+				display: inline-block;
+				width: 50px;
+				height: 50px;
+				margin-top: 10px;
+				margin-right: 10px;
+			}
+
+			.login_area .icon-key {
+				background-image: url(images/key_1.png);
+				background-size: 85% 100%;
+			}
+
+			.login_area .UserName input,
+			.password input {
+				width: 500px;
+				height: 80px;
+				border: 1px solid rgba(255, 255, 255, 1);
+				border-radius: 10px;
+				vertical-align: top;
+				font-size: 30px;
+				background: transparent;
+				padding: 24px;
+				color: #fff;
+			}
+
+			input::-webkit-input-placeholder {
+				color: #fff;
+			}
+
+			.login_area li {
+				margin-top: 30px;
+			}
+
+			.login_area #btnLogin {
+				width: 100%;
+				height: 80px;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 10px;
+				text-align: center;
+				color: #17533F;
+				font-size: 40px;
+				margin-top: 30px;
+				border: 0;
+			}
+
+			input,
+			button {
+				border: 0;
+				outline-color: transparent;
+			}
+
+			.tips {
+				padding-top: 20px;
+			}
+
+			.scan_area {
+				margin-top: 30px;
+			}
+
+			.scan_area ul {}
+
+			.scan_area ul li {
+				list-style: none;
+				padding: 6px 0;
+			}
+
+			#qrcode {
+				text-align: center;
+			}
+
+			#qrcode img {
+				display: block;
+				padding: 10px;
+				background-color: #fff;
+				border: none;
+				margin: auto;
+			}
+
+			.scan-success {
+				display: none;
+			}
+
+			.appLogin-scanSuc {
+				margin: 0 auto;
+				width: 300px;
+				height: 210px;
+				background: url("../images/applogin_scansuc.png") no-repeat;
+				background-size: 100% 100%;
+			}
+
+			.success {
+				color: #6ff737;
+				font-weight: bold;
+				padding: 20px 0;
+				font-size: 40px;
+			}
+
+			.return {
+				color: #C3F8E6;
+				font-size: 36px;
+				padding: 20px 0;
+			}
+
+			.return span {
+				cursor: pointer;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="username">
+					<div class="login_area">
+						<ul>
+							<li class="UserName">
+								<span class="icon-user"></span>
+								<input id="txtUserName" name="txtUserName" type="text" placeholder="请输入用户名" />
+							</li>
+							<li class="password">
+								<span class="icon-key"></span>
+								<input id="txtPwd" name="txtPwd" type="password" placeholder="请输入密码" />
+							</li>
+							<li>
+								<input id="btnLogin" type="button" value="账号登录 " />
+							</li>
+						</ul>
+					</div>
+					<!--扫码登录-->
+					<div class="scan_area">
+						<ul class="qrcode-success">
+							<li class="qr-content">
+								<div id="qrcode"></div>
+							</li>
+							<li></li>
+						</ul>
+						<div class="scan-success">
+							<div class="appLogin-scanSuc" id="appLoginScanSuc"></div>
+							<div class="success">扫码成功，请在手机上确认登录</div>
+							<div class="return"><span>返回重新扫码</span></div>
+						</div>
+					</div>
+					<div class="card_tips">也可在下方刷卡登录！</div>
+				</div>
+
+			</div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a href="personal.html" class="sel">
+								我的
+							</a>
+						</td>
+						<td>
+							<a href="index.html">
+								首页
+							</a>
+						</td>
+						<td>
+							<a href="class.html">
+								班级
+							</a>
+						</td>
+						<td>
+							<a href="classtable.html">
+								课程
+							</a>
+						</td>
+						<td>
+							<a href="honer.html">
+								荣誉墙
+							</a>
+						</td>
+						<td>
+							<a href="classactivity.html">
+								风采
+							</a>
+						</td>
+						<td>
+							<a href="school.html">
+								校园
+							</a>
+						</td>
+						<td>
+							<a href="system.html">
+								设置
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/readCardNo.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/qrcode.min.js"></script>
+		<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var qrcode; //二维码对象
+			var sid; //二维码唯一标识
+			var expires; //二维码有幸有效时间(时间戳)
+			var seconds = 60000; //过期时间秒
+			var isExpire = true; //是否过期
+			var scanTimeout;
+			var scanInterval;
+			$(function() {
+				// SwipeCard("1055801015");  //学生
+				//SwipeCard("1204163863");    //教师
+				CreateQRcode();
+				RedirectTimer(30000);
+				if (plus) {
+					//刷卡事件
+					plus.serialport.ReadCardNo(function(result) {
+						SwipeCard(result);
+					}, function(result) {
+						layer.msg('刷卡出现未知错误!')
+					});
+				}
+
+				//教师
+				// if (localStorage.getItem("userId") && localStorage.getItem("userType") == "tea") {
+				// 	window.location.href = "teainfo.html";
+				// 	return;
+				// } else if (localStorage.getItem("userId") && localStorage.getItem("userType") == "stu") {
+				// 	window.location.href = "stuinfo.html";
+				// 	return;
+				// } else if (localStorage.getItem("userId") && localStorage.getItem("userType") == "admin") {
+				// 	window.location.href = "system.html";
+				// 	return;
+				// }
+				//返回重新扫码
+				$(".return span").click(function() {
+					clearInterval(scanInterval);
+					clearTimeout(scanTimeout);
+					$(".scan-success").hide();
+					$(".qrcode-success").show();
+					//清除垃圾数据
+					ClearScan();
+					//生成二维码
+					CreateQRcode();
+				})
+				$('#btnLogin').click(function() {
+					var username = $('#txtUserName').val();
+					var pwd = $('#txtPwd').val();
+					if (username == "" || pwd == "") {
+						layer.msg("帐号密码不能为空");
+						//						$('.facemsg').removeClass('success').html('帐号密码不能为空');
+						return;
+					}
+					SwipeCard(username + '|' + pwd);
+				})
+				//SwipeCard("32451267"); //学生
+				//SwipeCard("399971696"); //教师
+				$(".content").show();
+			})
+			//刷卡
+			function SwipeCard(no) {
+				//刷卡事件
+				//				plus.serialport.ReadCardNo(function(result) {
+				//					SwipeCard(result);
+				//				}, function(result) {
+				//					layer.msg('刷卡出现未知错误!')
+				//				});
+				var CurrentCard = localStorage.getItem("cardNo");
+				if (CurrentCard && CurrentCard == no) {
+					return;
+				}
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=UserInfo",
+					data: {
+						"action": "getUserByICCard",
+						"no": no,
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							//学生
+							if (msg.data.Type == "stu") {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("userType", "stu");
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								localStorage.setItem("loginTime", new Date());
+								localStorage.setItem("classId_stu", msg.data.ClassId);
+								window.location.href = "stuinfo.html?code=1";
+							}
+							//教师
+							else if (msg.data.Type == "tea") {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("userType", "tea");
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("loginTime", new Date());
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								window.location.href = "teainfo.html?code=1";
+							}
+							//管理员
+							else if (msg.data.IsAdmin) {
+								localStorage.setItem("userId", msg.data.UserId);
+								localStorage.setItem("userType", "admin");
+								localStorage.setItem("cardNo", no);
+								localStorage.setItem("isAdmin", msg.data.IsAdmin);
+								localStorage.setItem("loginTime", new Date());
+								window.location.href = "system.html?code=1";
+							} else {
+								layer.msg(msg.msg);
+							}
+
+						} else {
+							layer.msg(msg.msg);
+						}
+					}
+				});
+
+			}
+			// 生成二维码
+			function CreateQRcode() {
+				isExpire = false;
+				sid = $.getGuid();
+				expires = (new Date()).getTime(); //获取当前时间戳
+				expires += seconds; //过期时间
+
+				if (qrcode == undefined) {
+					qrcode = new QRCode(document.getElementById("qrcode"), {
+						width: 250,
+						height: 250,
+						colorDark: '#000000',
+						colorLight: '#ffffff',
+						correctLevel: QRCode.CorrectLevel.H
+					});
+
+				}
+				qrcode.makeCode(webUrl + "/QRcodeCheck.html?type=login&sid=" + sid + "&expires=" + expires);
+				//60秒二维码过期
+				scanTimeout = setTimeout(CreateQRcode, seconds);
+				//sid保存本地
+				//$.cookie('qr_sid', sid, { path: '/' });
+
+				//检测扫码情况，3秒一次
+				scanInterval = self.setInterval(ScanCheck, 3000);
+			}
+
+			//检测扫码情况
+			function ScanCheck() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/qrcodescan.ashx?action=GetScan",
+					data: datas,
+					dataType: "json",
+					async: true,
+					success: function(msg) {
+						if (msg.code == 201) {
+							//扫码成功
+							$(".scan-success").show();
+							$(".qrcode-success").hide();
+						} else if (msg.code == 202) {
+							//确认成功
+							clearInterval(scanInterval);
+							clearTimeout(scanTimeout);
+							//扫码登录
+							SwipeCard(msg.msg);
+						} else {
+
+						}
+					},
+					error: function(msg) {}
+				});
+			} //清除垃圾数据
+			function ClearScan() {
+				var datas = "sid=" + sid;
+				$.ajax({
+					type: "post",
+					url: url + "/api/ecb/qrcodescan.ashx?action=ClearScan",
+					data: datas,
+					dataType: "json",
+					async: false,
+					success: function(msg) {},
+					error: function(msg) {}
+				});
+			}
+		</script>
+	</body>
+
+</html>

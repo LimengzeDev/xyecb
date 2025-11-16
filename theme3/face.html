@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../css/common.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<style>
+			body {
+				padding: 0;
+				background: #454545;
+				height: 100%;
+			}
+
+			body>div {
+				height: 100%;
+			}
+
+			#canvas {
+				margin: auto;
+				background-color: #454545;
+				transform: rotateY(180deg);
+			}
+
+			.face_outline {
+				background: url(../images/face_outline.png) center center no-repeat;
+				height: 100%;
+				position: absolute;
+				width: 543px;
+				height: 719px;
+				left: 647px;
+				top: 146px;
+			}
+#msg{
+	position: absolute;
+	bottom: 40px;
+	left: 650px;
+	background-color: rgba(0,0,0,.5);
+	color: #fff;
+	line-height: 26px;
+	font-size: 26px;
+}
+
+			.btn_area {
+				position: absolute;
+				bottom: 40px;
+				right: 120px;
+				display: flex;
+				flex-wrap: nowrap;
+				justify-content: center;
+			}
+
+			.btn {
+				width: 128px;
+				height: 61px;
+				line-height: 61px;
+				border-radius: 10px;
+				color: #fff;
+				margin: 0 17px;
+				
+			}
+		</style>
+		<script type="text/javascript" charset="utf-8">
+		var aVideo; //摄像头对象
+			var aCanvas; //画布对象
+			var ctx; //画布context
+			$(function() {
+				getCamara();
+				GetStudentInfo();
+				//拍照
+				$('.btn_takePic').click(function() {
+					TakePic();
+					Detect();
+				})
+				$('.btn_redo').click(function() {
+					$('.photo_area').toggle();
+					$('.video_area').toggle();
+				})
+				$('.btn_back').click(function() {
+					redirect('facelist.html');
+				})
+			})
+
+			//人脸检测
+			function Detect() {
+				var bdata = aCanvas.toDataURL("image/png");
+				var base64 = bdata.split(',')[1]; //照片压缩成base64位数据
+				$.post(url + '/api/face.ashx?action=Detect', {
+					"face": base64,
+					"face_field": "age,quality"
+				}, function(data) {
+					_msg = "保持手机平稳";
+					if (data.error_code == "0" && data.result.face_num > 0) {
+						var quality = data.result.face_list[0].quality;
+						// console.log(JSON.stringify(quality))
+						// console.log(quality.occlusion.mouth)
+						// 判断下照片质量
+						if (quality.blur >= 0.7) {
+							_msg = "照片不够清晰，请重新拍照或者选择新的照片！";
+						} else if (quality.completeness == 0) {
+							_msg = "提供的照片应包含完整人脸！";
+						} else if (quality.illumination < 40) {
+							_msg = "照片光线不充足！";
+						} else if (quality.occlusion.left_eye > 0.6) {
+							_msg = "左眼被遮挡！";
+						} else if (quality.occlusion.right_eye > 0.6) {
+							_msg = "右眼被遮挡！";
+						} else if (quality.occlusion.nose > 0.7) {
+							_msg = "鼻子被遮挡！";
+						} else if (quality.occlusion.mouth > 0.7) {
+							_msg = "嘴巴被遮挡！";
+						} else if (quality.occlusion.left_cheek >= 0.7) {
+							_msg = "左脸颊被遮挡！";
+						} else if (quality.occlusion.right_cheek >= 0.7) {
+							_msg = "右脸颊被遮挡！";
+						} else if (quality.occlusion.chin_contour >= 0.58) {
+							_msg = "下巴被遮挡！";
+						} else {
+							//调用录入人脸接口
+							// UserAdd(base64);
+							return;
+						}
+					} else {
+						_msg = data.error_msg;
+						if (data.error_code == "222202") {
+							_msg = "未检测到人脸！";
+						} else if (data.error_code == "222203") {
+							_msg = "无法解析人脸，请检查图片质量！";
+						}
+					}
+					$("#msg").html(_msg);
+				}, 'json');
+			}
+			
+			//学生信息
+			function GetStudentInfo() {
+				var userId = $.getUrlParam("stuid");
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							$(".stuname ").html(result.data.studentName); //姓名
+						}
+					}
+				});
+			}
+
+			function getCamara() {
+				aVideo = document.getElementById('video');
+				aCanvas = document.getElementById('canvas');
+				ctx = aCanvas.getContext('2d');
+
+				navigator.getUserMedia = navigator.getUserMedia ||
+					navigator.webkitGetUserMedia ||
+					navigator.mozGetUserMedia ||
+					navigator.msGetUserMedia; //获取媒体对象（这里指摄像头）
+				navigator.getUserMedia({
+					video: true
+				}, gotStream, noStream); //参数1获取用户打开权限；参数二成功打开后调用，并传一个视频流对象，参数三打开失败后调用，传错误信息
+			}
+
+			function gotStream(stream) {
+				try {
+					video.src = window.URL.createObjectURL(stream);
+				} catch (error) {
+					video.srcObject = stream;
+				}
+				video.onerror = function() {
+					stream.stop();
+				};
+				stream.onended = noStream;
+				video.onloadedmetadata = function() {
+
+				};
+			}
+
+			function noStream(err) {}
+
+			function TakePic() {
+				ctx.clearRect(0,0, 1920, 1080);
+				ctx.drawImage(aVideo, 170, 0, 270, 640,740, 100,540,1080); //将获取视频绘制在画布上
+				$('.photo_area').toggle();
+				$('.video_area').toggle();
+			};
+		</script>
+	</head>
+	<body>
+		<div class="video_area">
+			<video id="video" autoplay playsinline width="1920px" height="1080px" style="object-fit:fill;transform: rotateY(180deg)"></video>
+			<div class="face_outline"></div>
+			
+			<div class="btn_area">
+				<div class="btn_takePic btn" style="background: #00a0e9;">拍照</div>
+				<div class="btn_back btn" style="background: #2a8f50;">返回</div>
+			</div>
+		</div>
+		<div class="photo_area" style="display: none;">
+			<canvas id="canvas" width="1920px" height="1080px" ></canvas>
+			<div id="msg"></div>
+			<div class="btn_area">
+				<div class="btn_upload btn" style="background: #00a0e9;">上传</div>
+				<div class="btn_redo btn" style="background: #ff5a5a;">重拍</div>
+				<div class="btn_back btn" style="background: #2a8f50;">返回</div>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<style>
+			/*中部样式 begin*/
+			.middle {
+				color: #000;
+			}
+
+			.middle-title {
+				display: inline-block;
+				width: 1800px;
+				height: 80px;
+				border-top-left-radius: 5px;
+				border-top-right-radius: 5px;
+				font-size: 36px;
+				font-weight: bold;	
+				line-height: 230%;
+			}
+
+			.div-newslist {
+				margin: 0 68px;
+				height: 630px;
+				border-bottom-left-radius: 5px;
+				border-bottom-right-radius: 5px;
+				padding-top: 15px;
+				padding-bottom: 35px;
+				overflow: auto;
+			}
+
+			.div-newslist ul {
+				padding: 0;
+				margin: 0;
+				list-style-type: none;
+			}
+
+			.div-newslist ul li {
+				list-style-type: none;
+				float: left;
+				width: 50%;
+				display: inline-block;
+				padding-bottom: 50px;
+				border-bottom: 1px solid #dcdcdc;
+				margin-top: 30px;
+			}
+
+			.div-newslist .tab-news {
+				margin: auto;
+				margin-top: 28px;
+				width: 763px;
+				table-layout: fixed;
+				border-bottom: 1px solid #ffffff;
+			}
+
+			.div-newslist .topnews_img {
+				padding-right: 25px;
+				box-sizing: content-box;
+			}
+
+			.div-newslist .topnews_img div {
+				box-shadow: 1px 1px 11px 1px #333;
+				background: no-repeat;
+				background-size: 100% 100%;
+				width: 260px;
+				height: 180px;
+				display: inline-block;
+			}
+
+			.div-newslist .news_title {
+				line-height: 50px;
+				font-size: 28px;
+				overflow: hidden;
+				white-space: nowrap;
+				word-break: break-all;
+				text-overflow: ellipsis;
+				color: #087615;
+			}
+
+			.div-newslist .news_content {
+				line-height: 40px;
+				letter-spacing: 1.4px;
+				font-size: 24px;
+				word-wrap: break-word;
+				word-break: break-all;
+				white-space: normal;
+				padding: 5px 4px 0 4px;
+				height: 120px;
+				overflow: hidden;
+			}
+
+			.layui-flow-more {
+				display: none;
+			}
+
+			/*中部样式 end*/
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="title">名人故事<div class="btn-title-back">返回</div>
+				</div>
+				<div class="div-newslist scrollbar">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="clone">
+				<table class="tab-news" style="display:none;">
+					<tr>
+						<td rowspan="2" class="topnews_img" style="width:260px; height:180px;">
+							<div></div>
+						</td>
+						<td class="news_title"></td>
+					</tr>
+					<tr>
+						<td style="vertical-align: top;">
+							<div class="news_content"></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/sweet-alert/sweet-alert.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				RedirectTimer(30000);
+				ValidateLogin();
+				layui.use(['flow', 'layer'], function() {
+					var flow = layui.flow;
+					layer = layui.layer;
+					flow.load({
+						elem: '.div-newslist', //流加载容器
+						end: ' ',
+						scrollElem: '.div-newslist',
+						done: function(page, next) { //执行下一页的回调
+							GetTopNew(page, next);
+						}
+					});
+				});
+			})
+
+			//获取新闻
+			function GetTopNew(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					data: {
+						"action": "getXinLiNews",
+						"columnId": columnId,
+						"pageSize": 6,
+						"currentPageIndex": page,
+						"callname": "minrengushi",
+						"IsShowECB": 2
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//$(".middle-middle-top").empty();
+							$(msg.data).each(function() {
+								var content = this.Content.stripHTML();
+								if (content.length > 90) {
+									content = content.substring(0, 90) + "...";
+								}
+								var li = $("<li>").append($(".clone table").clone().show());
+								li.find(" .news_title").html(this.Title);
+								li.find(".news_content").html(content);
+								li.find(" .news_time").html("发布于： " + new Date(this.AddTime).Format(
+									"yyyy-MM-dd HH:mm"));
+								li.find(".topnews_img div").css("background-image", "url(" + (webUrl + this
+									.ImgUrl) + ")");
+								li.find("table").attr("nid", this.Id);
+								$(".div-newslist ul").append(li);
+							})
+							$(".div-newslist ul").append("<div class='cb'></div>");
+							$(".div-newslist ul li table").click(function() {
+								openWindow(layer, "famous.html?id=" + $(this).attr("nid"));
+							})
+
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if (page < msg.pageCount) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

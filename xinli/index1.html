@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<!--<link href="../js/layui/css/layui.css" rel="stylesheet" />-->
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		 
+		<style>
+			.RoomName {
+				font-weight: 700;
+				font-size: 240px;
+				text-align: center;
+				letter-spacing: 8px;
+				padding-top: 260px;
+				color: #2E922C;
+				text-shadow: 6px 6px 10px rgba(27,53,16,0.64);
+				font-family: sans-serif !important;
+			}
+			.middle{background-color: #f3ffee;}
+		</style>
+	</head>
+
+	<body class="container-fluid">
+		<div class="content">
+			<div class="head">
+				<div class="head-class fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" src="" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="middle row">
+				<div class="RoomName">
+					功能室
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		 <script src="../js/mui.min.js"></script>
+		 <script src="../js/baguetteBox/baguetteBox.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		 <script src="../js/xueyunApi.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/Update.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var timeout;
+			$(function(){
+				mui.init({
+					gestureConfig: {
+						longtap: true,
+						hold: true,
+						release: true,
+						drag: true,
+					}
+				});
+
+				document.querySelector('.content').addEventListener('hold', function(event) {
+					if (event.target == this) {
+						clearTimeout(timeout);
+						timeout = setTimeout(function() {
+							redirect("system.html");
+						}, 5000);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('release', function(event) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+				}, false);
+				document.querySelector('.content').addEventListener('drag', function(event) {
+					if (Math.abs(event.detail.deltaY) > 50 || Math.abs(event.detail.deltaX) > 50) {
+						if (timeout) {
+							clearTimeout(timeout);
+						}
+					}
+				}, false);
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getFunctionRoomInfo&type=ClassInfo',
+					data: {
+						"id": placeId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.RoomName').html(msg.data.RoomName);
+							if(msg.data.RoomName.length>7){
+								$(".RoomName").css("font-size","160px");
+							}
+						}
+					}
+				});
+			})
+			 
+		</script>
+	</body>
+
+</html>

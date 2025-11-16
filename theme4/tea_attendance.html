@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>教师考勤</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<style>
+			/*考勤 begin*/
+			
+			html {
+				color: #FDFDFD;
+			}
+			
+			.attendance {
+				width: 1080px;
+				overflow-x: auto;
+				overflow-y: auto;
+				height: 1400px;
+			}
+			/*标题*/
+			
+			.attendance-title {
+				text-align: center;
+				height: 90px;
+				position: relative;
+			}
+			
+			.attendance-title-bg,
+			.attendance-content-bg {
+				background: rgba(255, 255, 255, 1);
+				opacity: 0.15;
+				width: 100%;
+				height: 100%;
+				position: absolute;
+				left: 0;
+				top: 0;
+			}
+			
+			.attendance-content-bg {
+				opacity: 0.1;
+				display: none;
+			}
+			
+			.attendance-title span {
+				line-height: 90px;
+				font-size: 36px;
+				font-family: MicrosoftYaHei-Bold;
+				font-weight: bold;
+				color: rgba(255, 255, 255, 1);
+			}
+			/*内容*/
+			
+			.attendance-date ul,
+			.attendance-school ul {
+				overflow: hidden;
+				width: 1732px;
+			}
+			
+			.attendance-date ul li,
+			.attendance-school ul li {
+				float: left;
+				font-size: 26px;
+				width: 194.5px;
+				height: 90px;
+				text-align: center;
+				border-bottom: 1px solid #b1b1b1;
+				border-right: 1px solid #b1b1b1;
+			}
+			
+			.attendance-school ul li {
+				font-size: 24px;
+				line-height: 60px;
+				color: #A4EFD6;
+			}
+			
+			.attendance-school ul li:first-child {
+				width: 185px;
+			}
+			
+			.attendance-school ul li {
+				height: 60px;
+			}
+			
+			.attendance-date ul li.date {
+				font-size: 20px;
+				line-height: 40px;
+			}
+			
+			.attendance-date ul li.date .week {
+				font-size: 26px;
+				line-height: 45px;
+				color: #FDC20C;
+				display: block;
+			}
+			
+			.timetable ul li.date {
+				padding: 15px 43px;
+			}
+			
+			.timetable-submenu span {
+				font-size: 22px;
+			}
+			
+			.timetable-submenu span.i-blue {
+				color: #FF8A00;
+			}
+			
+			.timetable-submenu span.i-red {
+				color: #FF8A00;
+			}
+			
+			.timetable-submenu span.i-green {
+				color: #FF8A00;
+			}
+			
+			.timetable-submenu span.i-white {
+				color: #A6FFE1;
+			}
+			/*上下周*/
+			
+			#back-btn,
+			#next-btn {
+				line-height: 90px;
+				width: 185px;
+			}
+			
+			#next-btn {
+				border-right: 0px solid #b1b1b1;
+			}
+			
+			#back-btn span,
+			#next-btn span {
+				padding: 16px 20px;
+				color: #2F6553;
+				background: rgba(255, 255, 255, 1);
+				border-radius: 5px;
+			}
+			/*考勤 end*/
+			/*课表 begin*/
+			
+			.attendance-content {
+				font-weight: 400;
+				width: 1732px;
+				position: relative;
+			}
+			
+			.attendance-content>ul {
+				overflow: hidden;
+				/*height: 91px;*/
+			}
+			
+			.attendance-content ul li {
+				float: left;
+				border-bottom: 1px solid #b1b1b1;
+				border-right: 1px solid #b1b1b1;
+			}
+			
+			.attendance-content ul li div {
+				white-space: nowrap;
+				overflow: hidden;
+			}
+			
+			.attendance-content li.duration {
+				font-size: 24px;
+				text-align: center;
+				width: 185px;
+				line-height: 47px;
+				padding: 15px 0;
+			}
+			
+			.attendance-content ul li.timetable-submenu {
+				border-bottom: 0px solid #b1b1b1;
+				border-right: 0px solid #b1b1b1;
+			}
+			
+			.attendance-content ul li.timetable-submenu>ul {}
+			
+			.attendance-content ul li.timetable-submenu>ul li {
+				width: 194.5px;
+				height: 125px;
+				text-align: center;
+				line-height: 40px;
+				padding: 25px 15px;
+				position: relative;
+			}
+			
+			.attendance-content ul li.timetable-submenu>ul li.noclass {}
+			/*课表 end*/
+			/*考勤详情*/
+			
+			.attendance-details {
+				position: relative;
+				right: 30px;
+				top: -56%;
+				text-align: right;
+				width: 1732px;
+			}
+			
+			.attendance-details ul li {
+				padding: 10px 0;
+				color: #BBEFDE;
+				border: 0;
+				float: inherit;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="attendance-title">
+					<div class="attendance-title-bg"></div>
+					<span>我的考勤</span>
+				</div>
+				<div class="attendance pr">
+					<div class="attendance-date">
+						<ul>
+							<li id="back-btn">
+								<span>上一周</span>
+							</li>
+							<li week="1" class="date">
+								<span class="week">星期一</span>
+								<div></div>
+							</li>
+							<li week="2" class="date">
+								<span class="week">星期二</span>
+								<div></div>
+							</li>
+							<li week="3" class="date">
+								<span class="week">星期三</span>
+								<div></div>
+							</li>
+							<li week="4" class="date">
+								<span class="week">星期四</span>
+								<div></div>
+							</li>
+							<li week="5" class="date">
+								<span class="week">星期五</span>
+								<div></div>
+							</li>
+							<li week="6" class="date">
+								<span class="week">星期六</span>
+								<div></div>
+							</li>
+							<li week="0" class="date">
+								<span class="week">星期日</span>
+								<div></div>
+							</li>
+							<li id="next-btn">
+								<span>下一周</span>
+							</li>
+						</ul>
+					</div>
+					<div class="attendance-content scrollbar">
+					</div>
+					<div class="attendance-details" style="display: none;">
+					</div>
+				</div>
+				<!--我的考勤-->
+			</div>
+			<div class="btn-back"></div>
+		</div>
+	</body>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+					
+					<script src="../js/config.js"></script>
+					<script src="js/Common.js"></script>
+					<script src="../js/layer/layer.js"></script>
+	<script src="../js/sweet-alert/sweet-alert.js"></script>
+	<script type="text/javascript" charset="utf-8">
+		var tableMsg = "";
+ 
+		$(function(){
+			RedirectTimer(30000);
+	
+			Attendance();
+		})
+		var now = new Date();
+		//我的考勤
+		function Attendance() {
+			getTeaTimetable();
+			getWeek(now, 0);
+			$("#back-btn").click(function() {
+				var li = $(".attendance-date ul").find("li[week='1']");
+				getWeek(new Date(li.attr("date")), -7);
+			});
+			$("#next-btn").click(function() {
+				var li = $(".attendance-date ul").find("li[week='1']");
+				getWeek(new Date(li.attr("date")), 7);
+			});
+		}
+	
+		//获取每周日期
+		function getWeek(date, num) {
+			$(".attendance-details").hide();
+			$(".attendance-content-bg").hide();
+			var nowDayOfWeek = date.getDay() || 7; //本周的第几天
+			var nowDay = date.getDate(); //当前日
+			var nowMonth = date.getMonth();
+			var nowYear = date.getYear(); //当前年
+			nowYear += (nowYear < 2000) ? 1900 : 0; //
+			//本周开始时间
+			var weekStartDate = new Date(nowYear, nowMonth, nowDay - nowDayOfWeek + num);
+			//是否当天
+			var isNow = false;
+			for(var i = 0; i < 7; i++) {
+				var day = new Date(weekStartDate.setDate(weekStartDate.getDate() + 1));
+				var li = $(".attendance-date ul").find("li[week='" + day.getDay() + "']");
+				li.find("div").html(day.Format("yyyy-MM-dd"));
+				li.attr("date", day.Format("yyyy-MM-dd"));
+				if(now.Format("yyyy-MM-dd") == li.attr("date")) {
+					//						getTeaTimetable();
+	
+					isNow = true;
+				}
+			}
+			//获取每周第一天和最后一天
+			var start = $(".attendance-date ul").find("li[week='1']").attr("date");
+			var end = $(".attendance-date ul").find("li[week='0']").attr("date");
+			getTeaTimetable(start);
+			getAttendanceInfo(userId, start, end);
+		}
+	
+		//考勤
+		function getTeaTimetable(date) {
+			var ajaxurl = "";
+			var ajaxid = "";
+			ajaxurl = url + '/api/ecb/api.ashx?action=getTeacherSubjectList&type=TimeTable';
+			ajaxid = userId;
+			$(".attendance-content").css({
+				"height": "647px"
+			});
+			$.ajax({
+				type: "get",
+				url: ajaxurl,
+				data: {
+					"id": ajaxid,
+					"date":date
+				},
+				dataType: "json",
+				cache: false,
+				success: function(msg) {
+					tableMsg = msg;
+					TeaTimetable(tableMsg);
+				}
+			});
+		}
+	
+		function TeaTimetable(tableMsg) {
+			var msg = tableMsg;
+			if(msg && msg.code) {
+				$(".attendance-content").html("");
+				var ul = "";
+				for(var i = 0; i < msg.listTimes.length; i++) {
+					var time = msg.listTimes[i].split('-');
+					var numName = "第" + (i + 1) + "节";
+					ul += "<ul><li class='duration'><div>" + numName + "</div>" + time[0] + " - " + time[1] + "</li>";
+					ul += "<li class='timetable-submenu'><ul>";
+					for(var j = 1; j <= 7; j++) {
+						ul += "<li week='" + j + "' date='"+$('.attendance-date ul').find("li[week='" + j + "']").attr("date")+"' number='" + (i + 1) + "'><br /><i></i></li>";
+					}
+					ul += "</ul></li></ul>";
+				}
+				$(".attendance-content").append(ul);
+				//填充数据
+				$.each(msg.data, function(i) {
+					if(msg.data[i].length > 0) {
+						for(var j = 0; j < msg.data[i].length; j++) {
+							var li = $(".attendance .timetable-submenu ul").find("li[week='" + msg.data[i][j].week + "'][number='" + msg.data[i][j].number + "']");
+							if(li) {
+								if(typeof(msg.data[i].SubjectName)) {
+									li.html("<div>" + msg.data[i][j].className + "</div>");
+									li.addClass("noclass");
+									li.addClass("show");
+									li.attr("teacherName", msg.data[i][j].teacherName);
+									li.attr("subjectName", msg.data[i][j].subjectName);
+								}
+								li.append("<div class='attendance-content-bg'></div>");
+								li.attr("time", "");
+							}
+						}
+					}
+				});
+				//点击内容显示详情
+				$(".attendance .timetable-submenu ul li").click(function() {
+					$(".attendance-content-bg").hide();
+					if($(this).hasClass("show")) {
+						$(this).find("div.attendance-content-bg").show();
+						$(".attendance-details").html("");
+						$(".attendance-details").show();
+						var ul = "<ul>";
+						ul += "<li>打卡时间 :</li>";
+						if($(this).attr("time") == "") {
+							ul += "<li style='color:#FD5555; font-size:24px;'>无打卡</li>";
+						} else {
+							if($(this).find('span').html() == '正常') {
+								ul += "<li style='color:#A6FFE1; font-size:24px;'>" + $(this).attr("time").substring(10, 16) + "</li>";
+							} else {
+								ul += "<li style='color:#FD5555; font-size:24px;'>" + $(this).attr("time").substring(10, 16) + "</li>";
+							}
+						}
+						ul += "<li style='padding-top: 50px;'>上课科目 :</li>";
+						ul += "<li style='color:#FDC20C; font-size:24px;'>" + $(this).attr("subjectName") + "</li>";
+						ul += "</ul>";
+	
+						$(".attendance-details").append(ul);
+					} else {
+						$(".attendance-details").hide();
+					}
+				});
+	
+			}
+		}
+	
+		//教师考勤
+		function getAttendanceInfo(userId, start, end) {
+			$(".attendance-content").css({
+				"height": "647px"
+			});
+			$.ajax({
+				type: "get",
+				url: url + '/api/ecb/api.ashx?type=Attendance&action=getAttendanceInfo',
+				data: {
+					"id": userId,
+					"begintime": start,
+					"endtime": end
+				},
+				dataType: "json",
+				cache: false,
+				success: function(msg) {
+					TeaTimetable(tableMsg);
+					if(msg && msg.code) {
+						//填充数据
+						var index = 1;
+						$.each(msg.data, function(i) {
+							if(typeof(msg.data[i]) == "object") {
+								$.each(msg.data[i], function(j) {
+									var li = $(".attendance .timetable-submenu ul").find("li[date='" + i + "'][number='" + (j) + "']");
+									if(li) {
+										if(msg.data[i][j] != "") {
+											li.attr("time", msg.obj[i][j]);
+											li.removeClass("noclass");
+											li.append("<span>" + msg.data[i][j] + "</span>");
+											switch(msg.data[i][j].replace('(代课)', '')) {
+												case "迟到":
+													li.find("span").addClass("i-blue");
+													break;
+												case "缺卡":
+													li.find("span").addClass("i-red");
+													break;
+												case "请假":
+													li.find("span").addClass("i-green");
+													break;
+												case "正常":
+													li.find("span").addClass("i-white");
+													break;
+												default:
+													break;
+											}
+										}
+									}
+								});
+								index++;
+							}
+						});
+					}
+					time1();
+				}
+			});
+		}
+	
+		//显示当前星期当前时间的课程
+		function time1() {
+			var curTime = new Date();
+			var curHour = curTime.getHours();
+			var curMinutes = curTime.getMinutes();
+			var y = curTime.getFullYear();
+			var mon = curTime.getMonth() + 1 < 10 ? "0" + (curTime.getMonth() + 1) : curTime.getMonth() + 1;
+			var d = curTime.getDate() < 10 ? "0" + curTime.getDate() : curTime.getDate();
+			var nowdate = y + "-" + mon + "-" + d;
+			var week = curTime.getDay();
+			// 设定当前课程和下节课程计时器
+			if($(".attendance-date ul li[week='" + week + "']").attr("date") == nowdate) {
+				$('.attendance-content>ul').each(function(i) {
+					var asd = $(this).find("li.duration div").text();
+					var _times = asd.replace(/ /g, '').split('-');
+					if(_times.length > 1) {
+						var stime = _times[0];
+						var etime = _times[1];
+						// 判断是否在时间之内
+						if($.IsNowInInterval(stime, etime)) {
+							if($(this).find("li.timetable-submenu ul li").eq(week - 1).text() != "") {
+								$(this).find("li.timetable-submenu ul li").eq(week - 1).click();
+							}
+						}
+					}
+				});
+			}
+			//t = setTimeout(time1, 60000); //设定定时器，循环运行
+		}
+	
+		 
+	</script>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title></title>
+		<link href="../js/baguetteBox/baguetteBox.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/baguetteBox/baguetteBox.js" type="text/javascript" charset="utf-8"></script>
+		<script src="../js/config.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/Common.js" type="text/javascript" charset="utf-8"></script>
+		<script>
+			RedirectTimer(30000);
+			var id = $.getUrlParam("id");
+
+			$.ajax({
+				type: "get",
+				url: url + '/api/ecb/api.ashx?type=HomeWorks',
+				data: {
+					"action": "getHomeworkDetail",
+					"id": id,
+				},
+				dataType: "json",
+				cache: false,
+				success: function(msg) {
+					if(msg.code) {
+						$('.subject').html(decodeURI($.getUrlParam("subject"), "utf-8") + "作业");
+						$('.time').html(msg.obj.FinishDate);
+						$('.content').html(msg.obj.Contents);
+						if(msg.obj.Pictures && msg.obj.Pictures != "") {
+							var imgs = msg.obj.Pictures.split('|');
+							$.each(imgs, function(i, n) {
+								var item = $('<div class="pic"><a><img /><div class="pic_title"></div></a></div></div>');
+								item.find("img").attr("src", webUrl + n);
+								item.find("a").attr("href", webUrl + n).attr("data-caption", "");
+								$(".imgs").append(item);
+							})
+							baguetteBox.run('.imgs');
+						}
+					}
+				}
+			})
+		</script>
+		<style>
+			body {
+				background-color: #fff;
+				color: #444444;
+				padding: 10px;
+				padding-top: 0;
+			}
+			
+			.subject {
+				text-align: center;
+				font-size: 42px;
+				color: rgba(23, 83, 63, 1);
+				line-height: 60px;
+			}
+			
+			.time {
+				text-align: center;
+				font-size: 18px;
+			}
+			
+			.content {
+				margin-top: 55px;
+				font-size: 24px;
+				line-height: 36px;
+			}
+			
+			.pic {
+				display: inline-block;
+				margin: 14px;
+				vertical-align: top;
+				width: 240px;
+			}
+			
+			.pic img {
+				width: 240px;
+				height: 170px;
+			}
+			
+			.pic .pic_title {
+				text-align: center;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="subject"></div>
+		<div class="time"></div>
+		<div class="content"></div>
+		<div class="imgs">
+
+		</div>
+	</body>
+
+</html>

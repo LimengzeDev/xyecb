@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+
+	</head>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="middle-top ">
+					<div class="middle-top-left blg1">
+						<div class="className">
+							<div class="realName"></div>
+							<div class="aliasName"></div>
+						</div>
+						<div class="teacherAndMonitor">
+							<div class="classHeader"></div>
+							<div class="classMonitor"></div>
+						</div>
+						<div class="attence">
+							<ul>
+								<li>
+									<div class="num all">0</div>
+									<div class="desc">总人数</div>
+								</li>
+								<li>
+									<div class="num actual">0</div>
+									<div class="desc">实到</div>
+								</li>
+								<li>
+									<div class="num lack">0</div>
+									<div class="desc warning">缺卡</div>
+								</li>
+								<li>
+									<div class="num late">0</div>
+									<div class="desc warning">迟到</div>
+								</li>
+							</ul>
+						</div>
+						<div class="classDesc"></div>
+					</div>
+					<div class="middle-top-middle">
+						<div class="news-container">
+							<div class="swiper-wrapper">
+								<img src="images/new-nodata.jpg" />
+							</div>
+						</div>
+					</div>
+					<div class="middle-top-right" onclick="timeTable()">
+						<div class="timetable">
+							<table>
+							</table>
+						</div>
+						<div class="next">
+							<p>下节课程：<span class="subject"></span></p>
+							<p>上课老师：<span class="name"></span></p>
+							<p> 离 上 课 ：<span class="time"></span></p>
+						</div>
+						<div class="next leave-school-next" style="display: none;">
+							<p>距离放学还剩：<span class="time"></span></p>
+						</div>
+					</div>
+				</div>
+				<div class="middle-bottom">
+					<div class="middle-bottom-left">
+						<div class="title">表扬</div>
+						<div class="no-star">
+							<img src="images/biaoyang.png" />
+						</div>
+						<div class="school-star">
+							<ul></ul>
+						</div>
+					</div>
+					<div class="middle-bottom-middle">
+						<div class="title">班级评比</div>
+						<table class="tab-schoollog">
+							<tr>
+								<td></td>
+								<td class="align-right"></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td class="align-right"></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td class="align-right"></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td class="align-right"></td>
+							</tr>
+							<tr>
+								<td></td>
+								<td class="align-right"></td>
+							</tr>
+						</table>
+					</div>
+					<div class="middle-bottom-right">
+						<div class="taps">
+							<div class="sel">每日作业</div>
+							<div>/留言板</div>
+							<div>/倒计时</div>
+						</div>
+						<div class="middle-bottom-right-content">
+							<div class="subjects-page">
+							</div>
+							<div class="homework-container">
+								<ul class="swiper-wrapper homeworks">
+								</ul>
+							</div>
+							<div class="no-homework">
+								<!--暂时没有留言-->
+							</div>
+						</div>
+						<div class="middle-bottom-right-content">
+							<div class="msg-container">
+								<ul class="swiper-wrapper msgs">
+								</ul>
+							</div>
+							<div class="no-liuyan">
+								<!--暂时没有留言-->
+							</div>
+						</div>
+						<div class="middle-bottom-right-content">
+							<div class="cutdown_body">
+								<div class="Template1">
+									<div class="cutdown_title">
+									</div>
+									<div class="cutdown_content">
+									</div>
+									<div class="cutdown_nums">
+										<div class="cutdown_day">
+											天
+										</div>
+									</div>
+								</div>
+								<div class="Template2">
+									<div class="cutdown_up">...</div>
+									<div class="cutdown_down">
+										<div class="cutdown_title">
+										</div>
+										<div class="cutdown_content">
+										</div>
+										<div class="cutdown_nums">
+											<div class="cutdown_day">
+												天
+											</div>
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a onclick="redirect('index.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('class.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classtable.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('honer.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('classactivity.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('school.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="swiperCard('personal.html')">
+
+							</a>
+						</td>
+						<td>
+							<a onclick="redirect('system.html')">
+
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/floater/floater.js"></script>
+		<!-- <script src="js/Cache.js"></script> -->
+		<script src="../js/faceHelper.js"></script>
+		<script src="../js/Update.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				lazyimg("images/backimg.png");
+			})
+
+			function timeTable() {
+				//redirect('classtable.html');
+				window.location.href = "classtable.html?type=allTable";
+			}
+		</script>
+	</body>
+
+</html>

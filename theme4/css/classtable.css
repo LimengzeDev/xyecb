@@ -1,0 +1,166 @@
+﻿.middle-attence-title {
+	width: 100%;
+}
+
+.middle-attence-title ul {
+	overflow: hidden;
+}
+
+.middle-attence-title ul li {
+	float: left;
+	margin: 0 3px;
+	font-size: 28px;
+	text-align: center;
+	width: 113px;
+	height: 74px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.middle-attence-title ul li.date div {
+	font-size: 20px;
+	color: #CEE9E0;
+	margin-top: 5px;
+}
+
+#back-btn,
+#next-btn {
+	text-align: center;
+	font-size: 34px;
+}
+
+.middle-attence-title ul li.blg1 {
+	background: rgba(255, 255, 255, 0.15);
+	border-radius: 8px;
+}
+
+.middle-right-foot {
+	height: 500px;
+	margin-top: 50px;
+	overflow-y: auto;
+}
+
+.middle-right-foot .timetable {
+	width: 100%;
+}
+
+
+/*闹钟logo*/
+
+.icon-clock i {
+	width: 25px;
+	height: 25px;
+	background-image: url(../images/clock.png);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	display: inline-block;
+	vertical-align: initial;
+	margin-right: 18px;
+}
+
+.timetable {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.timetable td {
+	padding: 15px 19px;
+	font-size: 28px;
+}
+
+.timetable td.num {
+	font-size: 24px;
+	width: 20%;
+	text-align: center;
+}
+
+.timetable td.duration {
+	width: 30%;
+}
+
+.timetable .subject,
+.timetable .subjectTea {
+	padding-left: 68px;
+	background-image: url(../images/pic_book1.png);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 35px 26px;
+	background-position-x: 17px;
+}
+
+.timetable .subjectTea {
+	background-image: url(../images/pic_people1.png);
+	background-size: 30px 28px;
+	background-position-x: 23px;
+}
+
+.timetable tr.actives {
+	background: rgba(255, 255, 255, 0.2);
+	color: #FDC20C;
+}
+
+.timetable tr.actives .icon-clock i {
+	background-image: url(../images/clock2.png);
+}
+
+.timetable tr.actives .subject {
+	background-image: url(../images/pic_book2.png);
+}
+
+.timetable tr.actives .subjectTea {
+	background-image: url(../images/pic_people2.png);
+}
+
+
+/*考勤信息*/
+
+.middle-right {}
+
+.middle-right .title {
+	font-size: 40px;
+	color: #C3F8E6;
+	margin-top: 30px;
+	text-align: center;
+	margin-bottom: 46px;
+}
+
+.middle-right ul {
+	text-align: center;
+}
+
+.middle-right li {
+	display: inline-block;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	color: #276852;
+	text-align: center;
+	margin-right: 56px;
+	background-color: #fff;
+}
+
+.middle-right li:last-child {
+	margin-right: 0;
+}
+
+.middle-right li .num {
+	font-size: 43px;
+	font-weight: bold;
+	margin-top: 24px;
+}
+
+.middle-right li .desc {
+	font-size: 21px;
+}
+
+.middle-right li :last-child {
+	margin: 0;
+}
+
+.school-duty {
+	border-bottom: 1px solid #7BB29F;
+}
+
+.class-duty {}

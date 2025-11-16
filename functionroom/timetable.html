@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<link href="css/default.css" rel="stylesheet" />
+	<style>
+		.title{line-height: 78px;font-size: 36px;text-align: center;color: #138E49;font-weight: 700;}
+		.classtable {
+			height: 750px;
+			overflow-y: auto;
+			position: relative;
+		}
+		.classtable table {
+			width: 100%;
+			border: 1px  #AAAAAA;
+			font-size: 26px;
+			text-align: center;
+			vertical-align: middle;
+			border-collapse: collapse;
+			border-top: none;
+		}
+		.classtable table td{border: 1px solid #AAAAAA;;border-left: none;color: #1E2522;}
+		/* 时间 */
+		.classtable table tr td:first-child{width: 140px!important;color: #1E2522;text-align: center;}
+		/* 课程 */
+		.classtable table tr td:not(:first-child){width: 230px;vertical-align: top;text-align: left;}
+		/* 星期 */
+		.classtable table tr:first-child  td{
+			height: 77px;
+			text-align: center;
+			vertical-align: middle;
+		}
+		/* 除表头的内容 */
+		.classtable table tr:not(:first-child) td {
+			height: 80px;
+			font-size: 24px;
+			padding: 10px 20px;
+		}
+		td .subject{margin-bottom: 10px;color: #0C7139;}
+		td .tea,td .classname{font-size: 20px;line-height: 1.4em;}
+	</style>
+</head>
+<html>
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-class fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<!--<ul class="infoList">
+							<li></li>
+						</ul>-->
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" src="" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bg">
+				<div class="title">课表</div>
+				<div class="classtable">
+					<table>
+						<tr>
+							<td><span class="dateweek">时间</span></td>
+							<td><span class="dateweek">星期一</span></td>
+							<td><span class="dateweek">星期二</span></td>
+							<td><span class="dateweek">星期三</span></td>
+							<td><span class="dateweek">星期四</span></td>
+							<td><span class="dateweek">星期五</span></td>
+							<td><span class="dateweek">星期六</span></td>
+							<td><span class="dateweek">星期天</span></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script>
+			var now = new Date();
+			$(function() {
+				RedirectTimer(30000);
+				setAjaxLoading();
+				getAllTimetable();
+			})
+			
+			function getAllTimetable() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?type=TimeTable',
+					data: {
+						"action": "getTswkSubjectList_function",
+						"id": placeId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(msg) {
+						if (msg && msg.code) {
+							var tr = "";
+							for (var i = 0; i < msg.listTimes.length; i++) {
+								var time = msg.listTimes[i].split('-');
+								tr += "<tr><td><span class='datetime'>" + time[0] + "<br/>-<br/>" + time[1] + "</span></td>";
+								for (var j = 1; j <= 7; j++) {
+									tr +=
+										"<td><div class='subject'></div><div class='tea'></div><div class='classname'></div></td>";
+								}
+								tr += "</tr>";
+							}
+							$(".classtable table").append(tr);
+							//填充数据
+							$.each(msg.data, function(i) {
+								if (msg.data[i].length > 0) {
+									for (var j = 0; j < msg.data[i].length; j++) {
+										var item = $(".classtable table tr:eq(" + msg.data[i][j].number +
+											") td:eq(" + msg.data[i][j].week +
+											")");
+										if (item) {
+											if (typeof(msg.data[i][j].subjectName)) {
+												item.find('.subject').html(msg.data[i][j].subjectName);
+												item.find('.tea').html(msg.data[i][j]
+													.teacherName);
+												item.find('.classname').html(msg.data[i][j]
+													.className);
+													item.click({week:msg.data[i][j].week,num:msg.data[i][j].number,time:msg.listTimes[j]},function(e){
+														 swiperPage("attence-data.html?week="+e.data.week +"&num="+e.data.num+"&time="+e.data.time);
+													})
+											}
+										}
+									}
+								}
+							});
+						}
+					}
+				});
+			}
+			function swiperPage(url) {
+				layer.open({
+					type: 2,
+					title: false,
+					shadeClose: true,
+					closeBtn: false,
+					move: false,
+					shift: 2,
+					area: ['1170px', '700px'],
+					content: url,
+					end: function() {}
+				});
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+		<title></title>
+		 
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<style>
+			body {
+				width: 1920px;
+				height: 1080px;
+				margin: 0;
+				padding: 0;
+			}
+			
+			body .swiper-wrapper {
+				width: 1920px;
+				height: 1080px;
+			}
+			
+			body .swiper-slide iframe {
+				width: 1920px;
+				height: 1080px;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							
+							<script src="../js/swiper.min.js"></script>
+							<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+
+
+			$(function(){
+				var list = [
+					'school.html',
+					'class.html',
+					'homework.html'
+				];
+				$(list).each(function() {
+					var item = $('<iframe>');
+					item.prop('frameborder', 0);
+					item.prop('src', this);
+					var div=$('<div>').addClass('swiper-slide');
+					div.append(item);
+					div.appendTo('.swiper-wrapper');
+				})
+				var swiper = new Swiper('.swiper-container', {
+					spaceBetween: 0,
+					loop: true,
+					effect : 'fade',
+					speed:1000,
+					autoplay: {
+						delay: 3000,
+						disableOnInteraction: false,
+					},
+				});
+			})
+			 
+		</script>
+	</head>
+
+	<body>
+		<div class="swiper-container">
+			<div class="swiper-wrapper">
+
+			</div>
+		</div>
+	</body>
+
+</html>

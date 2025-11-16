@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>无权限锁屏</title>
+
+		<style>
+			html {
+				height: 100%;
+			}
+
+			body {
+				width: 100%;
+				height: 100%;
+				margin: 0;
+				padding: 0;
+			}
+
+			.content {
+				text-align: center;
+			}
+
+			.content .seriano {
+				position: fixed;
+				top: 0;
+				right: 20px;
+				font-size: 30px;
+				color: #222;
+			}
+
+			.content .img {
+				margin: auto;
+				width: 50.26vw;
+				height: 26.852vh;
+				padding-top: 24.537vh;
+			}
+
+			.content .explain {
+				color: #000000;
+				font-size: 1.771vw;
+				margin-top: 13.889vh;
+			}
+
+			.content .btn {
+				margin-top: 3.7vh;
+			}
+
+			.content .btn input {
+				width: 12.5vw;
+				height: 5.556vh;
+				border-radius: 2.778vh;
+				font-size: 1.5625vw;
+				border: 0;
+				color: #fff;
+				outline-color: transparent;
+			}
+
+			.retry {
+				background-color: #05BD5F;
+			}
+
+			.noretry {
+				background-color: #888888;
+				pointer-events: none;
+			}
+
+			img {
+				width: 100%;
+				height: 100%;
+			}
+
+			/*适配竖版 720 × 1280 1080 × 1920*/
+
+			@media (max-width: 1200px) {
+				.content .img {
+					width: 66.667vw;
+					height: 9.375vh;
+					padding-top: 33.854vh;
+				}
+
+				.content .explain {
+					font-size: 3.7vw;
+					margin-top: 10.417vh;
+				}
+
+				.content .btn input {
+					width: 25.926vw;
+					height: 4.167vh;
+					border-radius: 2.778vh;
+					font-size: 3.333vw;
+				}
+			}
+
+			.time {
+				float: left;
+				font-size: 30px;
+				color: #222;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="time"></div>
+			<div class="seriano">设备编号：</div>
+			<div class="img">
+				<img src="images/noaccess.png" />
+			</div>
+			<p class="explain">服务器绑定失败 请点击重试</p>
+			<div class="btn">
+				<input type="button" value="重试" class="retry" />
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/wifi.js"></script>
+		<script src="../js/qrcode.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var clickAuth = false;
+			var clickCount = 0;
+			var clickTimeout;
+			var TryNum = 5; //自动尝试次数
+			$(function() {
+				var dt = new Date();
+				$(".time").html(dt.getFullYear() + "年" + (dt.getMonth() + 1) + "月" + dt.getDate() + "日 ");
+				$('.seriano').append(getUUID());
+				getCheckAuth();
+				$('.retry').click(function() {
+					clickAuth = true;
+					getCheckAuth();
+				});
+
+				$(function() {
+					//点击任意位置10次退出系统
+					$('.seriano').on("touchstart", function() {
+						clickCount++;
+						if (clickCount > 9) {
+							clickCount = 0;
+							layer.prompt({
+								title: '请输入管理密码',
+								formType: 1,
+								shadeClose: false
+							}, function(val, index) {
+								if (checkUserAuth(val)) {
+									if (!plus) return;
+									plus.runtime.quit();
+									layer.close(index);
+								}
+							});
+						}
+						if (clickTimeout) {
+							clearTimeout(clickTimeout);
+						}
+						clickTimeout = setTimeout(function() {
+							clickCount = 0;
+						}, 1000);
+					})
+				});
+			})
+
+			//获取认证
+			function getCheckAuth() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo&action=CheckAuth&columnId=" + columnId + '&webUrl=' +
+						encodeURIComponent(webUrl) + '&uid=' + getUUID(),
+					dataType: "json",
+					success: function(msg) {
+						if (msg.code) {
+							location.href = '../index.html';
+						} else {
+							$('.explain').html(msg.msg);
+							//点击触发认证时才会15s禁止点击
+							if (clickAuth) {
+								layer.msg(msg.msg);
+								BannedClick();
+							}
+						}
+					},
+					error: function(msg) {
+						$('.explain').html(msg);
+					},
+					complete:function() {
+						if (TryNum > 0) {
+							setTimeout(function() {
+								TryNum--;
+								getCheckAuth();
+							}, 5000);
+						}
+					}
+				});
+			}
+
+			//15s内禁止点击
+			function BannedClick() {
+				clickAuth = false;
+				$('.content .btn input').removeClass('retry').addClass('noretry');
+				var num = 16;
+				var numSetInterval = setInterval(function() {
+					num--;
+					$('.content .btn input').val('重试(' + num + 's)');
+					if (num == 0) {
+						clearInterval(numSetInterval);
+						$('.content .btn input').removeClass('noretry').addClass('retry');
+						$('.content .btn input').val('重试');
+					}
+				}, 1000);
+			}
+		</script>
+	</body>
+
+</html>

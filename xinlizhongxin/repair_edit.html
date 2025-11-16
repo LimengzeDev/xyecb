@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport"
+			content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+		<title></title>
+		<!--<link href="js/mobileCalendar/css/mobiscroll.custom-2.16.1.min.css" rel="stylesheet" />-->
+		<link href="../js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    <script src="../js/layui/layui.js"></script>
+    <script src="../js/config.js"></script>    
+    <script src="js/Common.js"></script>
+    
+    <script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+    <script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>-->
+		<!--<script src="js/mobileCalendar/js/mobiscroll.custom-2.16.1.min.js"></script>-->
+		<style>
+			body {
+				background-image: none !important;
+				width: 1050px !important;
+				min-height: 700px !important;
+				background-color: #fff;
+				color: #444444;
+				padding-top: 0;
+			}
+
+			input {
+				background-color: transparent !important;
+				border: 1px solid #444 !important;
+				color: #444;
+			}
+
+			input::-webkit-input-placeholder {
+				color: #ccc;
+				font-size: 20px;
+			}
+
+			.repair {
+				width: 1050px;
+				height: 700px;
+			}
+
+			.repair p {
+				font-size: 30px;
+				padding: 24px;
+				color: #000
+			}
+
+			/*内容*/
+
+			.repair-edit {
+				width: 90%;
+				padding: 5px 15px;
+				margin: 0 auto;
+				overflow-y: auto;
+				font-size: 24px;
+				height: 600px;
+			}
+
+			.btn {
+				position: fixed;
+				bottom: 30px;
+				left: 400px;
+				background-color: rgba(23, 83, 63, 1);
+				color: #fff;
+				border: none;
+			}
+
+			.top-back {
+				left: 580px;
+			}
+
+			.layui-form-item {
+				margin-bottom: 20px;
+			}
+
+			.layui-form-label {
+				width: 150px;
+			}
+
+			.layui-input {
+				width: 97%;
+			}
+
+			.layui-input-block {
+				margin-left: 130px;
+			}
+
+			.no-border {
+				border: none !important;
+			}
+
+			.required {
+				top: 15px;
+				left: -5px;
+				color: red;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="repair">
+			<p>报修单详情</p>
+			<div class="repair-edit">
+				<form class="layui-form" action="">
+					<div class="layui-form-item">
+						<label class="layui-form-label">报修编号</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtNo" autocomplete="off"
+								class="layui-input txtNo readOnly no-border" readonly="readonly">
+						</div>
+					</div>
+					<div class="layui-form-item">
+						<label class="layui-form-label">报修物品</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtWuPinName" autocomplete="off"
+								class="layui-input typeName readOnly no-border" readonly="readonly">
+							<input type="hidden" name="txtWuPin" class="txtWuPin" />
+						</div>
+					</div>
+					<div class="layui-form-item layui-form-text">
+						<label class="layui-form-label">报修人</label>
+						<div class="layui-input-block">
+							<input type="text" autocomplete="off" class="layui-input repairUser readOnly no-border"
+								readonly="readonly">
+							<input type="hidden" name="id" class="txtBxUser" />
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>报修名称</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtName" placeholder="请输入报修名称" autocomplete="off"
+								class="layui-input txtName">
+						</div>
+					</div>
+					<div class="layui-form-item layui-form-text">
+						<label class="layui-form-label">报修地点</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtPlace" placeholder="请输入报修地点" autocomplete="off"
+								class="layui-input txtPlace">
+						</div>
+					</div>
+					<div class="layui-form-item layui-form-text">
+						<label class="layui-form-label">联系电话</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtPhone" placeholder="请输入联系电话" autocomplete="off"
+								class="layui-input txtPhone">
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>问题描述</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtRemark" value="设备出现问题,请及时处理!" placeholder="请输入问题描述"
+								autocomplete="off" class="layui-input txtRemark">
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>报修日期</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtBxDate" placeholder="报修日期" autocomplete="off"
+								class="layui-input txtBxDate readOnly no-border" readonly="readonly">
+						</div>
+					</div>
+					<div class="layui-form-item pr">
+						<label class="layui-form-label"><i class="required pa">*</i>期望日期</label>
+						<div class="layui-input-block">
+							<input type="text" name="txtJhDate" placeholder="期望日期" autocomplete="off"
+								class="layui-input txtJhDate">
+						</div>
+					</div>
+					<button class="btn" lay-submit lay-filter="formRepair">提交</button>
+					<span class="top-back btn">关闭</span>
+				</form>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		<script src="../js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				layui.use(['layer', 'form'], function() {
+					$(".top-back").click(function() {
+						var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+						parent.layer.close(index); //关闭
+					});
+					setAjaxLoading();
+					RedirectTimer(30000);
+					var layer = layui.layer;
+					var form = layui.form;
+					var typeId = getUrlParam("typeId");
+					var typeName = getUrlParam("typeName");
+					if (typeId && typeId != null) {
+						$('.txtWuPin').val(typeId);
+						$('.typeName').val(typeName);
+
+						//$('.txtBxDate').mobiscroll().date({
+						//    theme: "android-holo-light",
+						//    mode: "scroller",
+						//    display: "center",
+						//    lang: "zh",
+						//    rows: 6,
+						//    height: 60,
+						//    width: 200,
+						//});
+						$('.txtJhDate').mobiscroll().date({
+							theme: "android-holo-light",
+							mode: "scroller",
+							display: "center",
+							lang: "zh",
+							rows: 6,
+							height: 60,
+							width: 200,
+							onSet: function(event, inst) {
+								var start = new Date($(".txtBxDate").val());
+
+								var end = new Date(event.valueText);
+								if (start > end) {
+									layer.msg("<p>结束时间必须</p>大于开始时间")
+									return
+								}
+							}
+						});
+
+						$('.txtBxDate').val(new Date().Format("yyyy/MM/dd"));
+						// 获取编号
+						getRepairNo();
+						getClassInfo();
+						// 获取当前用户信息
+						getUserInfo();
+						//监听提交
+						form.on('submit(formRepair)', function(data) {
+							if (data.field.txtName == "") {
+								layer.msg("请填写报修名称！")
+								return false;
+							}
+							if (data.field.txtPhone != "") {
+								if (!(/^1[345789]\d{9}$/.test(data.field.txtPhone))) {
+									layer.msg("手机号码有误，请重填");
+									return false;
+								}
+							}
+							if (data.field.txtRemark == "") {
+								layer.msg("请填写问题描述！")
+								return false;
+							}
+							if (data.field.txtBxDate == "") {
+								layer.msg("请选择报修日期！")
+								return false;
+							}
+							if (data.field.txtJhDate == "") {
+								layer.msg("请选择期望日期！")
+								return false;
+							}
+							if (new Date(data.field.txtBxDate) > new Date(data.field.txtJhDate)) {
+								layer.msg("<p>结束时间必须</p>大于开始时间")
+								return false;
+							}
+							AddRepair(data.field);
+							return false;
+						});
+					} else {
+						layer.msg("非法的参数！", {
+							time: 1000,
+							end: function() {
+								closeWindow();
+							}
+						});
+					}
+				});
+			})
+
+			function getClassInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getPlaceInfo",
+						"id": placeId
+					},
+					success: function(msg) {
+						if (msg.data) {
+							// 班级名称
+							if (msg.data.Name) {
+								$('.txtPlace').val(msg.data.Name);
+							}
+						}
+					}
+				});
+			}
+
+			function AddRepair(datas) {
+				$.ajax({
+					url: url + '/api/ecb/api.ashx?action=Repair&type=Repair',
+					type: 'post',
+					dataType: 'html',
+					data: datas,
+					success: function(result) {
+						if (result == "success") {
+							layer.msg("提交成功！", {
+								time: 1000,
+								end: function() {
+									closeWindow();
+								}
+							});
+						} else {
+							layer.msg(result);
+						}
+					},
+					error: function() {
+						layer.msg("提交失败，请稍后重试！");
+					}
+				});
+			};
+
+			function getRepairNo() {
+				$.ajax({
+					async: false,
+					cache: false,
+					url: url + "/api/ecb/api.ashx" + '?action=RepairNo&type=Repair',
+					type: 'get',
+					dataType: 'html',
+					success: function(data) {
+						$(".txtNo").val(data);
+					},
+					error: function() {}
+				});
+			}
+
+			function getUserInfo() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx" + '?action=getUserInfo&type=TeacherInfo',
+					data: {
+						"id": userId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$('.txtName').val(msg.data.teacherName + "的报修单");
+							$('.repairUser').val(msg.data.teacherName);
+							$('.txtBxUser').val(userId);
+							$('.txtPhone').val(msg.data.phone);
+						}
+					}
+				});
+			};
+
+			function closeWindow() {
+				parent.window.LoadRepairList();
+				var index = parent.layer.getFrameIndex(window.name); //获取窗口索引
+				parent.layer.close(index); //关闭
+			};
+
+			//解决中文乱码
+			function getUrlParam(name) {
+				//构造一个含有目标参数的正则表达式对象
+				var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+				//匹配目标参数
+				var r = window.location.search.substr(1).match(reg);
+				//alert(r);
+				//返回参数值
+				if (r != null) return decodeURI(r[2]);
+				return null;
+			}
+		</script>
+	</body>
+
+</html>

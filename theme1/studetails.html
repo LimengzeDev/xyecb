@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>学生详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/stuinfo.css" rel="stylesheet" />
+		<style>
+			.layui-layer-imgbar,
+			.layui-layer-imguide {
+				display: inherit !important;
+			}
+
+			/*爱好和座右铭 begin*/
+			.middle-left-bottom .interest {
+				margin: 0 0 15px 30px;
+			}
+
+			.middle-left-bottom .interest li {
+				line-height: 60px;
+			}
+
+			.middle-left-bottom .interest li.space {
+				padding: 15px 0 0 0;
+			}
+
+			.middle-left-bottom .interest li i {
+				display: inline-block;
+				overflow-x: auto;
+				height: 120px;
+				/*text-indent: 48px;*/
+				width: 397px;
+				margin-left: 48px;
+			}
+
+			.middle-left-bottom .interest li i::-webkit-scrollbar {
+				display: none;
+			}
+
+			.middle-left-bottom .interest label {
+				display: inline-block;
+				width: 30px;
+				height: 30px;
+				-webkit-border-radius: 30px;
+				vertical-align: top;
+				margin-right: 10px;
+				margin-top: 18px;
+			}
+
+			/*爱好和座右铭 begin*/
+			.middle-right .profile {
+				height: 450px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="middle bc">
+				<div class="middle-left fl">
+					<div class="middle-left-top tc bbcr1">
+						<div style="width:200px;display:inline-block;">
+							<div class="photo"></div>
+						</div>
+						<p class="stuname">学生：<b>
+								<!--刘佳晨-->
+							</b></p>
+						<ul class="bc tr">
+							<li>
+								学号：
+								<label class="stunum">
+									<!--G360101200206287028-->
+								</label>
+							</li>
+							<li>
+								班级：
+								<label class="stuclass">
+									<!--小一（3）班-->
+								</label>
+							</li>
+						</ul>
+					</div>
+					<div class="middle-left-bottom bbcr1">
+						<ul class="interest">
+							<li class="space">
+								<label class="bbcr1"></label>
+								<b>我的座右铭：</b>
+								<i id="motto">
+									<!--世上无难事，只要肯攀登。-->
+								</i>
+							</li>
+							<li>
+								<label class="bbcr1"></label>
+								<b>兴趣爱好：</b>
+								<i id="hobby">
+									<!--足球、跑步、爬山、阅读、唱歌、跳舞-->
+								</i>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="middle-right fl bbcr1">
+					<div class="middle-right-title tc bbcr3">
+						个人简介
+					</div>
+					<div class="profile fl"></div>
+
+					<p class="dashed">--------------------------------------------------</p>
+
+					<div class="middle-right-title tc">
+						<span class="works-icon"></span>
+						<b>个人作品</b>
+					</div>
+
+					<div style="position:relative;">
+						<div class="slide-left-works" id="works-left" style="display:none;">
+							<!--左滑动-->
+						</div>
+						<ul class="works"></ul>
+						<div class="slide-right-works" id="works-right" style="display:none;">
+							<!--右滑动-->
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="back bbcr1 tc">
+			返回上一级
+			<div class="back-img"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				layui.use(['flow', 'layer'], function() {
+					var layer = layui.layer;
+					flow = layui.flow;
+					getStudentWorks($.getUrlParam("stuid"));
+				});
+				RedirectTimer(30000);
+				ValidateLogin();
+
+				GetStudentInfo($.getUrlParam("stuid"));
+
+				getClassInfo(classid);
+			})
+			//班级信息
+			function getClassInfo(classid) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=ClassInfo",
+					data: {
+						"action": "getClassInfo",
+						"id": classid
+					},
+					success: function(msg) {
+						if (msg.data) {
+							$(".stuclass").html(msg.data.className);
+						}
+					}
+				});
+			}
+			//获取学生荣誉
+			function getStudentWorks(userId) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getStudentWorks&type=StudentInfo',
+					data: {
+						"id": userId,
+						Top: 5
+					},
+					success: function(msg) {
+						$(".middle-right .works").html("");
+						if (msg.code) {
+							if (msg.data.length > 0) {
+								//左右按钮滑动
+								var index = Math.floor(msg.data.length / 4);
+								var num = msg.data.length % 4;
+								if (num != 0) {
+									index++;
+								}
+								if (msg.data.length <= 4) {} else {
+									//左右点击滑动
+									$("#works-right").css({
+										"display": "block"
+									});
+									var count = 1; //计数
+									var scrollLeft = 0 //滚动条滚动的距离
+									$("#works-left").click(function() {
+										if (scrollLeft > 0) {
+											scrollLeft -= 1147;
+										}
+										if (count > 1) {
+											count--;
+											$(".middle-right .works").animate({
+												scrollLeft: scrollLeft
+											});
+											$("#works-right").css({
+												"display": "block"
+											});
+										}
+
+										if (count == 1) {
+											$("#works-left").css({
+												"display": "none"
+											});
+										}
+
+									});
+									$("#works-right").click(function() {
+										if (count <= index - 1) {
+											scrollLeft += 1147;
+											count++;
+											$(".middle-right .works").animate({
+												scrollLeft: scrollLeft
+											});
+											$("#works-left").css({
+												"display": "block"
+											});
+										}
+
+										if (count == index) {
+											$("#works-right").css({
+												"display": "none"
+											});
+										}
+									});
+								}
+								//填充数据
+								$.each(msg.data, function(i, n) {
+									$('<li class="pic"><img   src="' +
+										webUrl + n.FilePath + '" /></li>').appendTo(
+										'.middle-right .works');
+								});
+								$('.middle-right .works img').click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).attr("src")
+											}]
+										}
+									});
+								})
+							}
+						}
+					}
+				});
+			}
+			//学生信息
+			function GetStudentInfo(userId) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							$(".middle-left-top .stuname b").html(result.data.studentName); //姓名
+							$(".middle-left-top ul li .stunum").text(result.data.studentCode); //学号
+							//头像
+							if (result.data.photo.length > 0) {
+								$(".photo").css("background-image", "url(" + webUrl + result.data.photo + ")");
+							} else {
+								$(".photo").css("background-image", "url(images/index/menu_teacher1.png)");
+							}
+							$("#motto").html(result.data.Motto);
+
+							var hobby = $("#hobby");
+							hobby.html("");
+							var split = result.data.Hobby.split('|');
+							split.splice(split.length - 1, 1);
+							$.each(split, function myfunction() {
+								hobby.append(this + "，");
+							});
+							hobby.html(hobby.text().substring(0, hobby.text().length - 1));
+
+							$(".profile").html(result.data.SelfIntroduction);
+						}
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title></title>
+    <link href="css/default.css" rel="stylesheet" />
+    <link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+     
+    <style type="text/css">
+
+
+        .btn-back {
+            bottom: 57px;
+        }
+
+        /*课程表*/
+
+        .classtable {
+            /* height: 100%; */
+            height: 800px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .classtable table {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .3);
+            font-size: 26px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, .08);
+            vertical-align: middle;
+            border-collapse: collapse;
+            border-top: none;
+        }
+
+        .classtable table tr:first-child {
+            color: rgba(253, 194, 12, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, .3);
+            height: 75px;
+        }
+
+        .classtable table tr:not(:first-child) td {
+            border: 1px solid rgba(255, 255, 255, .3);
+            height: 80px;
+            font-size: 20px;
+            width: 12%;
+        }
+    </style>
+</head>
+<html>
+<body>
+    <div class="content">
+        <div class="head bc">
+            <div class="head-left-message fl" style="display:block;">
+                <div class="note-scroll">
+                    <div class="notecontent-scroll"><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="head-right fr">
+                <span class="fl"></span>
+                <ul class="calendar fl">
+                    <li class="calendar-date"></li>
+                    <li class="calendar-week"></li>
+                </ul>
+            </div>
+            <div class="head-middle-weather fr">
+                <!-- <img class="img-weather fl" src="" /> -->
+                <ul class="fl">
+                    <li class="weather-situation"></li>
+                    <li class="weather-temperature tr"></li>
+                </ul>
+            </div>
+        </div>
+        <div class="middle" style="height: 826px;">
+            <div class="classtable">
+                <table>
+                    <tr>
+                        <td colspan="2"><span class="dateweek">时间</span></td>
+                        <td><span class="dateweek">星期一</span></td>
+                        <td><span class="dateweek">星期二</span></td>
+                        <td><span class="dateweek">星期三</span></td>
+                        <td><span class="dateweek">星期四</span></td>
+                        <td><span class="dateweek">星期五</span></td>
+                        <td><span class="dateweek">星期六</span></td>
+                        <td><span class="dateweek">星期天</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="btn-back">
+        	    返回上一级
+        	    <div class="back-img"></div>
+        	</div>
+    </div>
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	
+	<script src="../js/config.js"></script>
+	<script src="js/Common.js"></script>
+	<script src="../js/layer/layer.js"></script>
+	 <script src="../js/sweet-alert/sweet-alert.js"></script>
+	<script src="../js/virtualkeyboard/virtualkeyboard.js"></script>
+    <script type="text/javascript" charset="utf-8">
+ 
+        $(function(){
+            RedirectTimer(30000);
+            lazyimg("images/backimg1.png");
+            getAllTimetable();
+        })
+
+        function getAllTimetable() {
+            $.ajax({
+                type: "get",
+                url: url + '/api/ecb/api.ashx?type=TimeTable',
+                data: {
+                    "action": "getTswkSubjectList",
+                    "id": placeId
+                },
+                dataType: "json",
+                cache: false,
+                success: function (msg) {
+                    // console.log(JSON.stringify(msg.obj))
+                    if (msg && msg.code) {
+                        var tr = "";
+                        var am = 0;
+                        var pm = 0;
+                        for (var i = 0; i < msg.obj.length; i++) {
+                            if (msg.obj[i] > 1) {
+                                pm++;
+                            } else {
+                                am++;
+                            }
+                        }
+                        for (var i = 0; i < msg.listTimes.length; i++) {
+                            tr += "<tr>";
+                            //添加上午、下午
+                            if (i == 0) {
+                                tr += "<td rowspan='" + am + "' style='width:5%'><span class='lessontype'>上午</span></td>";
+                            }
+                            if (i == am) {
+                                tr += "<td rowspan='" + pm + "' style='width:5%'><span class='lessontype'>下午</span></td>";
+                            }
+
+                            var time = msg.listTimes[i].split('-');
+                            tr += "<td style='width:11%'><span class='datetime'>" + time[0] + "-" + time[1] + "</span></td>";
+                            for (var j = 1; j <= 7; j++) {
+                                tr += "<td><span></span></td>";
+                            }
+                            tr += "</tr>";
+                        }
+                        $(".classtable table").append(tr);
+                        //填充数据
+                        $.each(msg.data, function (i) {
+                            if (msg.data[i].length > 0) {
+                                for (var j = 0; j < msg.data[i].length; j++) {
+                                    //上午,下午
+                                    if (msg.data[i][j].number == 1 || msg.data[i][j].number == am + 1) {
+                                        var item = $(".classtable table tr:eq(" + msg.data[i][j].number + ") td:eq(" + (msg.data[i][j].week + 1) +
+                                            ") span");
+                                    } else {
+                                        var item = $(".classtable table tr:eq(" + msg.data[i][j].number + ") td:eq(" + msg.data[i][j].week +
+                                            ") span");
+                                    }
+
+                                    if (item) {
+                                        if (typeof (msg.data[i].subjectName)) {
+                                            item.html(msg.data[i][j].subjectName + '<br/>' + msg.data[i][j].teacherName);
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+         
+    </script>
+</body>
+
+</html>

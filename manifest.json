@@ -1,0 +1,69 @@
+{
+    "@platforms" : [ "android", "iPhone", "iPad" ],
+    "id" : "H5EAD0DB2",
+    "name" : "ECB",
+    "version" : {
+        "name" : "1.0",
+        "code" : 1
+    },
+    "description" : "",
+    "icons" : {
+        "72" : "icon.png"
+    },
+    "launch_path" : "index.html",
+    "fullscreen" : true,
+    "developer" : {
+        "name" : "545824735@qq.com",
+        "email" : "545824735@qq.com",
+        "url" : ""
+    },
+    "permissions" : {
+        "Messaging" : {
+            "description" : "短彩邮件插件"
+        },
+        "Cache" : {
+            "description" : "管理应用缓存"
+        },
+        "Console" : {
+            "description" : "跟踪调试输出日志"
+        },
+        "Contacts" : {
+            "description" : "访问系统联系人信息"
+        },
+        "Events" : {
+            "description" : "应用扩展事件"
+        },
+        "Maps" : {
+            "description" : "管理地图插件"
+        },
+        "Speech" : {
+            "description" : "管理语音识别插件"
+        },
+        "serialport" : {
+            "description" : "读取卡号"
+        },
+        "xueyunApi" : {
+            "description" : "公用接口"
+        },
+        "VideoPlayer" : {}
+    },
+    "plus" : {
+        "splashscreen" : {
+            "autoclose" : true,
+            "waiting" : false
+        },
+        "popGesture" : "close",
+        "runmode" : "normal",
+        "signature" : "Sk9JTiBVUyBtYWlsdG86aHIyMDEzQGRjbG91ZC5pbw==",
+        "fullscreen" : false,
+        "distribute" : {
+            "apple" : {
+                "idfa" : false
+            },
+            "google" : {
+                "abiFilters" : [ "armeabi-v7a" ]
+            }
+        }
+    },
+    "screenOrientation" : [ "portrait-primary", "landscape-primary" ]
+}

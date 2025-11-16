@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教师详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/teainfo.css" rel="stylesheet" />
+		<style>
+			.layui-layer-imgbar,
+			.layui-layer-imguide {
+				display: inherit !important;
+			}
+
+			.tr {
+				text-align: left;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="content">
+			<div class="middle bc">
+				<div class="middle-left fl">
+					<div class="middle-left-top tc bbcr1">
+						<div style="width: 200px;display:inline-block;">
+							<div class="photo"></div>
+						</div>
+						<p class="teaname">教师：<b></b></p>
+						<ul class="bc tl">
+							<li>职务：</li>
+							<li class="UserTypeName teanum">
+								<!--教师 主任-->
+							</li>
+							<li>职称：</li>
+							<li class="PinJobTtile teaclass">
+								<!--讲师-->
+							</li>
+						</ul>
+					</div>
+
+					<div class="middle-left-middle bbcr1">
+						<p>任教科目</p>
+						<ul class="tea-subject tc"></ul>
+					</div>
+
+					<div class="middle-left-bottom bbcr1">
+						<p>任教班级</p>
+						<ul class="tea-class tc"></ul>
+					</div>
+				</div>
+
+				<div class="middle-right fl bbcr1">
+					<div class="middle-right-title tc bbcr3">
+						个人简介
+					</div>
+					<div class="profile fl"></div>
+
+					<p class="dashed">--------------------------------------------------</p>
+
+					<div class="middle-right-title tc">
+						<span class="works-icon"></span>
+						<b>个人风采</b>
+					</div>
+
+					<div class="slide-left-works2" id="works2-left" style="display:none;">
+						<!--左滑动-->
+					</div>
+					<ul class="works2"></ul>
+					<div class="slide-right-works2" id="works2-right" style="display:none;">
+						<!--右滑动-->
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="btn-back">
+			返回上一级
+			<div class="back-img"></div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				$(function() {
+					layui.use(['flow', 'layer'], function() {
+						var layer = layui.layer;
+						flow = layui.flow;
+						getTeacherWork($.getUrlParam("teaid"));
+					});
+					ValidateLogin();
+					RedirectTimer(300000);
+					GetTeacherInfo($.getUrlParam("teaid"));
+
+				});
+			})
+			//教师信息 type=2(显示科目和班级),type=1 正常显示
+			function GetTeacherInfo(teaid) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TeacherInfo",
+					data: {
+						"action": "getUserInfo",
+						"id": teaid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							$(".middle-left-top .teaname b").html(result.data.teacherName);
+							//任教班级
+							$(".middle-left-bottom .tea-class").html("");
+							$.each(result.data.classList, function(i, n) {
+								$(".middle-left-bottom .tea-class").append("<li>" + n.className + "</li>");
+							});
+
+							//任教科目
+							$(".middle-left-middle .tea-subject").html("");
+							$(".middle-left-middle .tea-subject").append("<li class='tr'>" + result.data
+								.subjectName + "</li>");
+
+							//头像
+							if (result.data.photo.length > 0) {
+								$(".photo").css("background-image", "url(" + webUrl + result.data.photo + ")");
+							} else {
+								$(".photo").css("background-image", "url(images/index/menu_teacher1.png)");
+							}
+
+							//职务和职称
+							$(".middle-left-top .UserTypeName").html(result.data.UserTypeName);
+							$(".middle-left-top .PinJobTtile").html(result.data.PinJobTtile);
+
+							//个人简介
+							$(".middle-right .profile").html(result.data.UserSummary);
+						}
+					}
+				})
+			}
+
+			//获取教师作品
+			function getTeacherWork(teaid) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getTeacherWork&type=TeacherInfo',
+					data: {
+						"id": teaid
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (msg.data.length > 0) {
+								//左右按钮滑动
+								var index = Math.floor(msg.data.length / 4);
+								var num = msg.data.length % 4;
+								if (num != 0) {
+									index++;
+								}
+								if (msg.data.length <= 4) {} else {
+									//左右点击滑动
+									$("#works2-right").css({
+										"display": "block"
+									});
+									var count = 1; //计数
+									var scrollLeft = 0 //滚动条滚动的距离
+									$("#works2-left").click(function() {
+										if (scrollLeft > 0) {
+											scrollLeft -= 1147;
+										}
+										if (count > 1) {
+											count--;
+											$(".middle-right .works2").animate({
+												scrollLeft: scrollLeft
+											});
+											$("#works2-right").css({
+												"display": "block"
+											});
+										}
+
+										if (count == 1) {
+											$("#works2-left").css({
+												"display": "none"
+											});
+										}
+
+									});
+									$("#works2-right").click(function() {
+										if (count <= index - 1) {
+											scrollLeft += 1147;
+											count++;
+											$(".middle-right .works2").animate({
+												scrollLeft: scrollLeft
+											});
+											$("#works2-left").css({
+												"display": "block"
+											});
+										}
+
+										if (count == index) {
+											$("#works2-right").css({
+												"display": "none"
+											});
+										}
+									});
+								}
+								//填充数据
+								$.each(msg.data, function(i, n) {
+									var uploadFilePath = n.UploadFilePath.split('|');
+									for (i = 0; i < uploadFilePath.length; i++) {
+										if (uploadFilePath[i] == "") return;
+										$('<li  class="swiper-slide pic"  id="' + n.Id +
+												'"><img  src="' + (webUrl + uploadFilePath[i]) + '" /></li>')
+											.appendTo('.middle-right .works2');
+									}
+								});
+								$('.middle-right .works2 img').click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).attr("src")
+											}]
+										}
+									});
+								})
+							}
+						}
+
+					}
+				});
+			}
+		</script>
+	</body>
+</html>

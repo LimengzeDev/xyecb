@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="css/default.css" rel="stylesheet" />
+		<title>荣誉墙</title>
+		<style>
+			* {
+				margin: 0;
+			}
+
+			.middle>div {
+				position: relative;
+			}
+
+			.title {
+				line-height: 100px;
+				font-size: 40px;
+				text-align: center;
+				color: #C3F8E6;
+			}
+
+			.middle-top {
+				border-top: 1px solid #7BB29F;
+				border-bottom: 1px solid #7BB29F;
+				width: 100%;
+			}
+
+			.PraiseStudent {
+				overflow-y: auto;
+				position: relative;
+				height: 414px;
+				margin-bottom: 40px;
+			}
+
+			body .layui-layer-tips .layui-layer-content {
+				font-size: 24px;
+				padding: 20px;
+			}
+
+			.PraiseStudent ul {
+				overflow: hidden;
+			}
+
+			.PraiseStudent li {
+				float: left;
+			}
+
+			.PraiseStudent li .photo {
+				width: 160px;
+				height: 160px;
+				border-radius: 50%;
+				position: relative;
+				margin: 0 28px;
+				margin-top: 0px;
+				overflow: hidden;
+			}
+
+			.stuName {
+				background: rgba(0, 0, 0, 0.3);
+				color: #fff;
+				line-height: 41px;
+				margin-top: 119px;
+				width: 100%;
+				text-align: center;
+			}
+
+			.praiseName {
+				text-align: center;
+				color: rgba(255, 226, 77, 1);
+				font-size: 20px;
+				margin: 12px 0;
+			}
+
+			.middle-left,
+			.middle-right {
+				width: 100%;
+				height: 450px;
+				overflow: hidden;
+			}
+
+			.middle-left {
+				border-bottom: 1px solid #7BB29F;
+			}
+
+			.pic {
+				display: inline-block;
+				margin: 15px;
+				vertical-align: top;
+				width: 330px;
+			}
+
+			.pic img {
+				width: 330px;
+				height: 230px;
+			}
+
+			.pic .pic_title {
+				text-align: center;
+				margin: 15px 0;
+			}
+
+			.more {
+				position: absolute;
+				right: 27px;
+				top: 36px;
+				color: rgba(142, 225, 197, 1);
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content_extent">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-class fl">
+						<span class="fl"></span>
+						<ul class="fl">
+							<li>班级人数</li>
+							<li></li>
+						</ul>
+					</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+				<div class="head-bottom">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<div class="notecontent-scroll"><span></span><span></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="middle-top">
+					<div class="title">表扬</div>
+					<a class="more" href="praise.html">表扬榜></a>
+					<div class="PraiseStudent">
+						<ul></ul>
+					</div>
+
+				</div>
+				<div class="middle-left">
+					<div class="title">学生作品</div>
+					<a class="more" href="stuworks.html">更多></a>
+					<div class="classWorks">
+
+					</div>
+				</div>
+				<div class="middle-right">
+					<div class="title">班级荣誉</div>
+					<a class="more" href="classhoners.html">更多></a>
+					<div class="classHonors">
+
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<table class="tab-navbar">
+					<tr>
+						<td>
+							<a href="honer.html" class="sel">
+								荣誉墙
+							</a>
+						</td>
+						<td>
+							<a href="index.html">
+								首页
+							</a>
+						</td>
+						<td>
+							<a href="class.html">
+								班级
+							</a>
+						</td>
+						<td>
+							<a href="classtable.html">
+								课程
+							</a>
+						</td>
+						<td>
+							<a href="classactivity.html">
+								风采
+							</a>
+						</td>
+						<td>
+							<a href="school.html">
+								校园
+							</a>
+						</td>
+						<td>
+							<a onclick="swiperCard('personal.html')">
+								我的
+							</a>
+						</td>
+						<td>
+							<a href="system.html">
+								设置
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				getStudentWorks();
+				getClassHonors();
+				getPraiseStudent();
+				RedirectTimer(30000);
+				ValidateLogin();
+			})
+			// 获取班级荣誉
+			function getClassHonors() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getCLassHonors&type=ClassInfo',
+					data: {
+						"id": classid,
+						"currentPageIndex": 1,
+						"pageSize": 3
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function(i) {
+								var item = $(
+									'<div class="pic"><a><img data-preview-src="" data-preview-group="1" /><div class="pic_title"></div></a></div></div>'
+								);
+								item.find(".pic_title").html(this.AwardsName);
+								item.find("img").attr("src", $.getThumbPath(webUrl + this.FilePath)).attr("layer-src", webUrl + this.FilePath);
+								item.click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).find("img").attr("layer-src")
+											}]
+										}
+									});
+								})
+								$(".classHonors").append(item);
+							})
+						}
+					}
+				});
+			};
+
+			function getStudentWorks() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getStudentWorksByClass&type=StudentInfo',
+					data: {
+						"id": classid,
+						"currentPageIndex": 1,
+						"pageSize": 3
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function(i) {
+								var item = $(
+									'<div class="pic"><img /><div class="pic_title"></div></div></div>'
+								);
+								item.find(".pic_title").html(this.StudentName + ":" + this.WorkName);
+								item.find("img").attr("src", $.getThumbPath(webUrl + this.FilePath)).attr("layer-src", webUrl + this.FilePath);
+								item.click(function() {
+									layer.photos({
+										photos: {
+											"data": [{
+												"src": $(this).find("img").attr("layer-src")
+											}]
+										}
+									});
+								})
+								$(".classWorks").append(item);
+
+							})
+						}
+					}
+				})
+			}
+
+			function getPraiseStudent() {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getPraiseStudent&type=StudentInfo',
+					data: {
+						"id": classid,
+						"pageSize": 10,
+						"currentPageIndex": 1
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$.each(msg.data, function(i) {
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+
+								var li = $(
+									"<li><div class='photo'><div class='stuName'></div></div><div class='praiseName'></div></li>"
+								);
+								li.attr('stuid', this.StudentId).find('.photo').css("background-image",
+									"url('" + photo + "')");
+								li.attr('desc', this.PraiseDesc).find('.stuName').html(this.CName);
+								li.find('.praiseName').html(this.Name);
+								$(".PraiseStudent ul").append(li);
+							})
+							$(".PraiseStudent li").click(function() {
+								if ($(this).attr("desc") && $(this).attr("desc").length > 0) {
+									layer.open({
+										content: [$(this).attr("desc"), $(this).find('div')],
+										type: 4,
+										shadeClose: true,
+										time: 3000,
+										closeBtn: 0
+									});
+								}
+							});
+						}
+					}
+				})
+			}
+		</script>
+	</body>
+
+</html>

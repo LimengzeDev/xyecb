@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<title>班级风采</title>
+		<style>
+			* {
+				margin: 0;
+			}
+
+			.middle {
+				overflow: hidden;
+				overflow-y: auto;
+
+			}
+
+			.classActivity {
+				margin: auto;
+				position: relative;
+				margin-left: 25px;
+			}
+
+			.nodata {
+				background: url(images/classactivity_nodata.png) no-repeat center 236px;
+				padding-top: 515px;
+				text-align: center;
+				color: rgba(53, 139, 110, 1);
+			}
+
+			.box {
+				margin: 10px;
+				display: inline-block;
+			}
+
+			.box img {
+				display: block;
+				width: 400px;
+				height: 300px;
+			}
+
+			.pic_title {
+				margin-top: 10px;
+				letter-spacing: 2px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				width: 400px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="content">
+			<div class="head">
+				<div class="head-class fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle ">
+				<div class="classActivity bbcr1 scrollbar">
+				</div>
+			</div>
+			<div class="back">返回上一页</div>
+		</div>
+		<script type="text/javascript" charset="utf-8">
+			var layer;
+			$(function() {
+				ChangeTheme();
+				lazyimg("images/backimg.png");
+				layui.use(['flow', 'layer'], function() {
+					var flow = layui.flow;
+					layer = layui.layer;
+					flow.load({
+						elem: '.middle', //流加载容器
+						end: ' ',
+						scrollElem: '.middle',
+						done: function(page, next) { //执行下一页的回调
+							GetTopNew(page, next);
+						}
+					});
+				});
+				RedirectTimer(30000);
+			})
+			// 获取班级风采
+			function GetTopNew(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + '/api/ecb/api.ashx?action=getSchoolActivity&type=School',
+					data: {
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (page == 1) {
+								$('.classActivity').removeClass("nodata");
+								// $('.classActivity').html("");
+							} else if (localStorage.getItem("hasNet") == "false") {
+								return;
+							}
+							$.each(msg.data, function(i, n) {
+								var uploadFilePath = n.ImgPath.split('|');
+								for (i = 0; i < uploadFilePath.length; i++) {
+									var item = $(
+										'<div class="box" ><div class="pic"><img /><div class="pic_title"></div></div></div>'
+									);
+									item.find(".pic_title").html(this.CreateTime + ":" + this.Title);
+									item.find("img").attr("src", webUrl + $.getThumbPath(uploadFilePath[i]))
+										.attr(
+											"layer-src", webUrl + uploadFilePath[i]).attr("alt", this
+											.UploadTime +
+											":" + this.Title);
+									item.click(function() {
+										layer.photos({
+											photos: {
+												"data": [{
+													"src": $(this).find("img").attr(
+														"layer-src")
+												}]
+											}
+										});
+									})
+									$(".classActivity").append(item);
+								}
+							})
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if (page < msg.pageCount) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					complete: function() {
+						if ($('.classActivity .box').length == 0) {
+							$('.classActivity').addClass("nodata");
+							// $('.classActivity').html("暂无内容哦，找老师上传活动及风采照片就可以看到啦！");
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			};
+		</script>
+	</body>
+
+</html>

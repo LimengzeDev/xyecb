@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>校园之星</title>
+		<link href="css/bootstrap.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+
+		<style>
+			ul.schoolstar-content {
+				margin: 7px 16px;
+				height: 830px;
+				overflow-y: auto;
+				margin-bottom: 0;
+				overflow-x: hidden;
+			}
+
+			ul.schoolstar-content li {
+				min-height: 230px;
+				margin: 9px 0;
+				float: left;
+				display: flex;
+				flex-direction: column;
+				align-items: Center;
+				text-align: center;
+				position: relative;
+				padding: 0 12px;
+			}
+
+			ul.schoolstar-content li>div {
+				position: relative;
+				width: 100%;
+			}
+
+			ul.schoolstar-content li img {
+				width: 145px;
+				height: 145px;
+				border: 6px solid #EB7271;
+				border-radius: 50%;
+			}
+
+			.schoolstarName {
+				color: #fff;
+				background: url(images/schoolstar_bg.png) no-repeat;
+				background-size: 100%;
+				width: 100%;
+				position: absolute;
+				left: 0;
+				font-size: 20px;
+				height: 55px;
+				top: 120px;
+				line-height: 185%;
+			}
+
+			.placeholder {
+				width: 100%;
+				height: 30px;
+			}
+
+			.stuName {
+				font-size: 18px;
+				color: #222;
+			}
+
+			@media (min-width: 1200px) {
+				ul.schoolstar-content {
+					margin: 7px 26px;
+					/*height: 538px;*/
+					height: 51vh;
+					margin-bottom: 0;
+				}
+
+				ul.schoolstar-content li {
+					/*min-height: 270px;*/
+					min-height: 25vh;
+					padding: 0 0.625vw;
+					margin: 3px 0;
+					margin-bottom: 0;
+				}
+
+				ul.schoolstar-content li img {
+					/*width: 163px;*/
+					width: 8.49vw;
+					/*height: 163px;*/
+					height: 8.49vw;
+				}
+
+				.schoolstarName {
+					/*font-size: 28px;*/
+					font-size: 1.458vw;
+					line-height: 175%;
+					/*top: 140px;*/
+					top: 12.956vh;
+					/*height: 83px;*/
+					height: 7.685vh;
+				}
+
+				.placeholder {
+					/*height: 53px;*/
+					height: 4.9vh;
+				}
+
+				.stuName {
+					/*font-size: 24px;*/
+					font-size: 1.25vw;
+				}
+			}
+
+			/*@media (min-width: 1200px) {
+				ul.schoolstar-content {
+					margin: 7px 26px;
+					height: 538px;
+				}
+				ul.schoolstar-content li {
+					min-height: 270px;
+				}
+				ul.schoolstar-content li img {
+					width: 163px;
+					height: 163px;
+				}
+				.schoolstarName {
+					font-size: 28px;
+					line-height: 175%;
+					top: 140px;
+					height: 83px;
+				}
+				.placeholder {
+					height: 53px;
+				}
+				.stuName {
+					font-size: 24px;
+				}
+			}*/
+		</style>
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-right fl">
+						<span>&nbsp;</span>
+						<ul class="calendar">
+							<li class="calendar-date fl">&nbsp;</li>
+							<li class="calendar-week fr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-school tc">&nbsp;</div>
+					<div class="head-middle-weather fr">
+						<ul class="fl">
+							<li class="weather-situation"></li>
+							<li class="weather-temperature tr"></li>
+						</ul>
+						<img class="img-weather fl" src="images/weather/101.png" />
+					</div>
+					
+				</div>
+				<div class="head-bottom pr">
+					<div class="head-bottom-bg pa"></div>
+					<div class="head-left-message" style="display:block;">
+						<img class="img-sound" src="images/index/pic_sound.png" />
+						<div class="note-scroll">
+							<ul class="infoList">
+							</ul>
+							<!-- <div class="notecontent-scroll"><span></span><span></span></div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>校园之星</span>
+				</div>
+				<ul class="schoolstar-content middle-content">
+				</ul>
+			</div>
+			<div class="btn-back">返回上一页</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				lazyimg("images/backimg.png");
+
+				GetSchoolStar();
+
+				RedirectTimer(30000);
+			})
+
+			//获取校园之星
+			function GetSchoolStar() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=School",
+					data: {
+						"action": "getSchoolStar",
+						"currentPageIndex": 1,
+						"pageSize": 100,
+						"columnId": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(".schoolstar-content").html("");
+
+							$.each(msg.data, function(i) {
+								var li = $("<li class='col-lg-2 col-xs-4' stuid='" + msg.data[i].StudentId +
+									"'><div></div></li>");
+								//头像
+								//								li.find("div").append('<img src="images/student_photo.png">');
+								if (msg.data[i].Photo != null && msg.data[i].Photo.length > 0) {
+									li.find("div").append('<img src="' + webUrl + msg.data[i].Photo + '">');
+								} else {
+									li.find("div").append('<img src="images/index/student_photo.png">');
+								}
+								li.find("div").append('<div class="schoolstarName">' + msg.data[i].Name +
+									'</div><div class="placeholder"></div><div class="stuName">' + msg
+									.data[i].ClassName + ' ' + msg.data[i].CName + '</div>');
+								$(".schoolstar-content").append(li);
+							})
+							$(".schoolstar-content li").click(function() {
+								location.href = "StuDetails.html?id=" + $(this).attr("stuid") +
+									'&schoolstarName=' + $(this).find('.schoolstarName').text();
+							})
+						}
+					}
+				});
+
+			}
+		</script>
+	</body>
+
+</html>

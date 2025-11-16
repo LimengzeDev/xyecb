@@ -1,0 +1,327 @@
+<html lang="zh-CN">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>校园新闻</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			@media (max-width:768px) {
+				.head {
+					padding-top: 13%
+				}
+
+				.head-bottom {
+					margin-top: 7%;
+					padding-bottom: 1%
+				}
+			}
+
+			.middle {
+				width: 1793px;
+				height: 858px;
+				background: rgba(21, 47, 60, 1);
+				border: 1px solid rgba(91, 255, 218, 1);
+				border-radius: 10px
+			}
+
+			.middle-title span {
+				color: #5BFFDA;
+			}
+
+			.category ul {
+				margin-top: 24px;
+				text-align: center;
+				color: #FFFFFF
+			}
+
+			.category ul li {
+				display: inline-block;
+				width: 165px;
+				cursor: pointer;
+				font-size: 24px;
+				height: 50px;
+				line-height: 48px;
+				border-top: 1px solid #394f5a;
+				border-bottom: 1px solid #394f5a
+			}
+
+			.category ul li:first-child {
+				border-radius: 28px 0 0 28px;
+				border-left: 1px solid #394f5a
+			}
+
+			.category ul li:last-child {
+				border-radius: 0 28px 28px 0;
+				border-right: 1px solid #394f5a
+			}
+
+			.category ul li.sel {
+				background-color: #FFFFFF;
+				color: #5BFFDA
+			}
+
+			.div-newslist {
+				height: 660px;
+				border-bottom-left-radius: 5px;
+				border-bottom-right-radius: 5px;
+				margin-top: 15px;
+				overflow: auto;
+				color: #222
+			}
+
+			.div-newslist ul {
+				padding: 0;
+				margin: 0;
+				list-style-type: none
+			}
+
+			.div-newslist ul li {
+				list-style-type: none;
+				float: left;
+				width: 100%;
+				display: inline-block
+			}
+
+			.div-newslist .tab-news {
+				margin: 12px auto;
+				width: 95%;
+				table-layout: fixed
+			}
+
+			.div-newslist .topnews_img div {
+				background-size: 100% 100%;
+				width: 253px;
+				height: 167px;
+				display: inline-block
+			}
+
+			.div-newslist .news_title {
+				font-weight: 700;
+				font-size: 26px;
+				overflow: hidden;
+				white-space: nowrap;
+				word-break: break-all;
+				text-overflow: ellipsis
+			}
+
+			.div-newslist .news_content {
+				font-size: 24px;
+				word-wrap: break-word;
+				word-break: break-all;
+				white-space: normal;
+				padding: 5px 4px 0 4px;
+				line-height: 150%;
+				height: 130px
+			}
+
+			.div-newslist .news_time {
+				font-size: 18px;
+				padding-bottom: 15px
+			}
+
+			.layui-flow-more {
+				display: none
+			}
+
+			@media (min-width:1200px) {
+				.div-newslist ul li {
+					width: 50%
+				}
+
+				.div-newslist .tab-news {
+					width: 39.74vw;
+					margin: 1.11vh auto
+				}
+
+				.div-newslist .news_title {
+					font-size: 1.354vw
+				}
+
+				.div-newslist .news_content {
+					font-size: 1.25vw;
+					height: 12vh
+				}
+
+				.div-newslist .news_time {
+					font-size: .9375vw;
+					padding-bottom: 1.389vh
+				}
+			}
+		</style>
+	</head>
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<div class="middle-title pr">
+					<span>校园新闻</span>
+				</div>
+				<div class="category">
+					<ul></ul>
+				</div>
+				<div class="div-newslist scrollbar">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="clone">
+				<table class="tab-news" style="display:none;">
+					<tr>
+						<td rowspan="3" class="topnews_img" style="width:260px; height:180px;">
+							<div></div>
+						</td>
+						<td class="news_title"></td>
+					</tr>
+					<tr>
+						<td class="news_content"></td>
+					</tr>
+					<tr>
+						<td class="news_time"></td>
+					</tr>
+				</table>
+			</div>
+			<div class="menu">
+				<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+				<div class="menu2">
+					<ul>
+						<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="school-note-list.html">校园<br />动态</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="studentAttendance.html">学生<br />考勤</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="teacherAttendance.html">教师<br />考勤</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="classRating.html">班级<br />评比</a></span></li>
+						<li class="menu1"><span span style="display: block;margin-top: 23px;"><a
+									href="class-active.html">活跃<br />统计</a></span></li>
+						<li class="menu1" style="line-height: 91px;"><span><a href="functionalRoom.html">功能室</a></span>
+						</li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="classBrande.html">设备<br />监控</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;">
+								<a href="guestbook-exam.html">考场<br />留言</a></span></li>
+						<li class="menu1"><span style="display: block;margin-top: 23px;"><a
+									href="system.html">系统<br />设置</a></span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var nextfun;
+			$(function() {
+				layui.use(['flow', 'layer'], function() {
+					var flow = layui.flow;
+					layer = layui.layer;
+					flow.load({
+						elem: '.div-newslist', //流加载容器
+						end: ' ',
+						scrollElem: '.div-newslist',
+						done: function(page, next) { //执行下一页的回调
+							nextfun = next;
+							//GetCategory()
+							GetTopNew(page, next);
+						}
+					});
+				});
+
+				RedirectTimer(30000);
+			})
+			//获取新闻
+			function GetTopNew(page, next) {
+
+
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=News",
+					data: {
+						"action": "getClassNews",
+						"columnId": columnId,
+						"pageSize": 6,
+						"currentPageIndex": page
+
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//$(".middle-middle-top").empty();
+							$(msg.data).each(function() {
+								var content = this.Content.stripHTML();
+								if ($('.content').width() == 720) {
+									if (content.length > 30) {
+										content = content.substring(0, 30) + "...";
+									}
+								} else {
+									if (content.length > 55) {
+										content = content.substring(0, 55) + "...";
+									}
+								}
+
+								var li = $("<li>").append($(".clone table").clone().show());
+								li.find(" .news_title").html(this.Title);
+								li.find(".news_content").html(content);
+								li.find(" .news_time").html("发布于： " + new Date(this.AddTime).Format(
+									"yyyy-MM-dd HH:mm"));
+								li.find(".topnews_img div").css("background-image", "url(" + (webUrl + this
+									.ImgUrl) + ")");
+								li.find("table").attr("nid", this.Id);
+								$(".div-newslist ul").append(li);
+							})
+							$(".div-newslist ul").append("<div class='cb'></div>");
+							$(".div-newslist ul li table").click(function() {
+								openWindow(layer, "newDetails.html?id=" + $(this).attr("nid"));
+							})
+
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if (page < msg.pageCount) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+			}
+		</script>
+
+	</body>
+
+</html>

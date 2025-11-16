@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+		 
+		<style>
+			.btn-back {
+				background: url('images/btn-back.png') no-repeat;
+				position: absolute;
+				right: 32px;
+				bottom: 18px;
+				width: 106px;
+				height: 113px;
+			}
+
+			.left {
+				width: 817px;
+				margin-left: 25px;
+				height: 100%;
+			}
+
+			.left-taps {
+				border-bottom: 1px solid #EB9B10;
+				margin-top: 45px;
+			}
+
+			.left-taps span {
+				display: inline-block;
+				width: 227px;
+				height: 53px;
+				line-height: 53px;
+				text-align: center;
+				font-size: 36px;
+			}
+
+			.left-taps span.sel {
+				background: rgba(235, 155, 16, 1);
+			}
+
+			.week-praise,
+			.all-praise {
+				height: 680px;
+				overflow-y: auto;
+			}
+
+			.left li {
+				float: left;
+				position: relative;
+				height: 240px;
+			}
+
+			.left .praise-ico {
+				width: 90px;
+				height: 73px;
+				background: url(images/praise-ico.png) no-repeat center center;
+				position: absolute;
+				right: 24px;
+				-webkit-transform: rotate(7deg);
+				top: 6px;
+			}
+
+			.left .num {
+				color: #FFDE00;
+				margin: 10px 10px;
+			}
+
+			.left .photo {
+				border-radius: 50%;
+				height: 140px;
+				width: 140px;
+				margin-left: 50px;
+				margin-right: 50px;
+				margin-top: 50px;
+			}
+
+			.left .stuName {
+				text-align: center;
+				margin-top: 10px;
+
+			}
+
+			.right {
+				width: 600px;
+				height: 100%;
+				margin-left: 160px;
+			}
+
+			.right-taps {
+				margin-top: 55px;
+				margin-bottom: 40px;
+			}
+
+			.right-taps span:first-child {
+				margin-right: 50px;
+			}
+
+			.right-taps span {
+				font-size: 42px;
+				font-weight: bold;
+				color: rgba(71, 164, 133, 1);
+			}
+
+			.right-taps span.sel {
+				color: #F6FF00;
+			}
+
+			.right li {
+				padding-right: 40px;
+				width: 100%;
+				float: left;
+			}
+
+			.right li>div {
+				float: left;
+			}
+
+			.right .photo {
+				height: 100px;
+				width: 100px;
+				margin: 20px 35px;
+			}
+
+			.right .praise-rank {
+				width: 70px;
+				height: 100px;
+				background-position: center;
+				background-repeat: no-repeat;
+				text-align: center;
+				padding-top: 30px;
+				margin-top: 20px;
+				font-weight: bold;
+				font-size: 44px;
+			}
+
+			.right .stuName {
+				height: 26px;
+				font-size: 26px;
+				margin-top: 10px;
+			}
+
+			.right .className {
+				height: 32px;
+				font-size: 30px;
+				margin-top: 35px;
+			}
+
+			.right .num {
+				height: 100%;
+				margin-top: 45px;
+				float: right;
+				font-size: 32px;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			$(function() {
+				lazyimg("images/backimg1.png");
+				getPraiseClassWeek();
+				getPraiseClassAll();
+				getPraiseGrade();
+				getPraiseSchool();
+				RedirectTimer(30000);
+				$('.left-taps span').click(function() {
+					$(this).siblings().removeClass('sel');
+					$(this).addClass('sel');
+					if ($(this).index('.left-taps span') == 0) {
+						$('.week-praise').show();
+						$('.all-praise').hide();
+					} else {
+						$('.week-praise').hide();
+						$('.all-praise').show();
+					}
+				})
+				$('.right-taps span').click(function() {
+					$(this).siblings().removeClass('sel');
+					$(this).addClass('sel');
+					if ($(this).index('.right-taps span') == 0) {
+						$('.grade').show();
+						$('.school').hide();
+					} else {
+						$('.grade').hide();
+						$('.school').show();
+					}
+				})
+			})
+
+			function getPraiseClassWeek() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseClassWeek",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function() {
+								var li = $(
+									'<li><div class="photo"></div><div class="stuName"></div><div class="praise-ico"></div></li>'
+									);
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo').css("background-image", "url('" +
+									photo + "')");
+								li.find('.stuName').html(this.CName);
+								//次数
+								if (this.Num > 1) {
+									li.find('.stuName').append("<span class='num'>" + this.Num + "</span>次")
+								}
+								$(".week-praise ul").append(li);
+							})
+						}
+						if ($(".week-praise ul li").length == 0) {
+							$('.left-taps span').eq(1).click();
+						}
+					}
+				})
+			}
+
+			function getPraiseClassAll() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseClassAll",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function() {
+								var li = $(
+									'<li><div class="photo"></div><div class="stuName"></div><div class="praise-ico"></div></li>'
+									);
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo').css("background-image", "url('" +
+									photo + "')");
+								li.find('.stuName').html(this.CName);
+								//次数
+								if (this.Num > 1) {
+									li.find('.stuName').append("<span class='num'>" + this.Num + "</span>次")
+								}
+								$(".all-praise ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+
+			function getPraiseGrade() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseGrade",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function(i, n) {
+								var li = $(
+									'<li><div class="praise-rank"></div><div class="photo"></div><div><div class="className"></div><div class="stuName"></div></div><div class="num"></div></li>'
+								);
+								if (i < 4) {
+									li.find('.praise-rank').css("background-image", "url('images/rank" + (i +
+										1) + ".png')");
+								}
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo').css("background-image", "url('" +
+									photo + "')");
+
+								li.find('.stuName').html(this.CName);
+								li.find('.className').html(this.ClassName);
+								li.find('.num').html(this.Num + "次")
+
+								$(".grade ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+
+			function getPraiseSchool() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getPraiseGrade",
+						"id": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							$(result.data).each(function(i, n) {
+								var li = $(
+									'<li><div class="praise-rank"></div><div class="photo"></div><div><div class="className"></div><div class="stuName"></div></div><div class="num"></div></li>'
+								);
+								if (i < 4) {
+									li.find('.praise-rank').css("background-image", "url('images/rank" + (i +
+										1) + ".png')");
+								}
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								li.attr('stuid', this.ID).find('.photo').css("background-image", "url('" +
+									photo + "')");
+
+								li.find('.stuName').html(this.CName);
+								li.find('.className').html(this.ClassName);
+								li.find('.num').html(this.Num + "次")
+
+								$(".school ul").append(li);
+							})
+
+						}
+					}
+				})
+			}
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="head bc">
+
+			<div class="head-left-message fl" style="display:block;">
+				<div class="note-scroll">
+					<div class="notecontent-scroll"><span></span><span></span></div>
+				</div>
+			</div>
+			<div class="head-right fr">
+				<span class="fl"></span>
+				<ul class="calendar fl">
+					<li class="calendar-date"></li>
+					<li class="calendar-week"></li>
+				</ul>
+			</div>
+			<div class="head-middle-weather fr">
+
+				<ul class="fl">
+					<li class="weather-situation"></li>
+					<li class="weather-temperature tr"></li>
+				</ul>
+			</div>
+		</div>
+		<div class="middle">
+			<div class="left fl">
+				<div class="left-taps">
+					<span class="sel">本周表扬榜</span>
+					<span>历史表扬榜</span>
+				</div>
+				<div class="week-praise">
+					<ul></ul>
+				</div>
+				<div class="all-praise" style="display: none;">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="right fl">
+				<div class="right-taps">
+					<span class="sel">本周年级排名</span>
+					<span>本周全校排名</span>
+				</div>
+				<div class="grade">
+					<ul></ul>
+				</div>
+				<div class="school" style="display: none;">
+					<ul></ul>
+				</div>
+			</div>
+			<div class="btn-back"></div>
+	</body>
+
+</html>

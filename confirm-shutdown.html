@@ -1,0 +1,122 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		<link href="js/mobileCalendar/css/mobiscroll.custom-3.0.0-beta2.min.css" rel="stylesheet" />
+		<script src="js/jquery-1.11.3.min.js"></script>
+		<script src="js/mobileCalendar/js/mobiscroll.core.min.js"></script>
+		<script src="js/mobileCalendar/js/mobiscroll.datetime.js"></script>
+		<script src="js/sweet-alert/sweet-alert.js"></script>
+		<script src="js/layer/layer.js"></script>
+		<script src="js/config.js"></script>
+		<style>
+			body.layui-layer {
+				background-color: #fff;
+				width: 100%;
+				top: 0;
+				color: #757574;
+				background-color: #F7F7F7;
+				height: 100%;
+			}
+
+			.txtPostTime {
+				width: 100px;
+				font-size: 27px;
+				line-height: 1.5em;
+				color: #757574;
+				border: 1px solid;
+			}
+
+			.time {
+				font-size: 27px !important;
+				line-height: 1.5em;
+				margin: 38px;
+			}
+
+			.layui-layer-btn {
+				position: absolute;
+				bottom: 0;
+				width: 100%;
+			}
+
+			.mbsc-fr-hdr {
+				display: none;
+			}
+
+			.mbsc-android-holo .mbsc-sc-whl-l {
+				border: 0;
+			}
+		</style>
+		<script>
+			$(function() {
+				var date = new Date();
+				var seconds = 60 * 60; // 将小时转换为秒
+				date.setSeconds(date.getSeconds() + seconds);
+				$(".txtPostTime").val(date.getHours() + ":" + date.getMinutes());
+				//开始时间
+				$('.txtPostTime').mobiscroll().time({
+					theme: 'android-holo-light',
+					mode: "scroller",
+					display: "center",
+					lang: "zh",
+					dateFormat: 'yy-mm-dd',
+					stepMinute: 10,
+					rows: 2,
+					height: 50,
+					width: 80,
+					onSet: function(event, inst) {
+						var time = event.valueText.split(':');
+						if (time.length = 2) {
+							if (time[0] < new Date().getHours() || (new Date().getHours() == time[0] &&
+									new Date().getMinutes() >= time[1])) {
+								swal({
+									title: "关机时间必须大于当前时间！",
+									text: "",
+									confirmButtonText: "好的"
+								});
+								$(".txtPostTime").val("");
+								return false
+							}
+						} else {
+							return false
+						}
+
+					}
+				});
+				$('.dely').click(function() {
+					if ($(".txtPostTime").val() == "") {
+						layer.msg("关机时间不能为空");
+						return;
+					}
+					var time = $(".txtPostTime").val().split(':');
+					if (time.length = 2) {
+						var timestr = new Date()
+							.Format("yyyy-MM-dd") + " " + time[0] + ":" + time[1]
+							parent.window.Dely(timestr);
+						var index = parent.layer.getFrameIndex(window.name); //先得到当前iframe层的索引
+						parent.layer.close(index); //再执行关闭   
+					} else {
+						layer.msg("时间选择有误");
+						return;
+					}
+
+				})
+				$('.cancel').click(function() {
+					var index = parent.layer.getFrameIndex(window.name); //先得到当前iframe层的索引
+					parent.layer.close(index); //再执行关闭   
+					parent.window.OpenConfirm();
+				})
+			})
+		</script>
+	</head>
+	<body class="layui-layer">
+		<div class="time">关机时间: <input type="text" name="txtPostTime" autocomplete="off"
+				class="txtPostTime input-calendar"></div>
+
+		<div class="layui-layer-btn layui-layer-btn "><a class="layui-layer-btn0 dely">确定</a><a
+				class="layui-layer-btn1 cancel">取消</a></div>
+	</body>
+</html>

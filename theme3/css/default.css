@@ -1,0 +1,693 @@
+*::-webkit-scrollbar {
+	/*滚动条整体样式*/
+	width: 5px;
+	/*高宽分别对应横竖滚动条的尺寸*/
+	height: 1px;
+}
+
+* {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+input,
+textarea {
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+*::-webkit-scrollbar-thumb {
+	/*滚动条里面小方块*/
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+	background: #6cd0af;
+}
+
+*::-webkit-scrollbar-track {
+	/*滚动条里面轨道*/
+	-webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+	border-radius: 10px;
+	background: #207459;
+}
+
+/*防止mui图片放大滑动报错*/
+
+.mui-slider-group {
+	touch-action: none;
+}
+
+body {
+	font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun" !important;
+	font-size: 24px !important;
+	color: #ffffff;
+	margin: 0;
+	width: 1920px;
+	line-height: 1.15;
+	overflow: hidden;
+	background: none;
+	padding-top: 140px;
+	opacity: 0;
+	-webkit-animation: page-fade-in .5s forwards;
+
+}
+
+@-webkit-keyframes page-fade-in {
+	0% {
+		opacity: 0
+	}
+
+	100% {
+		opacity: 1
+	}
+}
+
+/*头部 begin*/
+
+
+/*头部框架*/
+
+.head {
+	width: 100%;
+	height: 140px;
+	position: fixed;
+	top: 0;
+	z-index: 2;
+	padding: 37px 68px 0px 68px;
+}
+
+/*头部通知*/
+
+.head-left-message {}
+
+
+/*滚动通知*/
+
+.head-left-message .note-scroll {
+	width: 1100px;
+	display: inline-block;
+	overflow: hidden;
+	position: relative;
+	height: 80px;
+	line-height: 80px;
+}
+
+.head-left-message .note-scroll .notecontent-scroll {
+	display: inline-block;
+	font-size: 46px;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30000px;
+}
+
+.head-left-message .note-scroll .notecontent-scroll span {
+	padding-left: 60px;
+	float: left;
+	display: inline-block;
+	min-width: 1100px;
+}
+
+.img-sound {
+	vertical-align: top;
+	width: 80px;
+	height: 80px;
+}
+
+/*头部班级*/
+
+.head-left-class {
+	margin-right: 30px;
+	width: 400px;
+}
+
+.head-left-class span {
+	font-size: 55px;
+	max-width: 310px;
+	height: 67px;
+	text-overflow: clip;
+	white-space: nowrap;
+	overflow-x: auto;
+}
+
+.head-left-class span::-webkit-scrollbar {
+	display: none;
+}
+
+.head-left-class ul {
+	border-left: 1px solid #ffffff;
+	margin: 10px 0 0 28px;
+	padding: 0 0 0 21px;
+	text-align: center;
+}
+
+.head-left-class ul li:nth-of-type(1) {
+	font-size: 18px;
+}
+
+.head-left-class ul li:nth-of-type(2) {
+	font-size: 30px;
+}
+
+.head-left-class ul li.weather-situation {
+	font-size: 18px;
+}
+
+.head-left-class ul li.weather-temperature {
+	padding: 10px 0 0 0;
+	font-size: 31px;
+}
+
+
+/*头部天气*/
+
+.head-middle-weather .img-weather {
+	margin-top: -10px;
+	height: 100px;
+	width: 100px;
+	display: none;
+}
+
+
+/*天气图标*/
+
+.head-middle .img-weather {
+	width: 100px;
+	height: 100px;
+	float: left;
+	margin-top: 35px;
+}
+
+.head-middle-weather ul {
+	font-size: 24px;
+	/* border-right: 1px solid #ffffff; */
+	margin: 8px 0 0 15px;
+	padding: 0 19px 0 0;
+	/*height: 65px;*/
+}
+
+.head-middle-weather ul li:nth-of-type(2) {
+	padding: 11px 0 0 0;
+}
+
+
+/*头部时间和日期*/
+
+.head-right {}
+
+.head-right span:nth-of-type(1) {
+	font-size: 72px;
+	padding: 0 0 0 12px;
+}
+
+.head-right .calendar {
+	font-size: 24px;
+	margin: 8px 0 0 17px;
+}
+
+.head-right .calendar li.calendar-week {
+	padding: 9px 0 0 0;
+	text-align: center;
+}
+
+.head-right .lastdays {
+	width: 90px;
+	height: 90px;
+	margin: 0 2px 0 0;
+}
+
+.head-right .lastdays img {
+	width: 90px;
+	height: 90px;
+	opacity: 0.4;
+}
+
+.head-right .lastdays ul {
+	font-size: 20px;
+	margin: 28px 0px 0px 0px;
+}
+
+/*头部 end*/
+/*底部 begin*/
+
+
+/*底部框架*/
+
+.foot {
+	height: 100px;
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	z-index: 2;
+	padding: 0 75px;
+	/*border: 1px solid red;*/
+}
+
+.tab-navbar {
+	text-align: center;
+	font-size: 24px;
+	margin: 0;
+	height: 169px;
+	z-index: 999;
+	border-collapse: initial;
+	border-spacing: 2px;
+}
+
+.tab-navbar td {
+	vertical-align: top;
+}
+
+.tab-navbar td a {
+	color: #fff;
+	display: inline-block;
+	width: 123px;
+	height: 62px;
+	text-align: center;
+	line-height: 62px;
+	margin: 0px 47px;
+}
+
+/*底部 end*/
+
+.btn-index {
+	background: url('images/index.png') no-repeat;
+	position: absolute;
+	right: 32px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+.btn-back {
+	background: url('../images/btn-back.png') no-repeat;
+	position: absolute;
+	right: 30px;
+	bottom: 97px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+body.plus .btn-back {
+	background: url('../images/btn-back.png') no-repeat;
+	position: absolute;
+	right: 30px;
+	bottom: 35px;
+	width: 106px;
+	height: 113px;
+}
+
+.btn-attence {
+	background: url('../images/attence.png') no-repeat;
+	position: absolute;
+	right: 30px;
+	bottom: 97px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+body.plus .btn-attence {
+	background: url('../images/attence.png') no-repeat;
+	position: absolute;
+	right: 32px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+body.plus .btn-index {
+	background: url('../images/index.png') no-repeat;
+	position: absolute;
+	right: 160px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+body.plus .btn-guestbook {
+	background: url('../images/btn-guest.png') no-repeat;
+	position: absolute;
+	right: 160px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+body.plus .btn-eaxm {
+	background: url('../images/index.png') no-repeat;
+	position: absolute;
+	right: 288px;
+	bottom: 18px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+.logout {
+	background: url('../images/logout.png') no-repeat;
+	position: absolute;
+	right: 30px;
+	bottom: 35px;
+	width: 106px;
+	height: 113px;
+	z-index: 11;
+}
+
+
+
+/*中部 begin*/
+
+
+/*中部框架*/
+.middle {
+	width: 1732px;
+	height: 754px;
+	margin: auto;
+	margin-top: 25px;
+	overflow: hidden;
+}
+body.plus .middle {
+	height: 828px;
+}
+/*中部 end*/
+
+
+/*透明背景*/
+.content-title {
+	text-align: center;
+	height: 90px;
+	position: relative;
+	line-height: 90px;
+	font-size: 36px;
+	font-weight: bold;
+	color: rgba(255, 255, 255, 1);
+}
+/*默认*/
+
+
+/*加载效果*/
+
+.ajaxLoading {
+	z-index: 19891025;
+	min-width: 180px;
+	border: none;
+	box-shadow: none;
+	margin: 0;
+	padding: 0;
+	background-color: rgba(0, 0, 0, .4);
+	-webkit-background-clip: content;
+	border-radius: 2px;
+	position: fixed;
+	pointer-events: auto;
+}
+
+.ajaxLoading .ajaxContent {
+	color: #fff;
+	padding: 20px 20px 20px 20px;
+	text-align: center;
+	position: relative;
+	line-height: 24px;
+	word-break: break-all;
+	overflow: hidden;
+	font-size: 14px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+	pointer-events: auto;
+}
+
+.ajaxLoading .ico {
+	position: absolute;
+	top: 16px;
+	left: 15px;
+	_left: -40px;
+	width: 30px;
+	height: 30px;
+	display: inline-block;
+	vertical-align: top;
+	background: url(../images/loading-2.gif) no-repeat;
+}
+
+.ajaxShade {
+	position: fixed;
+	_position: absolute;
+	pointer-events: auto;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	_height: expression(document.body.offsetHeight+"px");
+	z-index: 19891024;
+}
+
+
+/*滚动条样式*/
+
+
+/*.scrollbar::-webkit-scrollbar {width: 3px; height: 1px; }
+.scrollbar::-webkit-scrollbar-thumb { border-radius: 10px; -webkit-box-shadow: inset 0 0 5px rgba(0,0,0,0.2); background: rgba(204,204,204,0.25); }
+.scrollbar::-webkit-scrollbar-track {  border-radius: 10px; width: 3px; }*/
+
+
+/*通用*/
+
+.back {
+	width: 200px;
+	height: 40px;
+	line-height: 40px;
+	color: #fff;
+	font-size: 24px;
+	border-radius: 5px;
+	background-color: rgba(0, 0, 0, 0.2);
+	padding: 0;
+	text-align: center;
+	position: fixed;
+	bottom: 83px;
+	right: 28px;
+	text-align: center;
+	z-index: 998;
+}
+
+.back-img {
+	width: 24px;
+	height: 20px;
+	background: url('../images/pic_icon.png') -176px -170px no-repeat;
+	display: inline-block;
+	vertical-align: top;
+	margin-top: 10px;
+}
+
+.photo {
+	/*	box-shadow: 1px 1px 11px 1px #333;*/
+	width: 100%;
+	overflow: hidden;
+	background-position: center center;
+	background-repeat: no-repeat;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+.btn {
+	width: 156px;
+	height: 52px;
+	font-size: 24px;
+	font-weight: 100;
+	background: rgba(255, 255, 255, 1);
+	border-radius: 10px;
+	color: rgba(23, 83, 63, 1);
+	display: inline-block;
+	line-height: 52px;
+	text-align: center;
+}
+
+
+/* tips */
+
+body .layui-layer-tips .layui-layer-content {
+	font-size: 24px;
+	padding: 20px;
+	background-color: #3595CC;
+	line-height: 1.6;
+	max-height: 320px;
+	overflow: auto;
+}
+
+body .layui-layer-tips i.layui-layer-TipsL,
+body .layui-layer-tips i.layui-layer-TipsR {
+	border-bottom-color: #3595CC;
+}
+
+/*默认样式*/
+
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+ul li {
+	list-style-type: none;
+}
+
+a {
+	text-decoration: none;
+	color: #ffffff;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#baguetteBox-slider img {
+	height: 100% !important;
+}
+
+button {
+	outline: 0;
+}
+
+.input-calendar {
+	height: 55px;
+	line-height: 55px;
+	background: transparent;
+	border: 1px solid #ccc;
+	background: url(../images/calendar.png) no-repeat;
+	background-position: right 10px center;
+	padding: 5px 10px;
+	font-size: 24px;
+	color: #fff;
+}
+
+select {
+	height: 55px;
+	line-height: 55px;
+	background: transparent;
+	border: 1px solid #ccc;
+	padding: 0 10px;
+	font-size: 24px;
+	color: #fff;
+	min-width: 200px;
+	outline: none;
+	appearance: none;
+	-moz-appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	background: url(../images/arrow.png) no-repeat scroll right 5px center transparent;
+}
+
+option {
+	color: #fff;
+	background: #17533f;
+}
+
+select:focus {
+	border: 1px solid #ccc;
+}
+
+
+/*定位*/
+
+.tl {
+	text-align: left;
+}
+
+.tc {
+	text-align: center;
+}
+
+.tr {
+	text-align: right;
+}
+
+.bc {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.fl {
+	float: left;
+	display: inline;
+}
+
+.fr {
+	float: right;
+	display: inline;
+}
+
+.cb {
+	clear: both;
+}
+
+.cl {
+	clear: left;
+}
+
+.cr {
+	clear: right;
+}
+
+.vm {
+	vertical-align: middle;
+}
+
+.pr {
+	position: relative;
+}
+
+.pa {
+	position: absolute;
+}
+
+abs-right {
+	position: absolute;
+	right: 0;
+}
+
+.zoom {
+	zoom: 1;
+}
+
+.hidden {
+	display: none;
+}
+
+.none {
+	display: none !important;
+}
+
+* {
+	box-sizing: border-box;
+	/*touch-action: pan-y pan-x ;*/
+}
+
+.mui-preview-header .mui-preview-indicator {
+	display: none;
+}
+
+a:active {
+	color: inherit;
+}
+
+p {
+	font-size: 24px;
+	margin: 24px 0;
+	color: white;
+}
+
+/*文字长按复制全选 取消*/
+body,
+div,
+span {
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+}

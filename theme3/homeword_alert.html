@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<style>
+			body {
+				background-color: #fff;
+			}
+
+			.title {
+				color: #113224;
+				font-size: 46px;
+				line-height: 60px;
+				letter-spacing: 1.15px;
+				text-align: center;
+				margin: 85px;
+			}
+
+			.admin-content {
+				padding: 0 20px;
+			}
+
+			.des {
+				font-size: 36px;
+				margin-bottom: 30px;
+				color: #000;
+				white-space: pre-line;
+				word-wrap: break-word;
+				overflow: hidden;
+			}
+
+			.photo img {
+				height: 450px;
+			}
+		</style>
+		<script>
+			$(function() {
+				var hid = $.getUrlParam("hid");
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=HomeWorks",
+					data: {
+						"action": "getHomeworkContent",
+						"id": hid
+					},
+					success: function(msg) {
+						if (msg.code) {
+							$(".des").html(msg.data[0].Contents);
+							if (msg.data[0].NoteDate) {
+								$('.title').html(new Date(msg.data[0].NoteDate).Format("M月d日") + msg.data[0].DictText +
+									"作业详情");
+							} else {
+								$('.title').html(msg.data[0].DictText + "作业详情");
+							}
+							//作业图片 
+							if (msg.data[0].Pictures) {
+								var pics = msg.data[0].Pictures.split('|');
+								for (var i = 0; i < pics.length; i++) {
+									if (pics[i].length > 0) {
+										var item = $("<img src='" + webUrl + pics[i] + "' />");
+										item.click(function() {
+											layer.photos({
+												photos: {
+													"data": [{
+														"src": item.attr("src")
+													}]
+												}
+											});
+										})
+										$(".photo").append(item);
+									}
+								}
+							}
+						}
+					}
+				});
+			})
+		</script>
+	</head>
+	<body>
+		<div>
+			<div class="title">
+
+			</div>
+			<div class="admin-content">
+				<div class="des">
+
+				</div>
+				<div class="photo">
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

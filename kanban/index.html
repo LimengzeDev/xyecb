@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>首页</title>
+		<link href="../css/swiper.min.css" rel="stylesheet" />
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+
+	</head>
+
+	<body class="default container-fluid">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-top">
+					<div class="head-school tc fl"></div>
+					<div class="head-bottom fl pr">
+						<div class="head-bottom-bg pa"></div>
+						<div class="head-left-message">
+							<div class="note-scroll">
+								<div class="notecontent-scroll"><span></span><span></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="head-middle-weather fr">
+						<img class="img-weather fl" src="images/weather/101.png" />
+						<ul class="fl">
+							<li class="weather-situation">&nbsp;</li>
+							<li class="weather-temperature tr">&nbsp;</li>
+						</ul>
+
+					</div>
+					<div class="head-right fr">
+						<span></span>
+						<ul class="calendar">
+							<li class="calendar-date fl"></li>
+							<li class="calendar-week fr"></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="cb"></div>
+			<div class="middle">
+				<!---上边内容-->
+				<div class="middle-top">
+					<div class="banjipingbi fl">
+						<div style="height: 51px;">
+							<span class="title fl">上周班级评比总分排名</span>
+							<span class="fr" style="margin-top: 22px;font-size: 20px;margin-right: 30px;"><a
+									style="color: #5BFFDA;" href="classRating.html">更多>></a></span>
+						</div>
+						<div style="font-size: 14px; margin-top: 10px;margin-left: 20px;">分数</div>
+						<div id="banjipb" style="height: 340px;margin-left: 5px; "></div>
+						<div class="loading"><img src="images/index/loading1.gif" /></div>
+					</div>
+					<div class="shebeijiankong fl">
+						<div style="height: 51px;">
+							<span class="title fl" style="width: 160px;">设备监控</span>
+							<span class="classBrandeSum fl" style="margin-top: 22px;    font-size: 20px;"></span>
+							<span class="fr" style="margin-top: 22px;font-size: 20px;margin-right: 30px;"><a
+									style="color: #5BFFDA;" href="classBrande.html">更多>></a></span>
+						</div>
+						<div id="shebeijiankong" style="height: 380px;"></div>
+						<div class="loading"><img src="images/index/loading2.gif" /></div>
+					</div>
+					<div class="jinrikaoqin fl">
+						<div style="height: 51px;">
+							<span class="title fl" style="width: 200px;">学生到校考勤</span>
+							<span class="kaoqinSum fl" style="margin-top: 22px;font-size: 20px;"></span>
+							<span class="fr" style="margin-top: 22px;font-size: 20px;margin-right: 30px;"><a
+									style="color: #5BFFDA;" href="studentAttendance.html">更多>></a></span>
+						</div>
+						<div id="jinrikaoqin" style=""></div>
+						<div class="loading"><img src="images/index/loading2.gif" /></div>
+					</div>
+				</div>
+				<!---上边内容 结束-->
+				<!---下边内容 -->
+				<div class="middle-bottom ">
+
+					<div class="jiaoshidaoke fl">
+						<div style="height: 51px;">
+							<span class="title fl" style="width: 220px;">教师到课考勤</span>
+							<span class="teacherSum fl" style="margin-top: 22px;font-size: 20px;"></span>
+							<span class="fr" style="margin-top: 22px;font-size: 20px;margin-right: 30px;"><a
+									style="color: #5BFFDA;" href="teacherAttendance.html">更多>></a></span>
+						</div>
+						<a href="teacherAttendance.html">
+							<div class="teaAttend fl">
+								<span class="classNumSum fl" style="font-size: 22px;"></span>
+								<div class="sum">
+									<div class="percent-circle percent-circle-left">
+										<div class="left-content"></div>
+									</div>
+									<div class="percent-circle percent-circle-right">
+										<div class="right-content"></div>
+									</div>
+									<div class="text-circle">
+										<div class="BrandeCount">0</div>
+										<div>到课率</div>
+									</div>
+								</div>
+								<div style="display: flex;    width: 260px; margin: 0px auto;">
+									<div style="clear: both;line-height: 30px;font-size: 20px;">
+										<span class="actual fl"></span>
+										<span class="nomal fl"></span>
+									</div>
+									<div style="clear: both;line-height: 30px;font-size: 20px;">
+										<span class="late fl"></span>
+										<span class="lack fl"></span>
+									</div>
+								</div>
+							</div>
+						</a>
+						<div class="teaAttendper">
+							<div id="jiaoshikaoqin" style="height: 340px;"></div>
+						</div>
+						<div class="loading"><img src="images/index/loading2.gif" /></div>
+					</div>
+					<div class="functionRoom fl">
+
+						<div style="height: 51px;">
+							<span class="title fl">班级上传内容统计</span>
+							<span class="fr" style="margin-top: 22px;font-size: 20px;margin-right: 30px;"><a
+									style="color: #5BFFDA;" href="class-active.html">更多>></a></span>
+						</div>
+						<div style="font-size: 16px; margin-top: 10px;margin-left: 20px;">内容数(条)</div>
+						<div class="fl">
+							<div id="FunctionRoom"></div>
+						</div>
+						<div class="fl" style="margin-left: 40px;">
+							<div class="leijiCount"><span id="leijiCount">0</span>
+								<p>内容总条数</p>
+							</div>
+							<div class="leijiSum"><span id="leijiSum">0</span>
+								<p>活跃指数</p>
+							</div>
+						</div>
+						<div style="clear: both;" class="loading"><img src="images/index/loading.gif" /></div>
+					</div>
+				</div>
+				<!---下边内容 结束-->
+			</div>
+		</div>
+		<div class="menu">
+			<span class="menu0" style="line-height: 91px;"><span>菜单</span></span>
+			<div class="menu2">
+				<ul>
+					<li class="menu1" style="line-height: 91px;"><span><a href="index.html">首页</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="school-note-list.html">校园<br />动态</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="studentAttendance.html">学生<br />考勤</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="teacherAttendance.html">教师<br />考勤</a></span></li>
+					<li class="menu1"><span span style="display: block;margin-top: 23px;">
+							<a href="classRating.html">班级<br />评比</a></span></li>
+					<li class="menu1"><span span style="display: block;margin-top: 23px;">
+							<a href="class-active.html">活跃<br />统计</a></span></li>
+					<li class="menu1" style="line-height: 91px;"><span>
+							<a href="functionalRoom.html">功能室</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="classBrande.html">设备<br />监控</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="guestbook-exam.html">考场<br />留言</a></span></li>
+					<li class="menu1"><span style="display: block;margin-top: 23px;">
+							<a href="system.html">系统<br />设置</a></span></li>
+				</ul>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/swiper.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/index.js"></script>
+		<script src="../js/xueyunApi.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/highcharts.js"></script>
+	</body>
+
+</html>

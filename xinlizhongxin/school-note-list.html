@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>通知公告</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="../js/layui/css/layui.css" rel="stylesheet" />
+
+		<style>
+			.middle {
+				color: #000;
+			}
+
+			.notes-list {
+				height: 730px;
+				border-bottom-left-radius: 5px;
+				border-bottom-right-radius: 5px;
+				padding-top: 15px;
+				padding-bottom: 35px;
+				overflow: auto;
+			}
+
+			.note {
+				margin: 45px 45px 0 45px;
+				border-bottom: 1px solid #FFFFFF;
+			}
+
+			.note .title-content {
+				font-size: 30px;
+			}
+
+			.note .title-content .note-type {
+				padding: 5px 7px;
+				background: #BBEFDE;
+				border-radius: 5px;
+				color: #17533F;
+			}
+
+			.note .title-content .note-title {
+				color: #087615;
+				font-size: 36px;
+			}
+
+			.note .note-content {
+				/*white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;*/
+				padding: 20px 0;
+				font-size: 28px;
+				letter-spacing: .2em;
+			}
+
+			.note .publish-info {
+				font-size: 22px;
+				padding-bottom: 26px;
+				color: #888;
+			}
+
+			.note .publish-info .time-content {
+				margin-left: 40px;
+				line-height: 1.4em;
+			}
+		</style>
+
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head">
+				<div class="head-school fl"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-middle-weather fr">
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+					<img class="img-weather fl" />
+				</div>
+				<div class="head-right fr">
+					<span></span>
+					<ul class="calendar">
+						<li class="calendar-date fl"></li>
+						<li class="calendar-week fr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="title">公告通知
+					<div class="btn-title-back">返回</div>
+				</div>
+				<div class="notes-list">
+				</div>
+			</div>
+			<div class="hidden template">
+				<div class="note">
+					<div class="title-content">
+						<span class="note-title"></span>
+					</div>
+					<div class="note-content">
+					</div>
+					<div class="publish-info">
+						<span>发布人：</span>
+						<span class="author"></span>
+						<span class="time-content">
+							<span>发布时间：</span>
+							<span class="time"></span>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layui/layui.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script type="text/javascript" charset="utf-8">
+			var nextfun;
+			$(function() {
+				lazyimg("images/backimg1.png");
+				RedirectTimer(30000);
+				$('.category ul li').click(function() {
+					if ($(this).hasClass("sel")) {
+						$(this).removeClass("sel").siblings().removeClass("sel");
+						$(".notes-list .layui-flow-more").siblings().remove();
+					} else {
+						$(this).addClass("sel").siblings().removeClass("sel");
+						$(".notes-list .layui-flow-more").siblings().remove();
+					}
+
+					getNoteList(1, nextfun);
+				})
+				layui.use(['flow'], function() {
+					var flow = layui.flow;
+					flow.load({
+						elem: '.notes-list', //流加载容器
+						end: ' ',
+						scrollElem: '.notes-list',
+						done: function(page, next) { //执行下一页的回调
+							nextfun = next;
+							getNoteList(page, next);
+						}
+					});
+				});
+			})
+
+			/*获取公告通知*/
+			function getNoteList(page, next) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=XinLi",
+					data: {
+						"action": "getXinliSchoolNotes",
+						"columnId": columnId,
+						"pageSize": 6,
+						"currentPageIndex": page
+					},
+					success: function(msg) {
+						if (msg.code && msg.data.length > 0) {
+							//$(".middle-middle-top").empty();
+							$(msg.data).each(function() {
+								var $note = $('.template .note').clone();
+								$note.find('.note-title').html(this.NoteTitle);
+								$note.find('.note-content').html(this.NoteContent.replace(/&nbsp;/ig, "")
+									.stripHTML());
+								$note.find('.author').html(this.Creator);
+								$note.find('.time').html(this.NoteDate);
+								$note.insertBefore(".notes-list .layui-flow-more");
+							})
+							//执行下一页渲染，第二参数为：满足“加载更多”的条件，即后面仍有分页
+							//pages为Ajax返回的总页数，只有当前页小于总页数的情况下，才会继续出现加载更多
+							next("", page < msg.pageCount);
+							if (page < msg.pageCount) {
+								$(".layui-flow-more a cite").addClass("blg1");
+							}
+						} else {
+							next("", false);
+						}
+					},
+					error: function() {
+						next("", false);
+					}
+				});
+				//				$.ajax({
+				//					type: "get",
+				//					url: url + "/api/ecb/api.ashx?action=getSchoolNotesInfo&type=Notes",
+				//					data: {
+				//						"id": id
+				//					},
+				//					dataType: "json",
+				//					cache: false,
+				//					success: function(result) {
+				//						if(result.code) {
+				//							//							template
+				//
+				//							// 页面标题设置
+				//							if(result.data.NoteType == "1") {
+				//								$('.middle-right-title span').html("学校通知");
+				//							} else if(result.data.NoteType == "2") {
+				//								$('.middle-right-title span').html("学校公告");
+				//							}
+				//							// 作者
+				//							$('.author').html(result.data.Creator);
+				//							// 时间
+				//							$('.time').html(result.data.NoteDate);
+				//							// 标题
+				//							$('.note-title').html(result.data.NoteTitle);
+				//							// 内容
+				//							$('.leave-content').html(result.data.NoteContent);
+				//						}
+				//					},
+				//					error: function() {}
+				//				});
+			}
+			//毫秒转化
+			function formatDuring(mss) {
+				var date = "";
+				var days = parseInt(mss / (1000 * 60 * 60 * 24));
+				date += days != 0 ? days + " 天 " : "";
+				var hours = parseInt((mss % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				date += hours != 0 ? hours + " 小时 " : "";
+				var minutes = parseInt((mss % (1000 * 60 * 60)) / (1000 * 60));
+				date += minutes != 0 ? minutes + " 分钟 " : "";
+				var seconds = (mss % (1000 * 60)) / 1000;
+				return date;
+			}
+		</script>
+	</body>
+
+</html>

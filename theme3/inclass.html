@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<link href="css/default.css" rel="stylesheet" />
+
+		<style>
+			.middle-top {
+				height: 180px;
+				border-bottom: 1px solid #fff;
+				/*-webkit-text-fill-color: white;*/
+				/*-webkit-text-stroke: 1px black;*/
+				text-align: center;
+				font-size: 48px;
+				display: table;
+				width: 100%;
+				/* font-weight: bold; */
+				letter-spacing: 10px;
+				color: #3DEAB7;
+				margin-top: 30px;
+			}
+
+
+			.middle-top span {
+				display: table-cell;
+				/* vertical-align: middle; */
+			}
+
+			.head-className {
+				margin-top: 110px;
+				text-align: center;
+			}
+
+			.head-className span {
+				font-size: 86px;
+				font-weight: bold;
+				letter-spacing: 10px;
+			}
+
+			.middle-bottom>div {
+				float: left;
+			}
+
+			/*教师信息*/
+
+			.teainfo {
+				width: 500px;
+				padding-top: 30px;
+			}
+
+			.middle-bottom .tab-teacher {
+				padding: 60px 10px 0px 60px;
+				width: 100%;
+			}
+
+			.middle-bottom .tab-teacher .photo {
+				width: 176px;
+				height: 206px;
+				padding: 0;
+			}
+
+			.middle-bottom .tab-teacher tr:nth-of-type(1) td:nth-of-type(2) {
+				font-size: 22px;
+				padding-left: 30px;
+			}
+
+			.middle-bottom .tab-teacher .teacher {
+				font-size: 21px;
+				padding-left: 10px;
+			}
+
+			.middle-bottom .tab-teacher .Summary {
+				font-size: 20px;
+				padding-left: 30px;
+				height: 120px;
+				width: 100%;
+			}
+
+			.middle-bottom .tab-teacher .tea-sign {
+				font-size: 22px;
+				padding-left: 30px;
+			}
+
+			/*当前课程*/
+
+			.timetable {
+				width: 390px;
+				height: 448px;
+				border-left: 1px solid #fff;
+				border-right: 1px solid #fff;
+				overflow: hidden;
+			}
+
+			.timetable table {
+				margin: 70px auto;
+			}
+
+			.timetable td {
+				text-align: right;
+				padding: 7px;
+				min-width: 170px;
+			}
+
+			.timetable td .value {
+				text-align: left;
+				padding-left: 30px;
+				width: 170px;
+				max-height: 70px;
+				    overflow: auto;
+				    word-break: break-all;
+			}
+
+			.current,
+			.next {
+				font-size: 30px;
+			}
+
+			.next td {
+				padding-top: 60px;
+			}
+
+			.current_time,
+			.next_time {
+				font-size: 22px;
+				color: rgba(209, 241, 230, 1);
+			}
+
+			/*考勤*/
+
+			.class-duty {
+				height: 448px;
+				width: 835px;
+			}
+
+			.class-duty p {
+				font-size: 40px;
+				margin: 0;
+				line-height: 170px;
+				text-align: center;
+			}
+
+			.class-duty ul {
+				margin-left: 100px;
+			}
+
+			.class-duty li {
+				float: left;
+				width: 105px;
+				height: 105px;
+				border-radius: 50%;
+				color: #276852;
+				text-align: center;
+				margin-right: 30px;
+				background-color: #fff;
+			}
+
+			.class-duty li .num {
+				font-size: 43px;
+				font-weight: bold;
+				margin-top: 15px;
+			}
+
+			.class-duty li .desc {
+				font-size: 21px;
+			}
+
+			.btn-index {
+				background: url('images/index.png') no-repeat;
+				position: absolute;
+				right: 32px;
+				bottom: 18px;
+				width: 106px;
+				height: 113px;
+			}
+
+			/*考勤异常名单*/
+
+			.name-list {
+				font-size: 24px;
+				margin-top: 24px;
+				height: 100px;
+				padding: 10px 40px;
+				overflow: hidden;
+				overflow-y: auto;
+			}
+
+			.name-list .item {
+				display: none;
+				margin-right: 20px;
+			}
+
+			.name-list .label {
+				color: #FF9C00;
+			}
+
+			.red {
+				color: red;
+			}
+		</style>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script>
+			var _sjs = 36;
+			$(function() {
+				lazyimg("images/backimg1.png");
+				GetAttence();
+				GetCurrentSubject();
+				GetEcbConfig();
+				getClassInfo();
+				//课堂考勤点击事件
+				$('.class-duty ul li').click(function() {
+					var tips = $(this).attr("tips");
+					if (tips && tips.length > 0) {
+						var width = "auto";
+						if ($(this).attr("tips").length > 30) {
+							width = "500px";
+						}
+						layer.open({
+							content: [tips, this],
+							type: 4,
+							shadeClose: true,
+							time: 20000,
+							closeBtn: 0,
+							area: width
+						});
+					}
+				})
+				_sjs = sjs();
+			})
+
+			//获取配置信息
+			function GetEcbConfig() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=EcbInfo",
+					data: {
+						"action": "GetEcbConfig",
+						"columnid": columnId
+					},
+					success: function(msg) {
+						if (msg.code) {
+							if (typeof(msg.data.InClassAttendType) != "undefined") {
+								localStorage.setItem("InClassAttendType", msg.data.InClassAttendType);
+							}
+							if (msg.data.InClassTitle) {
+								$('.middle-top span').html(msg.data.InClassTitle);
+							}
+						}
+					}
+				});
+			}
+			//获取考勤信息
+			function GetAttence() {
+				//初始化
+				$(".tab-teacher .teacher").html('暂无');
+				$(".tab-teacher  .Summary").html('');
+				$(".tab-teacher .photo").css("background-image", "url(images/index/menu_teacher1.png)");
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=Attendance",
+					data: {
+						"action": "getAttendance",
+						"id": placeId,
+						"classid": classid
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.data) {
+							var _attendNum = 0;
+							var nomal = 0;
+							var lack = 0;
+							var late = 0;
+							var leave = 0;
+							var lackName = '';
+							var lateName = '';
+							var leaveName = '';
+							$(result.data).each(function(i) {
+								//正常
+								if (this.attendStatus == 1) {
+									nomal++;
+									_attendNum++;
+								}
+								//迟到
+								else if (this.attendStatus == 2) {
+									late++;
+									lateName += this.StudentName + '、';
+									_attendNum++;
+								}
+								//请假
+								else if (this.leave) {
+									leave++;
+									leaveName += this.StudentName + '、';
+									_attendNum++;
+								}
+								//缺卡
+								else if (this.attendStatus == 3) {
+									lack++;
+									lackName += this.StudentName + '、';
+									_attendNum++;
+								}
+							});
+							if (_attendNum > 0) {
+								$(".class-duty ul .all").html(result.data.length);
+								$(".class-duty ul .actual").html(nomal + late);
+								$(".class-duty ul .late").html(late);
+								$(".class-duty ul .lack").html(lack);
+								$(".class-duty ul .leave").html(leave);
+								if (lateName.length > 0) {
+									$('.class.name-list .late-list span:nth-child(2)').html(lateName.substring(0,
+										lateName.length - 1));
+									$(".class-duty ul .late").parent().attr("tips", lateName.substring(0, lateName
+										.length - 1))
+									$('.class.name-list .late-list').show();
+								} else {
+									$('.class.name-list .late-list').hide();
+								}
+								if (leaveName.length > 0) {
+									$('.class.name-list .leave-list span:nth-child(2)').html(leaveName.substring(0,
+										leaveName.length - 1));
+									$(".class-duty ul .leave").parent().attr("tips", leaveName.substring(0, leaveName
+										.length - 1));
+									$('.class.name-list .leave-list').show();
+								} else {
+									$('.class.name-list .leave-list').hide();
+								}
+								if (lackName.length > 0) {
+									$(".class-duty ul .lack").parent().attr("tips", lackName.substring(0, lackName
+										.length - 1));
+								}
+							}
+							//给ul填充数据
+
+							$(".classinfo ul").html("");
+							$(result.data).each(function(i) {
+								//默认图片
+								var photo = "images/index/student_photo.png";
+								if (this.Photo && this.Photo.length > 0) {
+									photo = webUrl + this.Photo
+								}
+								var li = $("<li><div class='photo'></div><div class='stuName'></div></li>");
+								li.attr('stuid', this.ID).find('.photo').css("background-image", "url('" +
+									photo + "')");
+								li.find('.stuName').html(this.StudentName);
+								$(".classinfo ul").append(li);
+							});
+						}
+
+						//教师考勤
+						if (result.obj1) {
+							if (result.obj1.photo) {
+								$(".tab-teacher .photo").css("background-image", "url(" + webUrl + result.obj1
+									.photo + ")");
+							}
+							if (result.obj1.UserSummary) {
+								if (result.obj1.UserSummary.length > 40) {
+									$(".tab-teacher  .Summary").html(result.obj1.UserSummary.substring(0, 40) +
+										"...");
+
+								} else {
+									$(".tab-teacher  .Summary").html(result.obj1.UserSummary);
+								}
+							}
+
+							if (result.obj1.teacherName) {
+								$(".tab-teacher .teacher").html(result.obj1.teacherName);
+							} else {
+								$(".tab-teacher .teacher").html('-');
+							}
+
+							$(".tea-sign").html(result.obj1.ClassStatus);
+						}
+					}
+				})
+			}
+
+			function GetCurrentSubject() {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=TimeTable",
+					data: {
+						"action": "getCurrentSubject",
+						"id": placeId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result.code) {
+							//本节课
+							if (result.obj) {
+								$('.current .value').html(result.obj.subjectName);
+								$('.current_time').attr('time', result.obj.endTime);
+							}
+							//下一节课
+							if (result.obj1) {
+								$('.next .value').html(result.obj1.subjectName);
+								$('.next_time').attr('time', result.obj1.startTime);
+							}
+							ChangeTime();
+						}
+					}
+				})
+			}
+
+			function Update(_userId, _stutus) {
+				$.ajax({
+					type: "get",
+					url: url + "/api/ecb/api.ashx?type=StudentInfo",
+					data: {
+						"action": "getStudentInfo",
+						"id": _userId
+					},
+					dataType: "json",
+					cache: false,
+					success: function(result) {
+						if (result && result.code && result.data.classId == classid) {
+							if ($(".class-duty ul .actual").html()) {
+								var actual = parseInt($(".class-duty ul .actual").html());
+								$(".class-duty ul .actual").html(actual + 1);
+							}
+							//存在缺卡数据
+							var lack = parseInt($(".class-duty ul .lack").html());
+							if (lack > 0) {
+								$(".class-duty ul .lack").html(lack - 1);
+							}
+							if (_stutus == 2) //迟到
+							{
+								var late = parseInt($(".class-duty ul .late").html());
+								$(".class-duty ul .late").html(late + 1);
+
+								//存在迟到数据
+								if ($('.class.name-list .late-list span:nth-child(2)').html().length > 0) {
+									$('.class.name-list .late-list span:nth-child(2)').append('、' + result.data
+										.studentName);
+									$(".class-duty ul .late").parent().attr("tips", '、' + result.data.studentName)
+								} else {
+									$('.class.name-list .late-list span:nth-child(2)').append(result.data
+										.studentName);
+									$(".class-duty ul .late").parent().attr("tips", result.data.studentName)
+								}
+
+								var _lackName = $(".class-duty ul .lack").parent().attr("tips");
+								if (_lackName.indexOf(result.data.studentName) == 0) {
+									$(".class-duty ul .lack").parent().removeAttr("tips");
+								} else if (_lackName.indexOf('、' + result.data.studentName) == -1) {
+									_lackName = _lackName.replace(result.data.studentName + '、', "");
+									$(".class-duty ul .lack").parent().attr("tips", _lackName);
+								} else {
+									_lackName = _lackName.replace('、' + result.data.studentName, "");
+									$(".class-duty ul .lack").parent().attr("tips", _lackName);
+								}
+							}
+						}
+					}
+				})
+
+			}
+
+			function ChangeTime() {
+				var endTime = $('.current_time').attr('time');
+				var startTime = $('.next_time').attr('time');
+				var exsit = false;
+				if (endTime) {
+					var date3 = new Date(endTime).getTime() - new Date().getTime(); //时间差的毫秒数       
+					//计算出小时数
+					var leave1 = date3 % (24 * 3600 * 1000) //计算天数后剩余的毫秒数
+					var hours = Math.floor(leave1 / (3600 * 1000))
+					//计算相差分钟数
+					var leave2 = leave1 % (3600 * 1000) //计算小时数后剩余的毫秒数
+					var minutes = Math.floor(leave2 / (60 * 1000))
+					var value = (hours > 0 ? hours + "小时 " : "") + (minutes + 1) + "分钟";
+					$('.current_time .value').html(value);
+					if (date3 > 0) {
+						exsit = true;
+					}
+					if (minutes < 0 && Math.floor(leave2 / 1000) >= _sjs) {
+						parent.window.GetStudentList();
+					}
+				} else {
+					parent.window.GetStudentList();
+				}
+				if (startTime) {
+					var date3 = new Date(startTime).getTime() - new Date().getTime(); //时间差的毫秒数       
+					//计算出小时数
+					var leave1 = date3 % (24 * 3600 * 1000) //计算天数后剩余的毫秒数
+					var hours = Math.floor(leave1 / (3600 * 1000))
+					//计算相差分钟数
+					var leave2 = leave1 % (3600 * 1000) //计算小时数后剩余的毫秒数
+					var minutes = Math.floor(leave2 / (60 * 1000))
+					var value = (hours > 0 ? hours + "小时 " : "") + (minutes + 1) + "分钟";
+					$('.next_time .value').html(value);
+					if (date3 > 0) {
+						exsit = true;
+					}
+				}
+				if (exsit) {
+					setTimeout(ChangeTime, 2000);
+				}
+			}
+
+			function sjs() {
+				//x上限，y下限     
+				var x = 60;
+				var y = 0;
+				return parseInt(Math.random() * (x - y + 1) + y);
+			}
+
+			function getClassInfo() {
+				if ($(".head-className span").length > 0) {
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=ClassInfo",
+						data: {
+							"action": "getClassInfo",
+							"id": classid
+						},
+						success: function(msg) {
+							if (msg.data) {
+								$(".head-className span").html(msg.data.className);
+							}
+						}
+					});
+				}
+			}
+		</script>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle">
+				<div class="head-className">
+					<span>***班</span>
+				</div>
+				<div class="middle-top">
+					<span>
+						上课中，请勿喧哗！
+					</span>
+				</div>
+				<div class="middle-bottom">
+					<div class="teainfo">
+						<table class="tab-teacher">
+							<tr>
+								<td rowspan="4">
+									<div class="photo"></div>
+								</td>
+								<td>上课教师:<span class="teacher"></span></td>
+							</tr>
+							<tr>
+								<td class="Summary"></td>
+							</tr>
+							<tr>
+								<td class="tea-sign"></td>
+							</tr>
+						</table>
+					</div>
+					<div class="timetable">
+						<table>
+							<tr class="current">
+								<td>当前课程： </td>
+								<td><div class="value"></div></td>
+							</tr>
+							<tr class="current_time">
+								<td>离下课： </td>
+								<td><div class="value"></div></td>
+							</tr>
+							<tr class="next">
+								<td>下节课程： </td>
+								<td ><div class="value"></div></td>
+							</tr>
+							<tr class="next_time">
+								<td>离上课： </td>
+								<td ><div class="value"></div></td>
+							</tr>
+						</table>
+					</div>
+					<div class="attence class-duty">
+						<p>学生考勤</p>
+						<ul>
+							<li>
+								<div class='num all'>0
+								</div>
+								<div class='desc'>应到</div>
+							</li>
+							<li>
+								<div class='num actual'>0</div>
+								<div class='desc'>实到</div>
+							</li>
+							<li>
+								<div class='num late'>0</div>
+								<div class='desc red'>迟到</div>
+							</li>
+							<li>
+								<div class='num lack'>0</div>
+								<div class='desc red'>缺卡</div>
+							</li>
+							<li>
+								<div class='num leave'>0</div>
+								<div class='desc red'>请假</div>
+							</li>
+						</ul>
+						<div class="class name-list">
+							<span class="item leave-list">
+								<span class="label">请假:</span>
+								<span></span>
+							</span>
+							<span class="item late-list">
+								<span class="label">迟到:</span>
+								<span></span>
+							</span>
+							<span class="item lack-list">
+								<span class="label">未打卡:</span>
+								<span></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="btn-index"></div>
+				<div class="btn-attence"></div>
+			</div>
+		</div>
+	</body>
+</html>

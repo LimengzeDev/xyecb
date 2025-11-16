@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>我的班级</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link href="css/class.css" rel="stylesheet" />
+		<link href="../js/sweet-alert/sweet-alert.css" rel="stylesheet" />
+		 
+		<!--<link href="../css/jquery.mCustomScrollbar.css" rel="stylesheet" />-->
+		<!--<script src="../js/jquery-1.11.3.min.js"></script>
+    
+    <script src="../js/layer/layer.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="js/Common.js"></script>
+    <script src="js/class.js"></script>
+    <script src="../js/sweet-alert/sweet-alert.js"></script>-->
+		<!--<script src="../js/jquery.mCustomScrollbar.concat.min.js"></script>-->
+		<style>
+			.photo {
+				width: 97%;
+				height: 0;
+				padding-bottom: 133.33%;
+				overflow: hidden;
+				background-position: center center;
+				background-repeat: no-repeat;
+				-webkit-background-size: cover;
+				-moz-background-size: cover;
+				background-size: cover;
+				background-repeat: no-repeat;
+			}
+
+			.matelist .photo {
+				border-radius: 50%;
+				padding-bottom: 100%;
+			}
+
+			.matelist .stuName {
+				margin-top: 20px;
+				font-size: 20px;
+			}
+
+			.matelist ul.slide-ul ul li {
+				text-align: center;
+				float: left;
+				margin: 31px 12px 0 14px;
+				width: 84px;
+			}
+		</style>
+
+	</head>
+	<body>
+		<div class="content">
+			<div class="head bc">
+				<div class="redFlag"></div>
+				<div class="head-left-message fl" style="display:block;">
+					<img class="img-sound" src="images/index/pic_sound.png" />
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<img class="img-weather fl" src="" />
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="middle">
+				<div class="middle-top bbcr3">
+					<ul>
+						<li class="fl">当前课程：</li>
+						<li class="fl" id="curriculum">
+							<!--数学（上课中）-->
+						</li>
+						<li class="fl" id="classroom">
+							<!--1楼1层W3101室-->
+						</li>
+					</ul>
+				</div>
+
+				<div class="middle-middle bbcr1">
+					<div class="middle-middle-left fl ">
+						<span>
+							本班教师
+						</span>
+					</div>
+					<div class="middle-middle-right fl ">
+						<div class="slide-left-tea fl" id="teabtn-left" style="opacity:0">
+							<!--左滑动-->
+						</div>
+						<div class="middle-middle-right-middle fl teacherlist">
+							<ul>
+								<li>
+									<!--<img src="images/index/menu_teacher1.png" />
+                                <p class="course">-班主任-</p>
+                                <p class="teaname">黄冠华化</p>-->
+								</li>
+							</ul>
+						</div>
+						<div class="slide-right-tea fl" id="teabtn-right" style="opacity:0">
+							<!--右滑动-->
+						</div>
+					</div>
+				</div>
+
+				<div class="middle-bottom bbcr1">
+					<div class="middle-bottom-left fl ">
+						<span>
+							本班学生
+						</span>
+					</div>
+					<div class="middle-bottom-right fl ">
+						<div class="slide-left-stu fl" id="stubtn-left" style="opacity:0">
+							<!--左滑动-->
+						</div>
+						<div class="middle-bottom-right-middle fl matelist">
+							<ul class="slide-ul"></ul>
+						</div>
+						<div class="slide-right-stu fl" id="stubtn-right" style="opacity:0">
+							<!--右滑动-->
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="btn-attence"></div>
+			<div class="foot">
+				<div class="btn-navbar pr" id="foot-btn-navbar">
+					<div class="btn-navbar-img pa"></div>
+					导航
+				</div>
+				<div class="navbar-mask">
+				</div>
+				<div class="navbar">
+					<table class="tab-navbar">
+						<tr>
+							<td>
+								<a onclick="redirect('index.html')">
+									<img src="images/index/menu_foot_index.png" /><br />
+									班级首页
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('class.html')">
+									<img src="images/index/menu_foot_class.png" /><br />
+									我的班级
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classtable.html')">
+									<img src="images/index/menu_foot_timetable.png" /><br />
+									班级课程
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('honer.html')">
+									<img src="images/index/menu_foot_honor.png" /><br />
+									荣誉墙
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('classactivity.html')">
+									<img src="images/index/menu_foot_classactivity.png" /><br />
+									班级风采
+								</a>
+							</td>
+							<td>
+								<a onclick="redirect('school.html')">
+									<img src="images/index/menu_foot_school.png" /><br />
+									我的校园
+								</a>
+							</td>
+							<td>
+								<a onclick="swiperCard('personal.html')">
+									<img src="images/index/menu_foot_person.png" /><br />
+									个人中心
+								</a>
+							</td>
+
+							<td>
+								<a onclick="redirect('system.html')">
+									<img src="images/index/menu_foot_system.png" /><br />
+									系统设置
+								</a>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+							<script src="../js/layer/layer.js"></script>
+							<script src="../js/config.js"></script>
+							<script src="js/Common.js"></script>
+							 <script src="../js/sweet-alert/sweet-alert.js"></script>
+							 <script src="js/class.js"></script>
+		<script src="../js/faceHelper.js"></script>
+		<script>
+			var list = new Array();
+
+			$(function(){
+				ValidateLogin();
+				RedirectTimer(30000);
+			})
+		</script>
+	</body>
+</html>

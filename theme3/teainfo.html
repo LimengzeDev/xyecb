@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title>教师详情</title>
+		<link href="css/default.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../css/swiper.min.css" />
+		<style>
+			.middle-left {
+				width: 330px;
+				border-right: 1px solid #fff;
+				height: 100%;
+			}
+
+			.middle-left-top {
+				height: 335px;
+				padding-top: 35px;
+				border-bottom: 1px solid #fff;
+			}
+
+			.photo {
+				width: 176px;
+				height: 206px;
+				margin: 0 auto 20px;
+			}
+
+			.middle-left-bottom {
+				padding: 0 10px;
+			}
+
+			.middle-left-bottom li {
+				float: left;
+			}
+
+			.middle-left-bottom li a {
+				width: 100px;
+				height: 107px;
+				display: inline-block;
+			}
+
+			.middle-left-bottom li .ico {
+				background-position: center center;
+				background-repeat: no-repeat;
+				height: 55px;
+				margin-top: 20px;
+			}
+
+			.middle-left-bottom li .name {
+				text-align: center;
+				font-size: 20px;
+			}
+
+			.middle-right {
+				width: calc(100% - 330px);
+			}
+
+			.middle-right-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 90px;
+				margin: 0;
+			}
+
+			.middle-right-top {
+				height: 335px;
+				border-bottom: 1px solid #fff;
+				overflow: auto;
+			}
+
+			.middle-bottom-title {
+				font-size: 36px;
+				text-align: center;
+				font-weight: bold;
+				line-height: 115px;
+				margin: 0;
+			}
+
+			.swiper-container {
+				width: 1370px;
+			}
+
+			/*任教科目,班级*/
+
+			.tea-class,
+			.tea-subject {
+				text-align: center;
+				color: rgba(253, 194, 12, 1);
+				margin-bottom: 20px;
+				font-size: 26px;
+			}
+
+			/*个人简介*/
+
+			.profile {
+				line-height: 1.5;
+				padding: 0 20px;
+			}
+
+			.pic {
+				height: 250px;
+				margin: 0 10px;
+				display: block;
+			}
+
+			.pic img {
+				height: 100%;
+			}
+
+			.swiper-slide {
+				width: auto !important;
+			}
+
+			.swiper-container {
+				overflow: auto;
+				overflow-y: hidden;
+			}
+		</style>
+	</head>
+
+	<body class="plus">
+		<div class="content">
+			<div class="head bc">
+				<div class="head-left-message fl" style="display:block;">
+					<div class="note-scroll">
+						<div class="notecontent-scroll"><span></span><span></span></div>
+					</div>
+				</div>
+				<div class="head-right fr">
+					<span class="fl"></span>
+					<ul class="calendar fl">
+						<li class="calendar-date"></li>
+						<li class="calendar-week"></li>
+					</ul>
+				</div>
+				<div class="head-middle-weather fr">
+					<!--  -->
+					<ul class="fl">
+						<li class="weather-situation"></li>
+						<li class="weather-temperature tr"></li>
+					</ul>
+				</div>
+			</div>
+			<div class="middle bc">
+				<div class="middle-left fl">
+					<div class="middle-left-top tc blg1">
+
+						<div class="photo"></div>
+
+						<p class="teaname">教师：<b></b></p>
+					</div>
+					<div class="middle-left-bottom">
+						<ul>
+							<li class="homework" style="display: none;">
+								<a href="homework.html">
+									<div class="ico" style="background-image:url(images/homework.png);"></div>
+									<div class="name">作业查交 </div>
+								</a>
+							</li>
+							<li>
+								<a href="repair.html">
+									<div class="ico" style="background-image:url(images/repair.png);"></div>
+									<div class="name">物品报修 </div>
+								</a>
+							</li>
+							<li class="duty" style="display: none;">
+								<a href="duty.html">
+									<div class="ico" style="background-image:url(images/duty.png);"></div>
+									<div class="name">值日生 </div>
+								</a>
+							</li>
+							<li>
+								<a href="xwrz.html">
+									<div class="ico" style="background-image:url(images/xwrz.png);"></div>
+									<div class="name">班级评比 </div>
+								</a>
+							</li>
+							<li class="jssurvey" style="display: none;">
+								<a href="jssurvey-my.html">
+									<div class="ico" style="background-image:url(images/jssurvey.png);"></div>
+									<div class="name">学生评教 </div>
+								</a>
+							</li>
+							<li>
+								<a href="goodsApply.html">
+									<div class="ico" style="background-image:url(images/goodsApply.png);"></div>
+									<div class="name">物品申领 </div>
+								</a>
+							</li>
+							<li>
+								<a href="tea_attendance.html">
+									<div class="ico" style="background-image:url(images/attendance.png);"></div>
+									<div class="name">我的考勤 </div>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="middle-right fl">
+					<div class="middle-right-top">
+						<div class="middle-right-title tc bbcr3">
+							个人简介
+						</div>
+						<div class="tea-subject"></div>
+						<div class="tea-class"></div>
+						<div class="profile fl">
+
+						</div>
+					</div>
+					<div class="middle-right-bottom">
+						<div class="swiper-container">
+							<p class="middle-bottom-title">个人风采</p>
+							<div class="swiper-wrapper works">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="logout bbcr1 tc">
+			</div>
+		</div>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+		<script src="js/Common.js"></script>
+		<script src="js/teainfo.js"></script>
+		<script src="../js/layer/layer.js"></script>
+		<script>
+			var flow;
+			$(function() {
+				//教师 走班牌不显示该功能
+				if (localStorage.getItem("classTypeCode") != "4") {
+					$(".homework").show();
+					$(".duty").show();
+					$(".jssurvey").show();
+				}
+				lazyimg("images/backimg1.png");
+				GetTeacherInfo();
+				getTeacherWork();
+				$("body").on("click", function(e) {
+					//刷新登陆时间
+					var loginTime = localStorage.getItem("loginTime");
+					if (loginTime) {
+						localStorage.setItem("loginTime", new Date());
+					}
+				});
+				RedirectTimer(60000);
+				//退出登录
+				$(".logout").click(function() {
+					localStorage.removeItem("userId");
+					localStorage.removeItem("userType");
+					localStorage.removeItem("loginTime");
+					localStorage.removeItem("cardNo");
+					localStorage.removeItem("xwrzIndex");
+					redirect("index.html");
+				});
+			})
+		</script>
+	</body>
+
+</html>

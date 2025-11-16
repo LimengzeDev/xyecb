@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<title></title>
+		<script src="../js/jquery-1.11.3.min.js"></script>
+		<script src="../js/config.js"></script>
+				<link href="css/default.css" rel="stylesheet" />
+		<style>
+			body {
+				background-color: #fff;
+				color: #000;
+			}
+
+			.idcard_input input {
+				width: 207px;
+				height: 53px;
+				line-height: 53px;
+				border: 1px solid rgba(83, 83, 83, 1);
+				border-radius: 10px;
+				vertical-align: top;
+				font-size: 23px;
+				padding: 0 15px;
+			}
+
+			.idcard-title {
+				margin-top: 100px;
+				text-align: center;
+				font-size: 26px;
+			}
+
+			.idcard_input {
+				margin-top: 50px;
+				display: flex;
+				line-height: 53px;
+				font-size: 26px;
+				justify-content: center;
+				margin-bottom: 30px;
+			}
+
+			.idcard_submit {
+				text-align: center;
+				display: none;
+			}
+
+			.idcard_info {
+				height: 100px;
+				line-height: 100px;
+				font-size: 26px;
+				text-align: center;
+				color: red;
+			}
+
+			.idcard_info.success {
+				color: #17533F;
+			}
+		</style>
+		<script>
+			$(function() {
+				//身份证后六位
+				$("#txtIdcard").on('input', (function() {
+					$(".idcard_info").html('');
+					if ($(this).val().length != 6) {
+						return;
+					}
+					$.ajax({
+						type: "get",
+						url: url + "/api/ecb/api.ashx?type=StudentInfo",
+						data: {
+							"action": "getStudentInfoByIdCard",
+							"input": $(this).val(),
+							"columnId": columnId
+						},
+						success: function(result) {
+							$(".idcard_info").html(result.msg);
+							if (result.code) {
+								$(".idcard_submit").show();
+								$(".idcard_info").addClass("success");
+								//确认
+								$("#btnEnter").off("click").click(function() {
+									localStorage.setItem("userId", result.obj);
+									localStorage.setItem("userType", "stu");
+									redirect("xinli-professor-list.html");
+								})
+							} else {
+								$(".idcard_info").removeClass("success")
+								$(".idcard_submit").hide();
+							}
+						}
+					})
+				}))
+			})
+		</script>
+	</head>
+	<body>
+		<div class="idcard">
+			<!-- 					<div class="back" onclick="showHide();">返回</div> -->
+			<div class="idcard-title">请输入学生身份证后六位：</div>
+			<div class="idcard_input">
+
+				<input id="txtIdcard" name="txtPwd" placeholder="请输入" />
+			</div>
+			<div class="idcard_info">
+
+			</div>
+			<div class="idcard_submit">
+				<input id="btnEnter" class="btn" type="button" value="确  认 " />
+			</div>
+		</div>
+	</body>
+</html>
